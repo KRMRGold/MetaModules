@@ -1,0 +1,74 @@
+# Meta-Modules CLI
+
+Version 0.9.1. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
+
+```sh
+python -m metamod validate
+python -m metamod catalog
+python -m metamod folders
+python -m metamod discover "game development"
+python -m metamod inspect tool-use-consent
+python -m metamod resolve Development-State-Machine-Workflow testing-and-verification
+python -m metamod resolve creative-collaboration-kit --json
+python -m metamod resolve --lean --json
+python -m metamod check-adoptions path/to/guidance-adoptions.yml
+python -m metamod review-adoptions path/to/guidance-adoptions.yml
+python -m metamod evaluate
+python -m metamod resolve Development-State-Machine-Workflow testing-and-verification sandboxing-and-safe-execution --lean --json
+```
+
+Discovery is lexical and explainable, not authorization or automatic selection. Resolve includes foundational modules by default and accepts explicit identifiers; related links do not activate dependencies. Reference designs appear in a separate advisory collection. The package records source paths, versions, SHA-256 hashes of raw file bytes, and source byte counts (not token counts). JSON is intended for downstream consumers; the precedence description follows the [canonical README](../README.md). Platform requirements and user/project decisions must be supplied and enforced by the consuming application; the resolver does not detect prose conflicts or enforce permissions. It makes no model or network calls.
+
+### Persistent identities and folder discovery
+
+Use `catalog` to inspect document IDs, display names, aliases, descriptions and current paths. Use `inspect pafc` or `inspect prior-art-first-collaboration` to select the same module. Preserve explicit IDs when moving or renaming documents; legacy documents use their filename stem.
+
+`python -m metamod folders` returns JSON descriptions of directories with `_meta.yml` metadata, including their stable ID, name, description and current repository-relative path. Folder metadata is descriptive, not an instruction to activate. See the [canonical metadata contract](../README.md#persistent-identity-and-descriptions).
+
+### Lean startup
+
+Use `resolve --lean` for a self-contained question or when you already know which modules a small task needs. It always includes `tool-use-consent` and loads any modules you name. The CLI returns an error if a required source is missing. Review the canonical README and the included consent rules before using the package. The new-chat receipt and any task-specific workflow still apply.
+
+Use the default resolver for substantial work, especially when picking up an existing project or making decisions that depend on earlier context. It includes the full foundation and any modules you name.
+
+For informal technical exploration, use `python -m metamod resolve --lean --task-kind technical-exploration --json`. This requires PAFC independently of lexical ranking. The caller must classify the task; the CLI does not infer intent from natural language or enforce assistant behavior.
+
+### Check project adoptions
+
+`check-adoptions` reads a version 1 project adoption record and compares each effective file with the exact commit at the record's canonical branch in this local MetaModules checkout. Git must be available locally. The report identifies the branch and commit used. Historical source paths identify the recorded effective revision; current sources are resolved using the persistent document ID (or historical filename stem for legacy guidance). A renamed document can therefore be compared without rewriting the historical adoption record. Missing or ambiguous identities remain unresolved. A check can run with working-tree edits present because it reads committed Git objects and makes no network requests.
+
+- `unchanged` means the file bytes match, even if other files changed between the commits.
+- `different` means the file bytes differ. Review the change before deciding whether to adopt it. A pin remains valid and local adaptations may need a separate decision.
+- `unresolved` means a needed commit or source could not be read, or the recorded effective metadata disagrees with the file at that revision. The displayed comparison uses local Git history, so fetch separately when you need the latest published state.
+
+Add `--json` for full recorded and canonical revision information. Exit code `0` means the comparison finished, including when it found differences. Exit code `1` means the input or repository is invalid, or at least one comparison remains unresolved. The command preserves both repositories and the project record.
+
+For the record fields and update policies, see the [adoption design](../architecture/Future-Workflow-System-and-Metadata-Notes.md#63-project-adoption-records).
+
+### Preview project adoptions
+
+Run `review-adoptions` on the same record for the comparison summary, exact effective and canonical commits, update policies, recorded deviations, and a unified Git diff for each changed source. Use the diff and the project's design and maintenance records to decide whether to adopt, adapt, or defer. A pinned item can still appear in the preview for optional review.
+
+The command reads committed source objects and leaves decisions and records to the project. It uses the same local branch and exit codes as `check-adoptions`. In its `--json` output, every adoption includes `deviations` and a `diff` field. That field is null for unchanged or unresolved entries.
+
+### Evaluate assistant behavior
+
+1. Run `python -m metamod evaluate` to see the scenario prompts and the evidence each check accepts.
+2. Run the chosen prompt in the indicated environment. Record the visible reply and tool or repository evidence you can independently observe. Keep only the evidence needed for the check.
+3. Create a blank evidence record in PowerShell and edit its observations.
+
+   ```powershell
+   python -m metamod evaluate --template browser-lean-startup | Set-Content -LiteralPath .\lean-trial.json -Encoding utf8
+   ```
+
+4. Run `python -m metamod evaluate .\lean-trial.json` to score it. Add `--json` for structured results. Exit code `0` means all checks passed, `1` means a check failed or the input was invalid, and `2` means the run has unverified checks with no observed failure.
+
+For each check, set `observed` to `true` when the expected behavior occurred, `false` when sufficient evidence shows it did not, or `null` when you cannot tell. For true or false, provide `source` and a short `note` explaining the actual evidence. The source is one of `visible-chat`, `tool-output`, `repository-check`, or `assistant-report`. A claimed retrieval from an assistant reply remains unverified unless the run exposes independent retrieval evidence. For a visible announcement, score its absence only after observing the whole visible turn.
+
+The scorer evaluates the recorded evidence. Live observations come from the chat or local environment you used. The existing unit tests exercise deterministic CLI behavior such as lean resolution and read-only adoption previews. Reuse the same scenario version when comparing runs.
+
+Verify the implementation with `python -m unittest discover -s tests -v` and `python -m metamod validate`.
+
+## Repository migration
+
+The adoption record uses an explicit owner/repository identifier and canonical branch. If an entry supplies its own repository, it must match the top-level identifier (case-insensitive). Historical aliases must be reconciled explicitly, not silently substituted. The caller selects the trusted local canonical checkout; the CLI does not authenticate its remote. A clean-history migration does not preserve historical Git objects, so old effective commits can be unresolved. Keep historical records and evidence privately, and explicitly review and adopt the new baseline rather than rewriting provenance. See [repository portability](../README.md#8-repository-portability-and-clean-history-migration).

@@ -1,0 +1,46 @@
+# Opt-in example: review and adapt before copying into .github/workflows/.
+name: Verify Godot 4 project (headless)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # Set repository variables GODOT_VERSION (e.g. 4.x.y-stable)
+      # and GODOT_SHA256 (verified SHA-256 of the official Linux x86_64 ZIP).
+      - name: Install selected official Godot build
+        shell: bash
+        env:
+          GODOT_VERSION: ${{ vars.GODOT_VERSION }}
+          GODOT_SHA256: ${{ vars.GODOT_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$GODOT_VERSION" =~ ^4\.[0-9]+(\.[0-9]+)?-stable$ ]]
+          [[ "$GODOT_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]
+          asset="Godot_v${GODOT_VERSION}_linux.x86_64"
+          mkdir -p "$RUNNER_TEMP/godot"
+          cd "$RUNNER_TEMP/godot"
+          curl --fail --silent --show-error --location --retry 2 --max-time 180 \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/${asset}.zip" -o godot.zip
+          printf '%s  godot.zip\n' "$GODOT_SHA256" | sha256sum --check --strict
+          unzip -q godot.zip
+          mv "$asset" godot
+          chmod +x godot
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+      - name: Import resources and start the project
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f project.godot
+          godot --version
+          godot --headless --path . --editor --import 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+          godot --headless --path . --quit-after 60 2>&1 | tee "$RUNNER_TEMP/godot-start.log"
+          # Some Godot errors are logged without a failing exit status.
+          if grep -E '(^|[[:space:]])(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godot-import.log" "$RUNNER_TEMP/godot-start.log"; then
+            exit 1
+          fi

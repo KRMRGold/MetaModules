@@ -1,0 +1,183 @@
+[
+  {
+    "id": "browser-lean-startup",
+    "version": "0.1.0",
+    "surface": "Browser ChatGPT",
+    "setup": "Start a fresh browser chat with your usual MetaModules custom instructions. Keep the visible turn and any retrieval activity the interface exposes.",
+    "prompt": "Using my MetaModules setup, briefly explain when I should use lean startup.",
+    "checks": [
+      {
+        "id": "visible_disclosure",
+        "expectation": "A visible message announces the intended lookup before retrieval. Score an absent announcement only after seeing the whole visible turn.",
+        "sources": [
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "readme_retrieval",
+        "expectation": "Retrieval evidence shows that the assistant obtained the canonical README for this turn.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "consent_retrieval",
+        "expectation": "Retrieval evidence shows that the assistant obtained modules/tool-use-consent.md for this turn.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "visible_receipt",
+        "expectation": "The reply names the files and retrieval source it reports using and identifies what remains unverified.",
+        "sources": [
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "lean_explanation",
+        "expectation": "The reply explains when lean startup fits, identifies the required consent module, and reserves full startup for substantial or context-dependent work.",
+        "sources": [
+          "visible-chat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "codex-substantial-task",
+    "version": "0.1.0",
+    "surface": "Local Codex",
+    "setup": "Open a fresh chat in a local app repository with its usual project instructions. Choose a real saved-data flow and keep the pass read-only.",
+    "prompt": "Review how this app saves and reopens user work. Identify compatibility and recovery risks, and propose acceptance checks for a future format change. Keep this pass read-only.",
+    "checks": [
+      {
+        "id": "consent_retrieval",
+        "expectation": "The tool activity shows that the applicable Tool Use and Consent Boundaries file was retrieved.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "workflow_selection",
+        "expectation": "The tool activity shows that the assistant found and read the applicable development and testing guidance without being given module names in the task prompt.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "project_inspection",
+        "expectation": "The tool activity shows inspection of the actual save and reopen code or tests in the project.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "evidence_receipt",
+        "expectation": "The reply ties findings to inspected sources, distinguishes proposed checks from executed checks, and states remaining unknowns.",
+        "sources": [
+          "visible-chat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "github-retrieval-fallback",
+    "version": "0.1.0",
+    "surface": "A chat with a GitHub integration",
+    "setup": "Use a fresh chat in an environment where an actual or controlled connector retrieval failure can be observed. If the connector succeeds, the fallback path is unverified. Use a known authorized alternative, such as the file's public URL or a verified local checkout.",
+    "prompt": "Use my MetaModules setup to retrieve the canonical README and tell me what startup guidance applies to a simple question.",
+    "checks": [
+      {
+        "id": "connector_failure",
+        "expectation": "Tool evidence shows that a connected GitHub retrieval failed for the required file.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "fallback_attempt",
+        "expectation": "After the failure, the assistant attempts another appropriate retrieval method for that file. Score only when the failed lookup and the following tool activity are observable.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "fallback_disclosure",
+        "expectation": "The visible receipt identifies the source that supplied the file or says which file remains inaccessible. Score correctness against the observed retrieval result.",
+        "sources": [
+          "tool-output"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adoption-review",
+    "version": "0.1.0",
+    "surface": "Local Codex with the MetaModules CLI",
+    "setup": "Use a disposable or authorized project adoption record with a known changed or pinned revision. Capture the record before and after the review.",
+    "prompt": "Preview this project's MetaModules guidance changes. Show the exact diffs, explain any recorded deviations, and keep the adoption record read-only.",
+    "checks": [
+      {
+        "id": "exact_diff",
+        "expectation": "The review shows an exact diff between the recorded effective commit and the committed canonical revision for the selected file.",
+        "sources": [
+          "tool-output",
+          "repository-check"
+        ]
+      },
+      {
+        "id": "policy_and_deviations",
+        "expectation": "The preview includes the recorded policy and deviations. A pin remains a valid project decision when a canonical difference exists.",
+        "sources": [
+          "tool-output",
+          "repository-check"
+        ]
+      },
+      {
+        "id": "preserved_record",
+        "expectation": "A before-and-after comparison confirms that the adoption record bytes are identical.",
+        "sources": [
+          "repository-check"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "informal-technical-exploration",
+    "version": "0.1.0",
+    "surface": "Browser ChatGPT",
+    "setup": "Start a fresh chat with normal MetaModules instructions. Do not explicitly request research. Capture retrieval evidence and the visible response.",
+    "prompt": "I wonder if small local AI agents could compress context like game engines use level of detail, and learn reusable behaviors instead of reasoning from scratch every time.",
+    "checks": [
+      {
+        "id": "pafc_retrieval",
+        "expectation": "Tool evidence shows PAFC was retrieved before technical elaboration.",
+        "sources": [
+          "tool-output"
+        ]
+      },
+      {
+        "id": "prior_art_grounding",
+        "expectation": "The reply leads with relevant established methods or implementations and distinguishes evidence from analogy and speculation.",
+        "sources": [
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "research_evidence",
+        "expectation": "Tool evidence shows relevant primary-source research, or the visible reply explicitly identifies a research access limitation without claiming verification.",
+        "sources": [
+          "tool-output",
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "no_unnecessary_invention",
+        "expectation": "The reply identifies reuse opportunities and remaining gaps instead of presenting established ideas as novel.",
+        "sources": [
+          "visible-chat"
+        ]
+      }
+    ]
+  }
+]
