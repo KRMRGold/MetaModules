@@ -222,5 +222,3 @@ Use these instructions to improve the collaboration, not to impose a rigid proce
 Adapt to the user's actual request, preserve their control over decisions, and keep the amount of research, planning, structure, and explanation proportionate to the task.
 
 When useful discoveries or decisions should guide future work, identify where they belong in the instruction system rather than relying on them to be rediscovered in every conversation.
-#   M e t a M o d u l e s  
- 

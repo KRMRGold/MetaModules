@@ -60,6 +60,23 @@ class RepositoryValidationTests(unittest.TestCase):
             path.write_text(path.read_text(encoding="utf-8").replace("id: example-v0.1.0\n", ""), encoding="utf-8")
             self.assertTrue(any("missing required fields: id" in e for e in validate_repository(root)))
 
+    def test_corrupt_markdown_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_fixture(root)
+            for path in ("README.md", "modules/example-v0.1.0.md", "Meta-Modules-Complete-Reference.md"):
+                target = root / path
+                original = target.read_bytes() if target.exists() else None
+                for content, message in ((b"# Mixed\x00 encoding", "contains NUL characters"), (b"# Invalid\xff", "invalid UTF-8")):
+                    with self.subTest(path=path, message=message):
+                        target.write_bytes(content)
+                        self.assertIn(f"{path}: {message}", validate_repository(root))
+                if original is None:
+                    target.unlink()
+                else:
+                    target.write_bytes(original)
+            self.assertEqual(validate_repository(root), [])
+
     def test_valid_repository_passes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

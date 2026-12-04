@@ -16,6 +16,17 @@ SOURCE_GROUPS = (
 )
 
 
+def read_source(path: Path) -> str:
+    """Reject malformed text rather than embedding it in generated references."""
+    try:
+        source = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"{path.name}: invalid UTF-8") from exc
+    if "\x00" in source:
+        raise ValueError(f"{path.name}: contains NUL characters")
+    return source
+
+
 def render_reference(root: Path) -> str:
     paths = [root / "README.md"]
     inventory = ["- Repository README (1)"]
@@ -30,7 +41,7 @@ def render_reference(root: Path) -> str:
     for number, path in enumerate(paths, start=1):
         name = path.relative_to(root).as_posix()
         # Normalize checkout line endings before hashing and embedding.
-        source = path.read_text(encoding="utf-8")
+        source = read_source(path)
         digest = sha256(source.encode("utf-8")).hexdigest()
         index.append(f"{number}. `{name}` · SHA-256 `{digest}`")
         sections.append(
@@ -93,13 +104,13 @@ def render_quick_reference(root: Path) -> str:
     ]
     for folder, label in SOURCE_GROUPS:
         folder_meta = root / folder / "_meta.yml"
-        info = yaml.safe_load(folder_meta.read_text(encoding="utf-8")) if folder_meta.is_file() else {}
+        info = yaml.safe_load(read_source(folder_meta)) if folder_meta.is_file() else {}
         lines.extend([f"### {info.get('name', label)}", ""])
         if info.get("description"):
             lines.extend([info["description"], ""])
         for path in sorted((root / folder).rglob("*.md"), key=lambda p: p.as_posix()):
             name = path.relative_to(root).as_posix()
-            source = path.read_text(encoding="utf-8").lstrip("\ufeff \t\n")
+            source = read_source(path).lstrip("\ufeff \t\n")
             metadata = {}
             if source.startswith("---\n"):
                 end = source.find("\n---", 4)
@@ -121,10 +132,14 @@ def main(argv=None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the reference needs regeneration.")
     args = parser.parse_args(argv)
-    outputs = {
-        REFERENCE: render_reference(root),
-        QUICK_REFERENCE: render_quick_reference(root),
-    }
+    try:
+        outputs = {
+            REFERENCE: render_reference(root),
+            QUICK_REFERENCE: render_quick_reference(root),
+        }
+    except (ValueError, OSError, yaml.YAMLError) as exc:
+        print(f"Reference generation failed: {exc}")
+        return 1
     stale = []
     for name, expected in outputs.items():
         path = root / name

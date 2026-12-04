@@ -44,6 +44,26 @@ class BuildReferenceTests(unittest.TestCase):
             readme.write_bytes(b"# Example\n\nText.\n")
             self.assertEqual(render_reference(root), windows)
 
+    def test_corrupt_source_does_not_overwrite_references(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            readme = root / "README.md"
+            readme.write_text("# Valid source\n", encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main([], root), 0)
+            original = {name: (root / name).read_bytes() for name in (REFERENCE, QUICK_REFERENCE)}
+            for content, message in ((b"# Mixed\x00 encoding", "NUL"), (b"# Invalid\xff", "UTF-8")):
+                with self.subTest(message=message):
+                    readme.write_bytes(content)
+                    output = io.StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main([], root), 1)
+                        self.assertEqual(main(["--check"], root), 1)
+                    self.assertIn("README.md", output.getvalue())
+                    self.assertIn(message, output.getvalue())
+                    for name, expected in original.items():
+                        self.assertEqual((root / name).read_bytes(), expected)
+
     def test_quick_reference_tracks_metadata_and_missing_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -44,6 +44,18 @@ def parse_front_matter(text: str):
 def validate_repository(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     md_files = markdown_files(root)
+    # Reject corrupt Markdown before parsing metadata or checking links.
+    for path in md_files:
+        rel = path.relative_to(root).as_posix()
+        try:
+            source = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{rel}: invalid UTF-8")
+            continue
+        if "\x00" in source:
+            errors.append(f"{rel}: contains NUL characters")
+    if errors:
+        return errors
     metadata_files = [
         p for p in md_files
         if p != root / "README.md"
