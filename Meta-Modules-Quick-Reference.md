@@ -62,7 +62,7 @@ Repeatable procedures for development, delivery and other tasks.
 
 Advisory system designs and evolution proposals.
 
-- [Future Workflow System: Architecture & Metadata Notes](architecture/Future-Workflow-System-and-Metadata-Notes.md) — ID: `Future-Workflow-System-and-Metadata-Notes` · reference-design 0.5.0. Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA. Use when: Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA.
+- [Future Workflow System: Architecture & Metadata Notes](architecture/Future-Workflow-System-and-Metadata-Notes.md) — ID: `Future-Workflow-System-and-Metadata-Notes` · reference-design 0.6.0. Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA. Use when: Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA.
 
 ### Instruction Kits
 
