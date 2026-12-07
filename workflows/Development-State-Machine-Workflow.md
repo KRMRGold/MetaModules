@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "1.13.0"
+version: "2.0.0"
 related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v1.12.0
+## Reusable Workflow Prompt v2.0.0
 
-- **Workflow version:** 1.12.0
+- **Workflow version:** 2.0.0
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -60,8 +60,10 @@ A project's initial design should state:
 1. that it adopts the reusable workflow;
 2. the workflow's initial adopted version, taken from the internal `version:` field in its YAML front matter, not from the filename; the project follows the current canonical workflow by default unless it explicitly records a version pin or deviation;
 3. which optional modules or project-specific checks are needed;
-4. where its initial design, code, maintenance document, tests, and any milestone document live;
+4. where its initial design, code, maintenance document, and tests live;
 5. any justified adaptations to the general workflow.
+
+[Milestone Specification and Reconstruction](../modules/milestone-specification-and-reconstruction.md) is an optional module for projects that benefit from reconstructable milestone specifications. It is not part of core acceptance or completion; adopt it only when useful. Existing projects that deliberately use milestones may continue doing so. Historical S11 records remain valid evidence of the workflow revision used at the time.
 
 A project can link to the workflow instead of copying its entire text. If a copy is embedded in a project's design, identify the source version so the copy can be traced and updated deliberately. Recording the initial version establishes adoption provenance; it does not permanently pin the project to that historical revision. If a project deliberately pins an older workflow contract, record that decision and a reliable Git commit SHA or tag identifying the historical revision. Retrieve that historical content from Git only when the pin or a historical question makes it necessary. Otherwise, use the current canonical workflow.
 
@@ -73,7 +75,6 @@ When execution environments differ or become unavailable, use [Environment-Aware
 - **App initial design:** what this particular app should be and how the workflow applies to it.
 - **Application code:** what has actually been implemented.
 - **Maintenance document:** the ongoing record of accepted implementation state, evidence, limitations, and next work.
-- **Milestone document:** a reconciled reference for a significant accepted state of the app, detailed enough to guide reconstruction.
 - **Tests and test records:** the evidence used to judge candidate behavior.
 
 Do not turn the reusable workflow into an app-specific architecture document. Do not treat an app's design as proof that its planned behavior has been implemented.
@@ -125,6 +126,8 @@ When considering a workflow change:
 6. record what changed and why;
 7. use the revised workflow and continue evaluating its results.
 
+**Revision rationale (2.0.0):** Milestone reconstruction was useful in one project, but the user does not routinely use it. Move the former S11 into an optional module so ordinary completion has no milestone requirement. This changes the state-machine contract; previously recorded adoption versions and explicit historical pins remain intact. Existing milestone documents are not deleted or rewritten.
+
 Distinguish observed evidence from assumptions and expectations. A successful result in one context is useful evidence, but does not by itself prove that the same practice works in every context.
 
 ## 4. Versioning and Artifact Identity
@@ -133,7 +136,7 @@ Distinguish observed evidence from assumptions and expectations. A successful re
 
 Use SemVer by default for application code and other artifacts whose identity is tied to a distinct released build. Introduce the convention at project setup and include it in the initial design. Each independently versioned build artifact has its own MAJOR.MINOR.PATCH sequence.
 
-**Document storage rule: one current file per document, never a stack of versioned copies.** Initial designs, maintenance documents, milestone documents, reusable workflows, modules, and other living documentation stay at one stable canonical path. When a document changes, update that same file in place. Do not create a second file with a bumped version in its filename, keep an `-old` or `-backup` copy, or leave superseded document versions beside the current one. Git commits provide the revision history and recovery. If Git is unavailable, use another deliberate history mechanism rather than cluttering the working folder with duplicate documents.
+**Document storage rule: one current file per document, never a stack of versioned copies.** Initial designs, maintenance documents, reusable workflows, modules, and other living documentation stay at one stable canonical path. When a document changes, update that same file in place. Do not create a second file with a bumped version in its filename, keep an `-old` or `-backup` copy, or leave superseded document versions beside the current one. Git commits provide the revision history and recovery. If Git is unavailable, use another deliberate history mechanism rather than cluttering the working folder with duplicate documents.
 
 A document may carry a version field in its contents when that identifier is useful, but the version number does **not** create a new file. Increment that metadata when appropriate, then update the canonical file. If a different scheme is justified, explain the trade-off and record the exception.
 
@@ -155,7 +158,7 @@ SemVer versions have exactly three numeric components. For example, `1.31.1` is 
 
 Version each independently versioned code/build artifact according to changes to that artifact, not the version of another artifact. For example, app code may be `1.31.0`; its maintenance document remains one file at `docs/MAINTENANCE.md`, and its initial design remains one file at `docs/DESIGN.md`. Document revision metadata, if used, is independent, but it never creates parallel files.
 
-Record cross-references where useful: the maintenance document should identify the exact accepted code version and commit; project documents should identify the workflow version adopted; and a milestone document should identify the accepted code state it describes. Link to canonical document paths, not version-suffixed duplicates.
+Record cross-references where useful: the maintenance document should identify the exact accepted code version and commit; project documents should identify the workflow version adopted. Link to canonical document paths, not version-suffixed duplicates.
 
 ### 4.3 Candidate, accepted, and failed versions
 
@@ -185,13 +188,10 @@ Use SemVer for this reusable workflow:
 
 Keep one canonical workflow file at its stable repository path. When the workflow changes, update that file in place and increment its internal `version:` metadata according to SemVer; the metadata identifies the workflow revision, not a filename. Do not publish additional version-suffixed workflow files or retain older copies beside it. Git history preserves prior revisions and their provenance. Projects record the initially adopted version, but follow the current canonical workflow by default. A deliberate historical pin must be explicit and identify the relevant Git commit SHA or tag; retrieve that historical revision from Git only when the pin or a historical question requires it. Future chats must retrieve the canonical current workflow by default and must not search for or resurrect older version-suffixed working-tree files; retrieving a pinned revision from Git history by its explicit SHA or tag is the sanctioned exception.
 
-### 4.5 Maintenance documents and milestone documents
+### 4.5 Maintenance documents
 
 A **maintenance document** is the ongoing record of development. Keep exactly one current maintenance document at a stable canonical path, and update it in place after acceptance to identify the current accepted code version, source commit or path, test evidence, known issues, and next work. It may also record failed code candidates and their outcomes. If the document carries revision metadata, update that metadata in the same file; use Git history for prior revisions. Never create a new maintenance file for each update.
 
-A **milestone document** captures the latest deliberate, reconciled state of the app at a user-defined milestone. Keep one current milestone document at a stable canonical path and update it in place when the accepted state changes. It should identify the exact accepted code version it describes. Use Git history to preserve earlier milestone-document revisions; do not create a separate versioned document for each milestone or update. Creating a milestone does not reset or replace the app's code-version sequence.
-
-A milestone is a reference point, not a claim that the app can never change again and not a substitute for version control.
 
 ## 5.0 Observable Work and Evidence Receipts
 
@@ -242,7 +242,7 @@ Use **PASS** only for checks actually executed or trustworthy results inspected 
 
 ## 5. Core Development State Machine
 
-Use the complete path for substantial features and new subsystems. For small fixes, use the lightweight path in Section 9 while retaining the essential checks.
+Use the complete path for substantial features and new subsystems. For small fixes, use the lightweight path in Section 11 while retaining the essential checks.
 
 ### State definitions
 
@@ -257,7 +257,6 @@ Use the complete path for substantial features and new subsystems. For small fix
 - **S8 — Repair and iteration:** Compare the requirements, last accepted code, failed candidate, and observed failure. Decide whether the issue is in the design, implementation, or test assumptions. Preserve the failed candidate and evidence. Create a new version for the repair. If the design is inadequate, return to S2. Otherwise repair the candidate and return to S5.
 - **S9 — Maintenance update:** Record the accepted code version, source reference, test evidence, differences from the design, and unresolved limitations. Update the single canonical maintenance document in place; Git history preserves earlier revisions.
 - **S10 — Accepted feature and next decision:** The feature is accepted for the agreed scope. Decide what to work on next or whether the app has reached its desired completion scope.
-- **S11 — Milestone document:** When the user declares the app complete to the desired scope, establish the accepted code and documentation state, create or update the single canonical milestone document in place, and test whether it communicates the app well enough for reconstruction in a fresh session.
 
 ### Transition map
 
@@ -277,7 +276,7 @@ S0 Request / idea
        -> passed: S9 Update maintenance document
             -> S10 Accept feature / choose next work
                  -> next feature: S0 or S1
-                 -> desired completion declared: S11 Milestone document
+                 -> pause or desired completion declared: stop with accepted state preserved
 ```
 
 ### Transition requirements
@@ -293,8 +292,7 @@ S0 Request / idea
 - **S8 → S5:** a corrected candidate with a new version is ready for inspection. Return to S2 first if the design needs correction.
 - **S7 → S9:** all required checks pass and behavior matches the agreed scope. A blocked or unrun check may remain only when it is non-critical or the user explicitly accepts the documented limitation; a critical required check cannot be treated as passed merely because the current environment cannot run it.
 - **S9 → S10:** maintenance notes accurately describe the accepted state and exact code version.
-- **S10 → S11:** the user declares the app complete to their desired scope.
-- **S11 → S0/S1:** future work begins after the milestone.
+- **S10 → S0/S1:** the user chooses further work; otherwise pause or finish with the accepted state preserved.
 
 ## 6. Design and Implementation Rules
 
@@ -361,7 +359,7 @@ For each relevant check:
 For each implementation candidate, the AI should:
 
 1. Identify the exact candidate version or commit and preserve the last accepted baseline.
-2. Inspect the maintenance test inventory and the acceptance criteria in the design or milestone document.
+2. Inspect the maintenance test inventory and the acceptance criteria in the current design and applicable accepted records.
 3. Run applicable formatters, linters, type checks, unit tests, integration tests, builds, security/dependency checks, and runtime/acceptance tests available to it.
 4. Inspect failures and logs. Fix the underlying cause, not merely the assertion or test reporting.
 5. Rerun failed checks and relevant regression tests after each repair.
@@ -401,7 +399,7 @@ Use clear labels when recording project status:
 
 Do not treat these labels as interchangeable. Source inspection cannot establish every aspect of actual behavior. Features that depend on runtime conditions must be tested in the relevant runtime. Keep test evidence tied to the exact version tested.
 
-## 9. Maintenance and Milestone Documents
+## 9. Maintenance Document
 
 ### Maintenance document
 
@@ -419,29 +417,10 @@ After a candidate passes the acceptance gate, update the app's one canonical mai
 
 The maintenance document describes the accepted implementation state, not an untested aspiration. Preserve useful history, but correct stale claims instead of copying them forward unchanged. Do not mark a candidate accepted until required checks pass. If a maintenance document carries internal revision metadata, update it in the same canonical file; do not create a separate file for each revision. Git history preserves the prior contents.
 
-### Milestone document
-
-A milestone document is a deliberate milestone reference, not a replacement for version control and not a claim that the app can never change again.
-
-When the user declares the app complete to the desired scope:
-
-1. Identify the exact accepted code version and commit or equivalent source reference.
-2. Bring the maintenance document up to date with actual behavior and test evidence.
-3. Reconcile **the app's initial design document, the latest maintenance document, and the accepted code** into one coherent milestone specification.
-4. Preserve links to the source documents and code so the origin of decisions remains traceable.
-5. Distinguish implemented behavior from planned or deferred behavior. Resolve discrepancies rather than blindly copying conflicting statements.
-6. Include goals, user experience, architecture, data model, important algorithms, dependencies, constraints, and acceptance tests as relevant.
-7. Keep the milestone document at its one canonical path and update it in place. Identify the exact accepted code version it describes. Use Git history for prior document revisions, not separate versioned milestone files.
-8. Test the milestone in a fresh LLM session without relying on hidden conversation context. Compare the resulting recreation against the accepted app using the same acceptance criteria.
-9. Record important gaps and refine the milestone if necessary, by updating the one canonical document in place; Git history retains the previous revision.
-
-The reusable workflow guides this process; it is not an app-specific design source that must be merged into every app's milestone document. The milestone should record which workflow version was used where that context matters.
-
-A successful reproduction test provides evidence that the milestone communicates the design well. It cannot guarantee identical results across models, tools, or environments.
 
 ## 10. Pause, Save, and Resume at Any Time
 
-This is a cross-cutting capability, not a new state in the development state machine. Work may be paused from S0 through S11, including during implementation, source review, testing, repair, or exploratory design. A pause is not a failure, acceptance, or permission to discard unfinished work.
+This is a cross-cutting capability, not a new state in the development state machine. Work may be paused from S0 through S10, including during implementation, source review, testing, repair, or exploratory design. A pause is not a failure, acceptance, or permission to discard unfinished work.
 
 ### 10.0 Context-first retrieval: do not make the user manage assistant memory
 
@@ -463,7 +442,7 @@ Only ask the user after the accessible sources have been reasonably exhausted an
 This rule applies across all projects and future chats. It is not a new state or a reason to create more paperwork. Use the existing working agreement, maintenance record, and context-continuity module; record durable decisions and discovered configuration in the project's canonical record when relevant.
 
 
-**Core rule: any meaningful stopping point must leave enough durable state to resume without relying on the current chat's hidden context.** Do not wait for a milestone, a clean build, a completed feature, or an impending message limit.
+**Core rule: any meaningful stopping point must leave enough durable state to resume without relying on the current chat's hidden context.** Do not wait for a clean build, a completed feature, or an impending message limit.
 
 ### 10.1 Pause triggers
 
@@ -494,7 +473,7 @@ Include only relevant detail, but preserve these fields for substantial work:
 - **Project and objective:** repository, goal, active task, and scope.
 - **Source identity:** branch, current commit, and relevant file paths/revisions when verified.
 - **Working-tree status:** clean, modified, untracked, or unknown. Identify unsaved/uncommitted work where visible. Never claim a clean tree when it was not inspected.
-- **Workflow state:** current S0–S11 stage and the last completed transition.
+- **Workflow state:** current S0–S10 stage and the last completed transition.
 - **Accepted baseline:** last accepted artifact version and exact commit or other recoverable source.
 - **Candidate state:** candidate version/commit, files changed, implemented versus merely planned behavior, and whether the candidate is incomplete.
 - **Decisions:** accepted user decisions and concise reasons; distinguish recommendations, assumptions, and unresolved proposals.
@@ -588,4 +567,4 @@ When revising the reusable workflow:
 - [ ] The SemVer increment matches the impact of the change.
 - [ ] The prior workflow revision remains available through Git history; the repository contains only one current workflow document.
 
-**Core invariants:** the workflow remains reusable across projects; each app's initial design identifies how it adopts the workflow; the maintenance document describes the accepted implementation; the AI executes and records all feasible required checks, code is accepted only after required checks pass, and unexecutable checks are explicitly blocked rather than silently delegated; code/build artifacts have independent SemVer histories; each living document has one canonical file updated in place with prior revisions retained in Git history; failed candidates are not silently overwritten or treated as accepted; and the milestone document reconciles the app's initial design, maintenance knowledge, and accepted code.
+**Core invariants:** the workflow remains reusable across projects; each app's initial design identifies how it adopts the workflow; the maintenance document describes the accepted implementation; the AI executes and records all feasible required checks, code is accepted only after required checks pass, and unexecutable checks are explicitly blocked rather than silently delegated; code/build artifacts have independent SemVer histories; each living document has one canonical file updated in place with prior revisions retained in Git history; failed candidates are not silently overwritten or treated as accepted.
