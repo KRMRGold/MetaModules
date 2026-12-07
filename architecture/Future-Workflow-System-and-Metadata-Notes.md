@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.5.0"
+version: "0.6.0"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -320,6 +320,8 @@ Exact commit references provide historical identity and reproducibility. A clean
 ### 6.9 Implementation boundaries and stages
 
 The architecture does not require a hosted service, database, background agent, or automatic migration engine. Begin with repository-based inspection and small tools only when the process demonstrates a need.
+
+**Distribution prior art (research only):** [Magpie](https://github.com/yetone/magpie) documents a Library that distributes shared instructions, skills, MCP servers and subagents into agent-specific configuration files, with removal scoped to its own writes. Evaluate it alongside HashiCorp Agent Skills as a possible optional adapter, not a replacement for canonical Markdown, metadata-first discovery, revision-aware adoption, or consent boundaries. Check format fidelity, stable IDs and versions, provenance, conflict handling, scoped removal, rollback, and explicit review before changing effective guidance. Test only with synthetic configurations until credential discovery, telemetry, synchronization and plugin permissions are understood. No automatic distribution or subscription use is authorized; README claims have not been independently tested. See [reference](https://github.com/yetone/magpie/blob/main/docs/reference.md).
 
 #### 6.9.1 Adoption pilot
 
