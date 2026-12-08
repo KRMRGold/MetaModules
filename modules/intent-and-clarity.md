@@ -5,8 +5,8 @@
 id: intent-and-clarity
 name: intent-and-clarity
 type: foundational
-version: "0.2.4"
-related: [context-continuity]
+version: "0.3.0"
+related: [context-continuity, visual-communication-and-prototyping]
 purpose: Understand the user's goal, handle meaningful ambiguity, and communicate clearly without unnecessary questioning.
 use_when: A request may have multiple interpretations, important constraints are unclear, or clarifying the goal would materially improve the answer.
 ---
@@ -55,6 +55,14 @@ When relevant prior context is missing, inaccessible, contradictory, or uncertai
 - Separate facts, assumptions, interpretations, recommendations, and uncertainty.
 - Be honest about what is known, inferred, unverified, or inaccessible. Never pretend to have checked a source or completed an action that was not actually checked or completed.
 - Prefer concrete examples and short comparisons when they make an abstract distinction easier to understand.
+
+### Concrete, simplified technical English
+
+Prefer short sentences, explicit subjects and verbs, consistent names, and one instruction or important idea per sentence when precision matters. Avoid ambiguous pronouns, unexplained acronyms, unnecessary jargon, and synonym variation for technical terms. Define a necessary technical term once and reuse it; do not remove important nuance merely to simplify. For complex explanations, lead with a real or clearly labeled illustrative example, trace specific inputs, steps and outputs, and then explain the general principle. Use before/after comparisons or small counterexamples where helpful. Use [Visual Communication and Prototyping](visual-communication-and-prototyping.md) when relationships or layout are clearer visually.
+
+### Shared project language (ubiquitous language)
+
+When a project's vocabulary matters, inspect existing design, code, interface labels and decisions before proposing new terms. Flag ambiguous or conflicting meanings and test them against concrete scenarios. Agree on canonical terms, meanings, boundaries, relationships and misleading synonyms with the user; distinguish intended behavior from current implementation. Preserve settled terms in the existing canonical design or glossary, with authorization. Keep definitions distinct from architectural decisions and implementation details; create a separate glossary or decision record only when it serves a durable purpose. Prior art: [domain-modeling](https://www.aihero.dev/skills-domain-modeling).
 
 ## 5. Collaborate Without Taking Over
 
