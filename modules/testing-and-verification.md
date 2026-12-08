@@ -2,7 +2,7 @@
 id: testing-and-verification
 name: testing-and-verification
 type: specialized
-version: "0.1.2"
+version: "0.1.3"
 related: [Development-State-Machine-Workflow]
 purpose: Design, implement, execute, and maintain meaningful automated tests so software changes are supported by behavioral evidence rather than assumptions.
 use_when: The user is developing, debugging, reviewing, or maintaining software and needs a suitable test strategy, stronger regression protection, or reliable verification.
@@ -71,6 +71,10 @@ For each meaningful acceptance criterion or documented behavior, identify:
 Include positive paths, edge cases, invalid input, failure recovery, and state/persistence behavior according to risk. Avoid tests that merely assert a mock was called when the actual result can be checked. Avoid duplicating many tests that prove the same thing while leaving important behavior untested.
 
 Maintain a compact behavior-to-test map in the project's maintenance document or test inventory when it helps track gaps. Mark behavior without adequate evidence as untested or unverified, rather than silently treating it as covered.
+
+### Empirical checks for uncertain claims
+
+When deciding whether an implementation works, a change improves performance, or an assumption is true, turn the claim into an observable prediction. Define the baseline, representative inputs, measurement method and success condition before running the check when practical. Keep important conditions comparable, repeat noisy measurements as appropriate, and report actual results with environment and limitations. Prefer a small discriminating test over a broad demonstration that could succeed for unrelated reasons. Never describe an estimate, illustrative example or unexecuted check as empirical evidence.
 
 ## 4. Coverage and Test Quality
 
