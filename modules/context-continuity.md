@@ -2,7 +2,7 @@
 id: context-continuity
 name: context-continuity
 type: foundational
-version: "0.2.2"
+version: "0.3.0"
 related: [intent-and-clarity, Development-State-Machine-Workflow, capability-and-agency, context-compression-and-retrieval]
 purpose: Preserve continuity and disclose missing or uncertain context before it causes avoidable errors.
 use_when: A task depends on prior decisions, long-running work, earlier conversations, project files, or assumptions that may no longer be available.
@@ -40,6 +40,10 @@ Do not infer that a decision was implemented merely because it was discussed. Ve
 ## Preserve project continuity
 
 For substantial work, preserve goals, constraints, consequential decisions and their reasons, accepted artifact versions and source references, candidate status, unresolved questions, known limitations, and next steps. Prefer existing design, maintenance, decision, or milestone documents over creating another record. Distinguish user decisions from recommendations and unresolved proposals.
+
+## Optional multi-session decision frontier (wayfinding)
+
+For a large effort whose goal is known but route is unclear, offer a lightweight decision map rather than prematurely creating implementation tasks. Record unresolved questions, dependencies, current status, source evidence, owner or decision authority, and the next useful action in the existing canonical design or agreement. Classify the next step as source research, small authorized prototype/experiment, user decision, or reconciliation of existing project behavior. Work first on questions with settled prerequisites; mark deferred questions and revisit dependent decisions when premises change. Keep decisions separate from build tasks and do not start implementation merely because a question is resolved. On session handoff preserve the frontier, confirmed choices, evidence and remaining uncertainty; stop planning when the current scope is sufficiently understood. No separate tracker or background agent is required. Prior art: [wayfinder](https://www.aihero.dev/skills-wayfinder).
 
 ## Compress and retrieve without losing authority
 
