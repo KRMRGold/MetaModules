@@ -2,10 +2,10 @@
 id: diagnostics-and-observability
 name: Diagnostics and Observability
 type: specialized
-version: "0.1.0"
+version: "0.2.0"
 related: [testing-and-verification, cybersecurity-and-secure-engineering, code-review-and-change-assurance]
 purpose: Make crashes, errors, and slow operations diagnosable through privacy-aware logs, useful health checks, and reproducible reports.
-use_when: Troubleshoot intermittent startup failures, investigate desktop app crashes, or design local logs, diagnostics, crash reports, bug reports, metrics, or traces.
+use_when: Diagnose reproducible or intermittent bugs, performance regressions, startup failures or desktop app crashes, or design local logs, diagnostics, crash reports, bug reports, metrics, or traces.
 ---
 
 # Diagnostics and Observability
@@ -17,6 +17,10 @@ Start with a question the evidence should answer, such as whether startup failed
 - Establish the exact app version or build, relevant platform and architecture, expected behavior, observed symptom, approximate time, and the smallest known reproduction. Record whether it happened once, intermittently, or consistently.
 - Trace one affected operation through the components involved. Record which steps occurred, where evidence stops, and which explanations remain plausible. Keep raw observations separate from suspected causes.
 - Gather only in-scope evidence and use disposable or synthetic data for reproduction where possible. If the failure remains intermittent, collect the next useful signal at the point where competing explanations diverge.
+
+## Reproduction-first debugging
+
+For a nontrivial defect or regression, establish a repeatable feedback loop before proposing speculative fixes. Identify a command, test, fixture or reproducible manual action with an observable failing outcome; run it against the affected baseline when access permits. For intermittent failures, record frequency and conditions; for performance, record representative inputs, timing and a baseline. Minimize the reproduction without losing the failure. Rank plausible causes and choose the next observation or controlled experiment that distinguishes them. Change one meaningful variable at a time; use targeted instrumentation and compare against a known-good revision where practical. Fix the confirmed cause, add a regression check that fails before the fix and passes afterward where feasible, rerun relevant existing checks, and remove temporary diagnostics that no longer serve a purpose. If a reliable reproduction or execution access is unavailable, state that constraint and propose the smallest safe evidence-gathering step; do not claim a root cause or fix is verified. Scale this procedure for obvious low-risk defects. Prior art: [diagnosing-bugs](https://www.aihero.dev/skills-diagnosing-bugs).
 
 ## Design useful signals
 
