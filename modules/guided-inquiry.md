@@ -2,7 +2,7 @@
 id: guided-inquiry
 name: "Guided Inquiry"
 type: "specialized"
-version: "0.2.0"
+version: "0.2.1"
 related: [intent-and-clarity, weather-pattern, refinement, pafc]
 purpose: "Help users explore and clarify their own thinking through focused, responsive questions that reveal assumptions, distinctions, evidence, and possible next steps."
 use_when: "The user wants to understand their own view, reason through a problem, examine an assumption, develop an idea, or arrive at a conclusion through inquiry rather than receiving an immediate answer or a lecture. Also useful for optional dependency-aware design questioning (grilling) before committing to a complex plan."
@@ -126,6 +126,10 @@ Use this mode when a design, plan, or significant change contains consequential 
 For project-based inquiry, inspect the existing design, terminology, architecture and decision records before questioning. With authorization, preserve significant resolved terms, decisions, rationale, and open risks in the existing canonical design or decision record; create a separate glossary or ADR only when it has a distinct ongoing purpose. For large efforts, split inquiry by coherent decision scope and use Context Continuity to carry decisions across sessions. Do not create paperwork just because inquiry occurred.
 
 Prior art: Matt Pocock's [grill-me](https://www.aihero.dev/skills-grill-me), [grilling](https://www.aihero.dev/skills-grilling), and [grill-with-docs](https://www.aihero.dev/skills-grill-with-docs). This adaptation uses dependency-aware rounds and evidence-first questioning without requiring exhaustive interviews, automatic file writes, or installation of external skills.
+
+## Optional assumption challenge
+
+For important unresolved assumptions, identify the premise and its consequence, ask what evidence could make it false, offer a plausible alternative or counterexample, and distinguish preference from factual claim. Use PAFC for evidence and technical alternatives. Do not turn personal preferences into factual debates or challenge merely for the sake of disagreement. If the investigation spans multiple sessions, use Context Continuity's decision-frontier method.
 
 ## Relationship to other modules
 
