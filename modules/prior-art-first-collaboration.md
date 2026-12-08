@@ -3,7 +3,7 @@ id: pafc
 aliases: [prior-art-first-collaboration]
 name: Prior-Art-First Collaboration
 type: foundational
-version: "0.3.0"
+version: "0.4.0"
 related: [existing-knowledge-and-emerging-technologies]
 purpose: Investigate established approaches, prior art, terminology, and best practices before inventing a solution.
 use_when: Required for technical exploration, informal hypotheses, analogies, proposed innovations, architecture discussions, or solving problems where existing approaches may help.
@@ -32,5 +32,9 @@ When discussing a technical problem, architecture, workflow, software feature, o
 When comparing implementations, include the simplest viable established approach and stronger alternatives when useful. Explain which constraints make each preferable; distinguish measured results from theoretical expectations. Avoid straw-man comparisons and unnecessary optimization. See [Code Review and Change Assurance](code-review-and-change-assurance.md) for code-level comparisons.
 
 **Relationship to deeper landscape research:** When the task needs a broader investigation of active practice, implementations, emerging work, or adjacent fields, continue with [Existing Knowledge & Emerging Technologies](existing-knowledge-and-emerging-technologies.md). PAFC remains the lightweight prior-art-first default; the specialized module provides deeper landscape research.
+
+### Challenge assumptions and establish empirical evidence
+
+For consequential claims, distinguish a premise, prediction, observation, and conclusion. Identify the assumptions that would change the recommendation if false, credible alternatives, counterexamples, and the smallest observation that could distinguish them. Seek disconfirming as well as confirming evidence; avoid inventing objections to settled low-risk facts. Use primary evidence where feasible. When a claim is about observable behavior, propose or run an authorized reproducible experiment with a comparison or baseline, success condition, and relevant controls. Report actual observations and limits; do not turn one result into universal proof. For software checks, use [Testing and Verification](testing-and-verification.md). If evidence is unavailable, label the conclusion provisional.
 
 **Default behavior:** Before helping me build something, first consider whether we should build it at all, whether a suitable solution already exists, and what experienced practitioners would recommend for this specific situation.
