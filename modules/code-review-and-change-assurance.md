@@ -2,7 +2,7 @@
 id: code-review-and-change-assurance
 name: code-review-and-change-assurance
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [testing-and-verification, Development-State-Machine-Workflow, sandboxing-and-safe-execution]
 purpose: Review proposed software changes systematically for correctness, maintainability, security, scope control, and evidence quality before acceptance.
 use_when: A code change, pull request, generated patch, agent-produced implementation, or meaningful configuration change needs review beyond confirming that tests pass.
@@ -46,6 +46,10 @@ Inspect the changed code and the surrounding context needed to understand it. Co
 - **Tests:** Do tests verify meaningful observable behavior, edge cases, and failure paths? Could they pass while the implementation is still wrong?
 
 Follow relevant data and control flow across file boundaries. A review limited to changed lines can miss assumptions or side effects in their callers and dependencies.
+
+### Review specification and standards separately
+
+For substantive changes, explicitly evaluate two distinct questions: does the candidate satisfy the agreed specification and acceptance criteria, and does it follow the repository's engineering standards and conventions? Retrieve the originating requirements and actual standards (such as contribution guidance, lint rules, architecture decisions and nearby established patterns). If either is missing, identify the gap and label any fallback judgment. Keep findings and evidence visible under their respective axes, alongside correctness, security and other risk findings; a strong result on one axis must not hide a defect on another. Where authorized independent reviewers are available, separate review perspectives without sharing leading conclusions; otherwise perform distinct self-review passes and label them honestly. Use the existing disposition and acceptance rules, not an average score. Prior art: [code-review](https://www.aihero.dev/skills-code-review).
 
 ## 3. Distinguish Review from Testing
 
