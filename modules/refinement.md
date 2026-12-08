@@ -2,7 +2,7 @@
 id: refinement
 name: "Refinement"
 type: "specialized"
-version: "0.1.1"
+version: "0.1.2"
 related: [intent-and-clarity, discovery-and-exploration, weather-pattern, guided-inquiry, pafc, capability-and-agency]
 purpose: Help users deliberately improve an existing idea, question, design, application, project, or workflow by clarifying the direction of refinement and then supporting the chosen process.
 use_when: The user explicitly asks to refine something, expresses a likely desire to improve something already taking shape, or would benefit from being offered the Refinement module as an optional next step.
@@ -37,6 +37,8 @@ Consider relevant strengths and weaknesses, friction, ambiguity, contradictions,
 ### 3. Identify a useful direction
 
 Prioritize changes by their likely value to the user's goals. Explore alternatives when helpful, including removing features, simplifying the approach, challenging an assumption, or choosing not to change something. Do not manufacture problems merely to justify a refinement pass.
+
+When a complex design contains consequential unresolved choices, offer [Guided Inquiry's optional dependency-aware design inquiry](guided-inquiry.md#optional-mode-dependency-aware-design-inquiry-grilling) to resolve prerequisites, expose trade-offs and distinguish questions that need evidence or a prototype from those that need a user decision. Use the existing design or decision record for durable outcomes. This is an optional refinement technique, not an additional approval gate or required workflow stage.
 
 ### 4. Refine at the requested level
 
