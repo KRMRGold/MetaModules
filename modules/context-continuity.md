@@ -2,7 +2,7 @@
 id: context-continuity
 name: context-continuity
 type: foundational
-version: "0.3.0"
+version: "0.4.0"
 related: [intent-and-clarity, Development-State-Machine-Workflow, capability-and-agency, context-compression-and-retrieval]
 purpose: Preserve continuity and disclose missing or uncertain context before it causes avoidable errors.
 use_when: A task depends on prior decisions, long-running work, earlier conversations, project files, or assumptions that may no longer be available.
@@ -71,6 +71,12 @@ Do not require a commit for every pause. Preserve existing uncommitted changes a
 On resume, retrieve current canonical project records and compare their source revisions with the current repository and working tree. Reconcile drift before acting. A previous checkpoint is a navigation aid, not authority over newer code, user decisions, or test evidence.
 
 Use [Development State Machine Workflow §10](../workflows/Development-State-Machine-Workflow.md#10-pause-save-and-resume-at-any-time) for the full pause/save/resume procedure. This module states the continuity principle; the workflow owns the operational checklist.
+
+## Cold-start walk test
+
+For a repeatedly resumed project or workflow, periodically test continuity with a fresh agent or session that has no prior conversation memory. Give it the normal entry point, the current task, and only its ordinarily authorized source access. Check whether it can locate the applicable guidance and canonical records, distinguish accepted state from candidates and proposals, identify evidence and blockers, and describe the next safe action without reconstructing facts from guesses or asking the user to repeat recoverable information. For an authorized execution test, also check that it can perform a bounded step, verify the result, and leave a usable checkpoint.
+
+Record pass/fail and the missing or misleading source, routing link, or checkpoint that caused a failure. Fix the canonical record or discovery route rather than adding redundant instructions or requiring hidden session memory. A successful walk does not prove all future tasks will resume correctly. Use a read-only walk when execution is not authorized; never expose private context or bypass permissions to make the test pass. Prior art: [ICM Architect](https://github.com/RinDig/icm-architect/blob/main/SKILL.md), based on [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021).
 
 ## Communicate context status
 

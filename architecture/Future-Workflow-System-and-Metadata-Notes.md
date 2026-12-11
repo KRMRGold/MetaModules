@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.6.0"
+version: "0.7.0"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -36,6 +36,14 @@ The current CLI reads the checked-out instruction files. The consuming applicati
 ### Current recommendation
 
 Use the existing catalog and connector retrieval in real tasks. Record missed guidance, unnecessary matches, and gaps in instruction receipts. Use those results to refine metadata and selection before expanding the tooling.
+
+### Context-first orchestration (ICM prior art)
+
+[ICM Architect](https://github.com/RinDig/icm-architect) and its [Interpretable Context Methodology paper](https://arxiv.org/abs/2603.16021) describe using small catalogs, scoped context, explicit step contracts, durable artifacts and checks to coordinate a single agent without a separate multi-agent runtime. The repository's README, skill and core reference were inspected; claimed performance has not been independently benchmarked here.
+
+Prefer the simplest viable combination of a saved instruction, selective retrieval, explicit workflow inputs/outputs/checks, persistent records and deterministic scripts. Keep reusable guidance distinct from project/run state, link to one canonical source per responsibility, and do not impose numbered folders or a contract file per step where existing records suffice. Existing metadata and links can express relationships independently of physical layout. Introduce orchestration code, additional agents or automated branching only when the workload requires it and comparison with a simpler baseline establishes a useful benefit. High-concurrency execution, durable automated branching and coordinated parallel work are legitimate reasons to evaluate orchestration.
+
+Apply the [Context Continuity cold-start walk test](../modules/context-continuity.md#cold-start-walk-test) and [Context Compression & Retrieval](../modules/context-compression-and-retrieval.md#select-before-compressing) rather than creating a second workflow system. Treat ICM as prior art, not an installed dependency or replacement for the Development State Machine Workflow. Keep guidance adoption records and generated references governed by their existing processes.
 
 ## 2. What to Test
 

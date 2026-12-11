@@ -2,7 +2,7 @@
 id: context-compression-and-retrieval
 name: context-compression-and-retrieval
 type: specialized
-version: "0.1.0"
+version: "0.2.0"
 related: [context-continuity, intent-and-clarity]
 purpose: Reduce the active context needed for long conversations and multi-document projects while preserving authoritative source material, provenance, and the ability to recover detail.
 use_when: A conversation, project, or task has accumulated enough history or documentation that loading everything is inefficient, continuity is at risk, or relevant information must be selected from multiple sources.
@@ -101,6 +101,12 @@ For each selected source, record enough provenance to identify what was read:
 - retrieval date only when useful and available.
 
 A source path without a checked revision is a weaker freshness signal. State that limitation.
+
+### Select before compressing
+
+Avoid loading irrelevant context in the first place. Start with a small entry point or generated catalog; follow task-relevant links to instructions, inputs, current working state and evidence. For a repeatable step, state the expected inputs, operation, outputs and check in the existing workflow or task definition when that makes selection more reliable. Keep stable reference material separate from run-specific artifacts. Expand retrieval when dependencies or missing evidence require it; never omit mandatory constraints or permissions to meet a budget. Compress or summarize only the relevant material that still exceeds the practical budget. Physical folders are one possible representation, not a requirement: stable IDs, links and metadata can express the same relationships. Prefer the existing source map and records to extra scaffolding.
+
+Prior art: [ICM Architect core](https://github.com/RinDig/icm-architect/blob/main/references/core.md) and [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021). Its suggested token budget is a heuristic, not a universal limit. Compare task correctness, source coverage, token use, retrieval effort and recovery before adopting more elaborate routing.
 
 ## 5. Build a task-specific context packet
 
