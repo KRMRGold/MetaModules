@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.0"
+version: "0.7.1"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -44,6 +44,12 @@ Use the existing catalog and connector retrieval in real tasks. Record missed gu
 Prefer the simplest viable combination of a saved instruction, selective retrieval, explicit workflow inputs/outputs/checks, persistent records and deterministic scripts. Keep reusable guidance distinct from project/run state, link to one canonical source per responsibility, and do not impose numbered folders or a contract file per step where existing records suffice. Existing metadata and links can express relationships independently of physical layout. Introduce orchestration code, additional agents or automated branching only when the workload requires it and comparison with a simpler baseline establishes a useful benefit. High-concurrency execution, durable automated branching and coordinated parallel work are legitimate reasons to evaluate orchestration.
 
 Apply the [Context Continuity cold-start walk test](../modules/context-continuity.md#cold-start-walk-test) and [Context Compression & Retrieval](../modules/context-compression-and-retrieval.md#select-before-compressing) rather than creating a second workflow system. Treat ICM as prior art, not an installed dependency or replacement for the Development State Machine Workflow. Keep guidance adoption records and generated references governed by their existing processes.
+
+### Intelligence augmentation and durable working environments (prior art)
+
+[Engelbart's Augmenting Human Intellect (1962)](https://www.dougengelbart.org/content/view/138/) frames intellectual effectiveness as a property of the human and the tools, representations, methods and training available to them. Its Sections II-A and IV motivate evaluating Meta-Modules as part of a human-directed working environment and using observed gains to guide subsequent improvements, rather than treating more capable models or more orchestration as ends in themselves.
+
+[Clief Notes](https://www.skool.com/cliefnotes/about) describes file-based AI environments, reusable prompts and computing fundamentals intended to remain useful across model changes. Consider its concrete examples alongside ICM Architect for portable guidance, durable artifacts and minimal context assembly. Public description inspected; course content and comparative effectiveness remain unverified. Compare the existing lean startup and cold-start walk against any proposed additions using task correctness, handoff effort, context cost and user control. Neither reference changes adopted workflows or tool permissions.
 
 ## 2. What to Test
 
