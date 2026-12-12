@@ -6,6 +6,13 @@ This repository contains a modular instruction system for working with ChatGPT a
 
 The goal is to help ChatGPT discover and use the right instructions, workflows, and capabilities for the current task without requiring the user to know every available module in advance.
 
+**Core mechanics:** Discover relevant modules through metadata, load canonical instructions selectively, preserve user control over tool use, and verify development work against explicit evidence.
+
+**Try it:** Start with the foundational guidance below or browse the [AI Quick Reference](Meta-Modules-Quick-Reference.md). The Python CLI and validation tools are documented in [metamod](metamod/README.md).
+
+**Development:** Human-directed workflow design and AI-assisted development; Markdown/YAML modules, Python tooling, generated references and automated tests.
+
+
 ## 1. Start Here: Foundational Modules
 
 ### Hard tool-use boundaries
