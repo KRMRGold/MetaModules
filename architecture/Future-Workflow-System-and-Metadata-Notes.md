@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.1"
+version: "0.7.2"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -132,7 +132,7 @@ These systems use metadata such as a skill's name and description to help identi
 
 The current Meta-Modules README tells the assistant to inspect the repository and read relevant files. That is a **discovery policy**, not a guaranteed automatic metadata loader.
 
-If a ChatGPT conversation only receives the README pointer, metadata in other files does not magically appear in the model's context. The assistant or a tool must retrieve the files, inspect their metadata, and decide what to read. If the repository cannot be accessed, the intended discovery process cannot be fully executed.
+If an assistant or agent session only receives the README pointer, metadata in other files does not magically appear in the model's context. The assistant or a tool must retrieve the files, inspect their metadata, and decide what to read. If the repository cannot be accessed, the intended discovery process cannot be fully executed.
 
 Metadata can make discovery more efficient and precise, but it cannot replace repository access or a mechanism that reads it.
 
