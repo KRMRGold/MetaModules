@@ -1,10 +1,10 @@
 # Meta-Modules
 
-# ChatGPT Instruction System
+A modular collaboration framework for AI assistants and agents.
 
-This repository contains a modular instruction system for working with ChatGPT across conversations, tasks, and projects.
+This repository contains a modular instruction system for working with AI assistants and agents across conversations, tasks, and projects.
 
-The goal is to help ChatGPT discover and use the right instructions, workflows, and capabilities for the current task without requiring the user to know every available module in advance.
+The goal is to help AI assistants and agents discover and use the right instructions, workflows, and capabilities for the current task without requiring the user to know every available module in advance.
 
 **Core mechanics:** Discover relevant modules through metadata, load canonical instructions selectively, preserve user control over tool use, and verify development work against explicit evidence.
 
@@ -57,7 +57,7 @@ The default conversational personality is defined in **[Bratty Support](modules/
 
 ## 3. Metadata-First Module Discovery
 
-Use each module's YAML front matter as its compact discovery description. Metadata helps identify candidate modules before reading their full instructions, but YAML does not load files or select modules by itself. ChatGPT or its available tools must retrieve the repository contents, inspect the metadata, choose relevant modules, and then read those modules in full.
+Use each module's YAML front matter as its compact discovery description. Metadata helps identify candidate modules before reading their full instructions, but YAML does not load files or select modules by itself. The assistant, agent, or its available tools must retrieve the repository contents, inspect the metadata, choose relevant modules, and then read those modules in full.
 
 For each task, determine which modules, if any, are relevant.
 
@@ -218,7 +218,7 @@ For a clean-history migration, keep the original repository and any historical e
 2. The reusable core consists of README, modules, workflows, architecture, instruction-kits, metamod, scripts, tests, templates, dependency requirements, .gitignore and the reviewed CI configuration. Review every file and any attribution before sharing. Keep personal roadmaps, research notes, conversation transcripts and historical evaluation evidence outside this reusable repository in an appropriate private workspace. Retain only generic evaluation cases and reusable guidance here. The empty context.json is optional; do not migrate populated private context. Do not copy old adoption records into public source merely for convenience.
 3. Regenerate both reference files using the cleaned sources. Run the repository validator, unit tests and freshness check with Python 3.12+ and the reviewed development requirements. Audit all exported bytes, including generated files and hidden configuration, with a secret scanner and a personal-information review; scanner success is not proof of anonymity. If genuine credentials were exposed, rotate them. Confirm that no old owner URLs, private paths, identifying data or original history remain in the export.
 4. Initialize a new Git repository only in the reviewed export. Before the first commit, verify the intended author/committer name and email (a GitHub-provided no-reply email if appropriate), signing settings, staged files, remote URL and privacy settings. Inspect both author and committer metadata after committing. Create/push to the new repository only when the user authorizes it. Keep the old repository intact until backup and new-repository verification are complete.
-5. Update the canonical README URL in ChatGPT custom instructions, agent startup configuration, external links and project guidance records as appropriate. Retain stable module IDs and versions. A fresh history has new commit identities: historical adoption revisions cannot be resolved from it. Preserve original records and historical evidence privately; explicitly review and re-adopt the new baseline where appropriate. Do not silently rewrite initial/effective historical commit identities or fabricate a mapping. Confirm manual CI and generated references on the new repository, and review permissions/visibility, workflow logs and artifacts separately.
+5. Update the canonical README URL in assistant custom instructions (such as ChatGPT's), agent startup configuration, external links and project guidance records as appropriate. Retain stable module IDs and versions. A fresh history has new commit identities: historical adoption revisions cannot be resolved from it. Preserve original records and historical evidence privately; explicitly review and re-adopt the new baseline where appropriate. Do not silently rewrite initial/effective historical commit identities or fabricate a mapping. Confirm manual CI and generated references on the new repository, and review permissions/visibility, workflow logs and artifacts separately.
 
 Removing history from a new repository does not erase copies, forks, caches, past disclosures or the old repository. Do not publish the snapshot before reviewing it. No migration or deletion is performed by these instructions.
 
