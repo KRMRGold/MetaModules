@@ -2,7 +2,7 @@
 id: milestone-specification-and-reconstruction
 name: milestone-specification-and-reconstruction
 type: specialized
-version: "0.1.0"
+version: "0.2.0"
 related: [Development-State-Machine-Workflow, testing-and-verification, context-continuity]
 purpose: Reconcile an accepted project state into a coherent milestone specification that can guide reconstruction and be evaluated in a fresh session.
 use_when: The user wants a reconstruction-ready specification for a significant accepted project state, a deliberate milestone, or an experiment in reproducing an application from its documentation.
@@ -33,6 +33,14 @@ When the user chooses to capture a significant accepted state:
 The development workflow may guide the project, but it is not an app-specific design source that must be merged into the milestone document. The milestone should record which workflow version was used where that context matters.
 
 A successful reproduction test provides evidence that the milestone communicates the design well. It cannot guarantee identical results across models, tools, or environments.
+
+## Optional reconstruction cost benchmark
+
+Compare original development (where recorded) with independent fresh-session rebuilds of the same accepted behavior: initial design only; milestone specification; milestone plus a source-grounded architecture map; and other deliberately chosen context variants. Do not supply the original implementation or hidden conversation history unless that is an explicitly labeled experimental condition. Freeze the target revision and equivalent acceptance tests, and hold model, tools, permissions and environment constant where practical. Record differences, repeat trials where justified, and include failed/abandoned attempts, retries, tool calls, human interventions and test outcomes. Compare only equivalent accepted results; failed runs remain useful evidence and must not disappear from the report.
+
+Track per-run and per-milestone input/output token consumption, elapsed time and known or estimated monetary cost; include all iterations, distinguish cumulative from incremental totals, and avoid double-counting shared calls. Preserve provider-reported usage, tokenizer estimates and missing values separately, with coverage and method. For original development use actual historical evidence when available; Git history alone cannot recover exact token usage. Treat missing original usage as unknown, not zero, and do not infer savings without a comparable baseline. Use [Development Observability](development-observability.md) for the historical record and [Architecture Mapping and Comprehension](architecture-mapping-and-comprehension.md) for the optional architecture input.
+
+This experiment is opt-in; use authorized no-cost/local routes where feasible and do not incur charges without permission. Record NOT RUN or BLOCKED when the required evidence or environment is unavailable. A benchmark assesses reconstruction efficiency under the recorded conditions, not universal savings.
 
 ## Storage and verification
 
