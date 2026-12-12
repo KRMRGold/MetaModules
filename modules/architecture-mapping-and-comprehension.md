@@ -2,7 +2,7 @@
 id: architecture-mapping-and-comprehension
 name: Architecture Mapping and Comprehension
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [pafc, code-review-and-change-assurance, Development-State-Machine-Workflow, visual-communication-and-prototyping]
 purpose: Explain software architecture through source-grounded system maps, component relationships, dependencies, data flows and execution paths.
 use_when: Understand a codebase, visualize architecture, trace a feature across components, locate the impact of a proposed change, or identify evidence-backed architecture improvement opportunities.
@@ -31,6 +31,10 @@ Start with the actual question, current source revision and relevant project con
 ## Optional architecture improvement survey
 
 Use observed friction, frequently changed areas (when history is accessible), difficult tests, repeated logic, coupled responsibilities and leaky interfaces to identify a small number of candidates. For each, explain the current boundary, evidence of the problem, proposed boundary, expected payoff, risks and smallest useful migration. Apply a deletion thought experiment: would removing the abstraction disperse its logic across callers or simplify the system? Prefer interfaces that hide meaningful complexity and enable behavioral tests over extra layers that merely rename it. Compare against doing nothing and preserve stable working code without demonstrated benefit. Show before/after diagrams when helpful using [Visual Communication and Prototyping](visual-communication-and-prototyping.md). Keep the survey read-only until the user authorizes a refactor, then use the development workflow and verification gates. Prior art: [improve-codebase-architecture](https://www.aihero.dev/skills-improve-codebase-architecture).
+
+## Retrospective architecture view
+
+At a completed or accepted project revision, optionally generate an as-built map from the actual code, manifests, interfaces and tests. Start with a system/component view and drill into dependencies, data flow, key execution paths and relevant changes between revisions. Link nodes to source paths or symbols and record the exact revision, evidence, exclusions and unverified runtime behavior. Prefer reproducible on-demand views; do not require a new diagram for every release. Keep the resulting architecture distinct from the record of how the project was developed; see [Development Observability](development-observability.md). A source-grounded map can also be an optional input to a controlled milestone reconstruction experiment.
 
 ## Maintenance
 
