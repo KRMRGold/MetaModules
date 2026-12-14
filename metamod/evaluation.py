@@ -1,7 +1,9 @@
 """Score recorded observations for repeatable MetaModules scenarios."""
 
 import json
+from datetime import date, timedelta
 from pathlib import Path
+from uuid import uuid4
 
 CASES = Path(__file__).with_name("evaluation-cases.json")
 EVIDENCE_SOURCES = {"visible-chat", "tool-output", "repository-check", "assistant-report"}
@@ -145,3 +147,129 @@ def run_evaluation(record_path, template_id, *, as_json=False):
     if counts["fail"]:
         return 1
     return 2 if counts["unverified"] else 0
+
+
+# Optional task-level evidence; keep records private and separate from curated cases.
+USAGE_VERSION = "1.0.0"
+USAGE_CHECKS = [
+    {"id": "relevant", "expectation": "Module was materially relevant to the task.",
+     "sources": ["visible-chat", "repository-check"]},
+    {"id": "loaded", "expectation": "Canonical instructions were retrieved or observably reused.",
+     "sources": ["tool-output"]},
+    {"id": "applied", "expectation": "Observable behavior followed the module's applicable guidance.",
+     "sources": ["visible-chat", "repository-check", "tool-output"]},
+]
+USAGE_RUBRIC = {"id": "module-usage", "version": USAGE_VERSION, "checks": USAGE_CHECKS}
+
+
+def usage_template():
+    return {
+        "schema_version": USAGE_VERSION,
+        "run_id": str(uuid4()),
+        "date": date.today().isoformat(),
+        "surface": "Browser ChatGPT",
+        "modules": {},
+    }
+
+
+def usage_summary(directory, *, days=7, as_of=None):
+    if days < 1:
+        raise ValueError("days must be positive")
+    end = date.today() if as_of is None else as_of
+    try:
+        start = end - timedelta(days=days - 1)
+    except OverflowError as exc:
+        raise ValueError("date range is too large") from exc
+    if not directory.is_dir():
+        raise ValueError(f"Evidence directory does not exist: {directory}")
+    totals = {}
+    seen = set()
+    runs = 0
+    for path in sorted(directory.glob("*.json")):
+        try:
+            record = read_json(path)
+            if not isinstance(record, dict) or record.get("schema_version") != USAGE_VERSION:
+                raise ValueError("Expected a module-usage record with schema_version 1.0.0")
+            run_id = record.get("run_id")
+            if not isinstance(run_id, str) or not run_id.strip():
+                raise ValueError("run_id must be a nonempty string")
+            if run_id in seen:
+                raise ValueError(f"Duplicate run_id: {run_id}")
+            seen.add(run_id)
+            raw_date = record.get("date")
+            if not isinstance(raw_date, str):
+                raise ValueError("date must be YYYY-MM-DD")
+            day = date.fromisoformat(raw_date)
+            if day.isoformat() != raw_date:
+                raise ValueError("date must be YYYY-MM-DD")
+            surface = record.get("surface")
+            if not isinstance(surface, str) or not surface.strip():
+                raise ValueError("surface must name the environment used")
+            modules = record.get("modules")
+            if not isinstance(modules, dict):
+                raise ValueError("modules must be an object keyed by stable module ID")
+            for module, observations in modules.items():
+                if not module.strip():
+                    raise ValueError("module ID must not be empty")
+                report = evaluate(USAGE_RUBRIC, {
+                    "scenario_version": USAGE_VERSION,
+                    "surface": surface,
+                    "observations": observations,
+                })
+                if not start <= day <= end:
+                    continue
+                status = {item["id"]: item["status"] for item in report["checks"]}
+                row = totals.setdefault(module, {
+                    "observations": 0,
+                    "relevant": 0, "irrelevant": 0, "relevance_unknown": 0,
+                    "loaded": 0, "not_loaded": 0, "load_unknown": 0,
+                    "applied": 0, "not_applied": 0, "application_unknown": 0,
+                    "relevant_loaded": 0, "relevant_applied": 0,
+                    "missed": 0, "unnecessary": 0,
+                })
+                row["observations"] += 1
+                for check, keys in {
+                    "relevant": ("relevant", "irrelevant", "relevance_unknown"),
+                    "loaded": ("loaded", "not_loaded", "load_unknown"),
+                    "applied": ("applied", "not_applied", "application_unknown"),
+                }.items():
+                    row[keys[STATUSES.index(status[check])]] += 1
+                if status["relevant"] == "pass":
+                    if status["loaded"] == "pass":
+                        row["relevant_loaded"] += 1
+                    elif status["loaded"] == "fail":
+                        row["missed"] += 1
+                    if status["applied"] == "pass":
+                        row["relevant_applied"] += 1
+                elif status["relevant"] == "fail" and status["loaded"] == "pass":
+                    row["unnecessary"] += 1
+            if start <= day <= end:
+                runs += 1
+        except (ValueError, OSError) as exc:
+            raise ValueError(f"{path.name}: {exc}") from exc
+    return {
+        "schema_version": USAGE_VERSION,
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "recorded_runs": runs,
+        "modules": dict(sorted(totals.items())),
+    }
+
+
+def print_usage_summary(report):
+    print(f"Module usage: {report['start']} through {report['end']} "
+          f"({report['recorded_runs']} recorded tasks)")
+    print("Only recorded observations are counted; absent modules/tasks are unassessed.")
+    for module, row in report["modules"].items():
+        print(f"  {module}: {row['observations']} observations; "
+              f"relevant {row['relevant']}, irrelevant {row['irrelevant']}, "
+              f"relevance unknown {row['relevance_unknown']}; "
+              f"loaded {row['loaded']}, not loaded {row['not_loaded']}, "
+              f"load unknown {row['load_unknown']}; "
+              f"applied {row['applied']}, not applied {row['not_applied']}, "
+              f"application unknown {row['application_unknown']}; "
+              f"relevant loaded {row['relevant_loaded']}/{row['relevant']}, "
+              f"relevant applied {row['relevant_applied']}/{row['relevant']}; "
+              f"missed {row['missed']}, unnecessary {row['unnecessary']}")
+    if not report["modules"]:
+        print("No module observations in this period.")

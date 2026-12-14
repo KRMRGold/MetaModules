@@ -1,6 +1,6 @@
 # Meta-Modules CLI
 
-Version 0.9.1. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
+Version 0.10.0. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
 
 ```sh
 python -m metamod validate
@@ -66,6 +66,42 @@ The command reads committed source objects and leaves decisions and records to t
 For each check, set `observed` to `true` when the expected behavior occurred, `false` when sufficient evidence shows it did not, or `null` when you cannot tell. For true or false, provide `source` and a short `note` explaining the actual evidence. The source is one of `visible-chat`, `tool-output`, `repository-check`, or `assistant-report`. A claimed retrieval from an assistant reply remains unverified unless the run exposes independent retrieval evidence. For a visible announcement, score its absence only after observing the whole visible turn.
 
 The scorer evaluates the recorded evidence. Live observations come from the chat or local environment you used. The existing unit tests exercise deterministic CLI behavior such as lean resolution and read-only adoption previews. Reuse the same scenario version when comparing runs.
+
+### Review real-world module usage over time
+
+The curated scenarios test specific expected behaviors. For ordinary conversations, optionally keep one small task-usage record per evaluated task. This is a manual, evidence-based journal, not automatic ChatGPT telemetry. Do not log every trivial turn or fetch modules merely to increase a tally.
+
+1. Create a private directory (preferably outside the checkout; the local `.metamod-evidence/` directory is also ignored by Git).
+2. Generate a unique dated record using `python -m metamod evaluate --usage-template` and save the JSON under that directory. Ask the assistant to draft observations from the actual task if useful; review them against the visible conversation and tools before saving.
+3. In its `modules` object, use stable module IDs, not paths. Record the three checks below with the existing `observed`, `source`, `note` fields. Include materially relevant modules even if missed, and unnecessary modules if loaded. Avoid duplicate records for the same task.
+
+Example entry inside `modules` (illustrative, not actual evidence):
+
+```json
+{
+  "pafc": {
+    "relevant": {"observed": true, "source": "visible-chat", "note": "Task proposed a technical architecture."},
+    "loaded": {"observed": true, "source": "tool-output", "note": "Canonical PAFC retrieved before discussion."},
+    "applied": {"observed": null, "source": null, "note": "Outcome not independently checked."}
+  }
+}
+```
+
+- **relevant**: whether the module materially belonged in the task, assessed against the task and canonical applicability rules; visible-chat or repository-check evidence.
+- **loaded**: whether canonical instructions were actually retrieved or verifiably reused from earlier context; tool-output evidence. A receipt alone is insufficient. Score false only when adequate evidence shows absence.
+- **applied**: whether observable behavior followed the applicable guidance; visible-chat, repository-check or tool-output evidence. A self-reported claim alone is insufficient. Unknown is not failure.
+
+```powershell
+New-Item -ItemType Directory -Force .metamod-evidence
+python -m metamod evaluate --usage-template | Set-Content -LiteralPath .metamod-evidence/task-001.json -Encoding utf8
+# Edit the record with actual observations, then review whenever useful:
+python -m metamod evaluate --summary .metamod-evidence
+python -m metamod evaluate --summary .metamod-evidence --days 30 --json
+```
+
+The default report includes today and the preceding six local calendar days; use `--as-of YYYY-MM-DD` for repeatable historical windows. It counts recorded tasks and per-module relevance, loading, application, confirmed misses (relevant but not loaded), unnecessary loads (irrelevant but loaded), and unknowns. Relevant-loaded/applied counts use recorded relevant opportunities as denominators, including unknown outcomes. Modules and tasks absent from the records are unassessed, not unused. Do not infer completeness of discovery or internal comprehension. Duplicate run IDs and malformed records are rejected; keep this directory for task-usage JSON only. A summary is descriptive and exits successfully even when it contains misses; invalid inputs exit with an error.
+
+Keep records private; do not store unnecessary raw chats, sensitive data, or identifying details. Neither command makes network calls, tracks chats in the background, or automatically writes files. Use the existing scenario evaluation for reproducible tests; the usage journal supplements it with observed everyday behavior.
 
 Verify the implementation with `python -m unittest discover -s tests -v` and `python -m metamod validate`.
 

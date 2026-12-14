@@ -4,14 +4,15 @@ import hashlib
 import json
 import re
 import sys
+from datetime import date
 import yaml
 from pathlib import Path
 
 from metamod.adoptions import check_adoptions, print_adoption_report
-from metamod.evaluation import run_evaluation
+from metamod.evaluation import run_evaluation, usage_template, usage_summary, print_usage_summary
 from scripts.validate_repository import ROOT, markdown_files, read_front_matter, validate_repository
 
-__version__ = "0.9.1"
+__version__ = "0.10.0"
 
 def catalog(root=ROOT):
     errors = validate_repository(root)
@@ -147,10 +148,26 @@ def main():
     evaluation_mode = evaluation.add_mutually_exclusive_group()
     evaluation_mode.add_argument("evidence", nargs="?", type=Path, help="Recorded observations in JSON")
     evaluation_mode.add_argument("--template", metavar="SCENARIO", help="Print a blank evidence record")
+    evaluation_mode.add_argument("--usage-template", action="store_true", help="Print a blank private task-usage record")
+    evaluation_mode.add_argument("--summary", type=Path, metavar="DIRECTORY", help="Summarize private task-usage records")
+    evaluation.add_argument("--days", type=int, help="Summary window in days (default: 7)")
+    evaluation.add_argument("--as-of", type=date.fromisoformat, help="Summary end date (default: today)")
     evaluation.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "evaluate":
+            if args.summary is None and (args.days is not None or args.as_of is not None):
+                raise ValueError("--days and --as-of require --summary")
+            if args.usage_template:
+                print(json.dumps(usage_template(), indent=2, ensure_ascii=False))
+                return 0
+            if args.summary is not None:
+                report = usage_summary(args.summary, days=7 if args.days is None else args.days, as_of=args.as_of)
+                if args.json:
+                    print(json.dumps(report, indent=2, ensure_ascii=False))
+                else:
+                    print_usage_summary(report)
+                return 0
             return run_evaluation(args.evidence, args.template, as_json=args.json)
         if args.command in {"check-adoptions", "review-adoptions"}:
             include_review = args.command == "review-adoptions"

@@ -15,3 +15,6 @@ htmlcov/
 *.key
 .DS_Store
 Thumbs.db
+
+# Private optional MetaModules task evidence
+.metamod-evidence/

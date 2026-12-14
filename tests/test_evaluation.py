@@ -4,8 +4,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import date
 
-from metamod.evaluation import CASES, EVIDENCE_SOURCES, evaluate, read_json, template
+from metamod.evaluation import CASES, EVIDENCE_SOURCES, evaluate, read_json, template, usage_template, usage_summary
 
 
 class EvaluationTests(unittest.TestCase):
@@ -112,3 +113,85 @@ class EvaluationTests(unittest.TestCase):
             result = cli(str(path))
             self.assertEqual(result.returncode, 1)
             self.assertIn("Duplicate JSON key", result.stderr)
+
+
+class UsageSummaryTests(unittest.TestCase):
+    @staticmethod
+    def obs(value, source="visible-chat"):
+        return {"observed": value, "source": source, "note": "Synthetic test evidence"}
+
+    def write_record(self, directory, name, day, modules, run_id=None):
+        record = usage_template()
+        record.update(date=day, modules=modules)
+        if run_id is not None:
+            record["run_id"] = run_id
+        (directory / name).write_text(json.dumps(record), encoding="utf-8")
+        return record
+
+    def test_window_and_tallies_distinguish_misses_extra_and_unknowns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            self.write_record(directory, "a.json", "2026-12-08", {
+                "pafc": {"relevant": self.obs(True), "loaded": self.obs(True, "tool-output"),
+                         "applied": self.obs(True)},
+                "extra": {"relevant": self.obs(False), "loaded": self.obs(True, "tool-output")},
+            })
+            self.write_record(directory, "b.json", "2026-12-14", {
+                "pafc": {"relevant": self.obs(True), "loaded": self.obs(False, "tool-output"),
+                         "applied": self.obs(False)},
+                "unknown": {"relevant": self.obs(True),
+                            "loaded": self.obs(True, "assistant-report")},
+            })
+            self.write_record(directory, "old.json", "2026-12-07", {"outside": {}})
+            self.write_record(directory, "future.json", "2026-12-15", {"outside": {}})
+            report = usage_summary(directory, as_of=date(2026, 12, 14))
+            self.assertEqual(report["start"], "2026-12-08")
+            self.assertEqual(report["recorded_runs"], 2)
+            self.assertNotIn("outside", report["modules"])
+            pafc = report["modules"]["pafc"]
+            self.assertEqual((pafc["relevant"], pafc["loaded"], pafc["applied"],
+                              pafc["missed"], pafc["relevant_loaded"], pafc["relevant_applied"]),
+                             (2, 1, 1, 1, 1, 1))
+            self.assertEqual(report["modules"]["extra"]["unnecessary"], 1)
+            unknown = report["modules"]["unknown"]
+            self.assertEqual((unknown["load_unknown"], unknown["application_unknown"],
+                              unknown["missed"]), (1, 1, 0))
+
+    def test_rejects_duplicate_runs_and_bad_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            record = self.write_record(directory, "a.json", "2026-12-14", {})
+            self.write_record(directory, "b.json", "2026-12-14", {}, record["run_id"])
+            with self.assertRaisesRegex(ValueError, "Duplicate run_id"):
+                usage_summary(directory)
+            (directory / "b.json").unlink()
+            self.write_record(directory, "b.json", "2026-12-14", {
+                "pafc": {"loaded": {"observed": True, "source": "tool-output"}}
+            })
+            with self.assertRaisesRegex(ValueError, "needs a source and evidence note"):
+                usage_summary(directory)
+            with self.assertRaisesRegex(ValueError, "days must be positive"):
+                usage_summary(directory, days=0)
+
+    def test_cli_template_and_summary(self):
+        repo = Path(__file__).resolve().parents[1]
+        def cli(*args):
+            return subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", "-m", "metamod", "evaluate", *args],
+                cwd=repo, capture_output=True, encoding="utf-8",
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            result = cli("--usage-template")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            record = json.loads(result.stdout)
+            self.assertEqual(record["modules"], {})
+            (directory / "task.json").write_text(result.stdout, encoding="utf-8")
+            result = cli("--summary", str(directory), "--as-of", record["date"], "--json")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["recorded_runs"], 1)
+            self.assertEqual(json.loads(result.stdout)["modules"], {})
+            result = cli("--summary", str(directory))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("No module observations", result.stdout)
+            self.assertNotEqual(cli("--days", "7").returncode, 0)
