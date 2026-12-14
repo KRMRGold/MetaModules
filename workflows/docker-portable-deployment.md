@@ -70,6 +70,10 @@ Test clean supported hosts, already-installed dependencies, missing dependencies
 
 Dockerfile, .dockerignore, optional Compose/config example, recipient-facing quick start, supported-platform matrix, image/version identification, test evidence and known limitations. Keep native packaging if needed. Integrate CI/CD only when useful; container packaging must remain independently usable.
 
+## Optional container-security prior art
+
+[Red Red Oak](https://github.com/kingQueue/Red-Red-Oak) wraps Trivy with local image scanning, root-cause reports, a policy gate, rule-based repairs and optional AI-assisted repairs. Consider it for manually initiated pre-publication image checks alongside direct Trivy scans; repository privacy and secret/history checks remain separate. Evaluate on a disposable, non-production image or an existing reviewed local build in scan/report-only mode first. Review scanner/database provenance and policy exclusions, compare results against direct Trivy, and verify application behavior separately before accepting any proposed repair. External model use, file changes, CI integration and publication require their applicable authorization. This is a research candidate, not an adopted requirement or verified integration.
+
 ## References
 
 [Docker build best practices](https://docs.docker.com/build/building/best-practices/), [Compose](https://docs.docker.com/compose/), [multi-platform builds](https://docs.docker.com/build/building/multi-platform/). Verify current documentation for selected runtime and platform before implementation.
