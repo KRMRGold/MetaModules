@@ -2,8 +2,8 @@
 id: code-review-and-change-assurance
 name: code-review-and-change-assurance
 type: specialized
-version: "0.3.0"
-related: [testing-and-verification, Development-State-Machine-Workflow, sandboxing-and-safe-execution]
+version: "0.4.0"
+related: [testing-and-verification, Development-State-Machine-Workflow, sandboxing-and-safe-execution, ui-and-design-continuity, progressive-formalization]
 purpose: Review proposed software changes systematically for correctness, maintainability, security, scope control, and evidence quality before acceptance.
 use_when: A code change, pull request, generated patch, agent-produced implementation, or meaningful configuration change needs review beyond confirming that tests pass.
 ---
@@ -46,6 +46,8 @@ Inspect the changed code and the surrounding context needed to understand it. Co
 - **Tests:** Do tests verify meaningful observable behavior, edge cases, and failure paths? Could they pass while the implementation is still wrong?
 
 Follow relevant data and control flow across file boundaries. A review limited to changed lines can miss assumptions or side effects in their callers and dependencies.
+
+For interface changes, apply [UI and Design Continuity](ui-and-design-continuity.md): compare analogous existing components and interaction conventions, check shared theme/component reuse and identify unintended visual or behavioral drift. For consolidation of repeated values or patterns, apply [Progressive Formalization](progressive-formalization.md): check scope, semantic ownership, override policy and whether new constraints or abstractions are justified. Distinguish source review from rendered evidence.
 
 ### Review specification and standards separately
 

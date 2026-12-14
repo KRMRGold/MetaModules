@@ -2,8 +2,8 @@
 id: testing-and-verification
 name: testing-and-verification
 type: specialized
-version: "0.1.3"
-related: [Development-State-Machine-Workflow]
+version: "0.2.0"
+related: [Development-State-Machine-Workflow, ui-and-design-continuity, progressive-formalization]
 purpose: Design, implement, execute, and maintain meaningful automated tests so software changes are supported by behavioral evidence rather than assumptions.
 use_when: The user is developing, debugging, reviewing, or maintaining software and needs a suitable test strategy, stronger regression protection, or reliable verification.
 ---
@@ -53,6 +53,10 @@ Test interactions between components that can fail at their boundaries, such as 
 Test the highest-value user journeys through the actual application boundary when the environment supports it. Examples include opening the app, creating or editing content, saving and reopening it, importing/exporting data, and handling a recoverable failure.
 
 For desktop, mobile, media, networking, or hardware-dependent software, identify platform-specific behavior that ordinary unit tests cannot establish. Run suitable UI automation, smoke tests, packaging checks, or manual device checks as appropriate. Clearly label checks that cannot be executed in the current environment.
+
+### Visual and design continuity checks
+
+For changed interfaces, follow [UI and Design Continuity](ui-and-design-continuity.md) and choose proportionate rendered checks, representative component states, theme propagation, responsive layouts, accessibility, or screenshot comparisons. Review intentional visual baseline changes before accepting them. For playgrounds, verify temporary edits, scope, reset, and explicit adoption without accidental persistence. For formalized properties, contracts and invariants, follow [Progressive Formalization](progressive-formalization.md) and verify consumers, defaults, valid overrides and invalid states as appropriate. Report visual/runtime checks not run.
 
 ### Regression tests
 

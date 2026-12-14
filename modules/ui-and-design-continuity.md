@@ -1,0 +1,43 @@
+---
+id: ui-and-design-continuity
+name: UI and Design Continuity
+type: specialized
+version: "0.1.0"
+related: [pafc, progressive-formalization, application-property-inspector, visual-communication-and-prototyping, code-review-and-change-assurance, testing-and-verification]
+purpose: Preserve established visual and interaction conventions as applications evolve while supporting reversible, granular experimentation and deliberate redesign.
+use_when: Add or modify an interface, theme, component, layout, control, settings surface, design system, or live design playground in an existing application.
+---
+
+# UI and Design Continuity
+
+## 1. Inherit established design
+
+Before adding UI, inspect the actual neighboring components, shared styles, theme tokens, interaction patterns and project design. The accepted implementation and documented intent are complementary evidence; resolve meaningful conflicts rather than blindly copying a defect or assuming an undocumented convention. Reuse the existing component, variant, theme or behavior when appropriate. Check typography, color, spacing, size, borders, icons, control states, focus, accessibility, terminology, menu behavior and navigation. Equivalent actions should be recognizable and behave consistently. Do not introduce arbitrary local styling or redesign unaffected areas without reason.
+
+Treat maturity as local to a feature or pattern, not a mandatory project stage. Early exploration can be flexible; recurring accepted patterns become shared conventions as evidence warrants. During routine feature work preserve established conventions; during deliberate redesign compare alternatives and propagate accepted changes to affected consumers. Preserve intentional exceptions and explain new ones.
+
+## 2. Encode decisions in the application
+
+Prefer semantic theme tokens, shared components and behavior contracts over duplicated literals and instructions that must be remembered. Scope a property to the smallest meaningful owner (instance, component family, screen, workspace, theme or application). Identical current values do not necessarily mean identical design intent. Avoid a universal component or token system before real commonality exists. Follow [Progressive Formalization](progressive-formalization.md) for promotion and demotion of decisions.
+
+## 3. Granular live design playgrounds
+
+When repeated visual adjustments cause friction, consider a reversible playground that uses the actual implemented UI rather than requiring the developer to reconstruct it in a separate design tool. A component sandbox, preview route, developer-only panel or in-app inspector may be sufficient; choose according to the application's stack and workflow. Separate design tools remain useful for early concepts and alternatives.
+
+Expose meaningful approved properties through [Application Property Inspector](application-property-inspector.md), for example card dimensions, min/max sizes, spacing, padding, alignment, grouping, control order, button placements, icon size, knob size and placement, labels, typography, colors, borders, opacity, scrollbars, visibility, breakpoints and layout variants. Provide typed controls (sliders with exact numeric entry where useful, toggles, selectors, color pickers, drag/reorder where supported), clear units and scope, meaningful bounds and keyboard access. Discover candidates from real code, including hard-coded values that could become safe customization points. Do not expose arbitrary internals or every variable.
+
+Use actual reusable components, themes and representative content. Support isolated component previews and, where useful, whole-screen or full-app previews to reveal interactions, responsive constraints, clipping, overflow and related states. Allow comparison with the accepted baseline, temporary overrides, reset/revert, and saving named experimental presets or exporting a structured delta when useful. Keep drafts separate from accepted defaults and user data; use the real source of truth through a safe adapter. Make application of a change an explicit decision, with scope and affected consumers visible. Do not silently persist changes to production settings or overwrite accepted defaults. A developer-only playground should be disabled or safely inaccessible in production unless intended as a user-facing feature.
+
+A theme editor changes appearance; a broader design playground may additionally explore structure, layout and interaction variants within approved boundaries. Structural changes may require real code refactoring rather than arbitrary runtime edits. Start with the controls needed for the current friction, expand from use, and avoid requiring a universal inspector or design-tool dependency.
+
+## 4. Verification and adoption
+
+Before accepting interface changes, compare representative existing and new controls, render the actual affected states where possible, and verify theme propagation, layout responsiveness, accessibility and behavior. Check meaningful interactions such as disabled/hover/focus/selected states and narrow layouts. Use targeted component tests, screenshot comparisons or manual visual checks proportionate to risk; do not equate passing functional tests with visual consistency. An accepted redesign may intentionally change a visual baseline; update it only after reviewing the intended difference. Report missing runtime or visual evidence.
+
+Record stable decisions in existing canonical project design and encode them in shared implementation when useful. Preserve experiments as optional presets only if useful; do not create separate permanent documents for every iteration.
+
+## Prior art
+
+- [Storybook Controls](https://storybook.js.org/docs/essentials/controls) and [Args](https://storybook.js.org/docs/writing-stories/args): interactive component properties and reusable preview states.
+- [Design Tokens Community Group Format Module](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/): interoperable design token representation and references. A full token exchange standard is optional, not required.
+- [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots): screenshot-based regression checks where appropriate.

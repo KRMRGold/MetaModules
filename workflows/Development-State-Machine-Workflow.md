@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "2.0.0"
-related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery]
+version: "2.1.0"
+related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v2.0.0
+## Reusable Workflow Prompt v2.1.0
 
-- **Workflow version:** 2.0.0
+- **Workflow version:** 2.1.0
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -308,6 +308,8 @@ For a feature of meaningful complexity, the design should cover:
 8. **Boundaries:** what is out of scope.
 9. **Acceptance checks:** observable evidence of success.
 10. **Risks and alternatives:** relevant trade-offs and reasonable options.
+
+For interface work, consult [UI and Design Continuity](../modules/ui-and-design-continuity.md) before implementation and during verification: inherit accepted UI patterns and consider a granular design playground when iterative changes create friction. For emerging repeated values, behaviors or architecture decisions, consult [Progressive Formalization](../modules/progressive-formalization.md) to choose suitable scope, mutability, reuse and enforcement. Preserve exploration and avoid premature abstraction; apply deliberate redesign or contract changes only within agreed scope.
 
 ### Pre-implementation architecture review
 

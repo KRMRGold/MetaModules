@@ -2,8 +2,8 @@
 id: application-property-inspector
 name: application-property-inspector
 type: specialized
-version: "0.1.1"
-related: [pafc, existing-knowledge-and-emerging-technologies, intent-and-clarity, testing-and-verification]
+version: "0.2.0"
+related: [pafc, existing-knowledge-and-emerging-technologies, intent-and-clarity, testing-and-verification, ui-and-design-continuity, progressive-formalization]
 purpose: Guide an AI assistant in inspecting an existing application, identifying appropriate editable properties, designing a property schema, and implementing an integrated inspector suited to the application's architecture.
 use_when: The user wants to add an inspector, developer panel, live configuration editor, theme editor, or structured interface for inspecting and changing selected application properties.
 ---
@@ -92,6 +92,10 @@ Prefer, in order:
 - A deliberate refactor when no safe extension point exists.
 
 Avoid direct mutation of private internals, arbitrary object traversal, reflection-based write access, or fragile selectors when the application provides a better interface.
+
+### Design playgrounds and property evolution
+
+For granular exploration of an implemented interface, follow [UI and Design Continuity](ui-and-design-continuity.md). Prefer real components and scoped draft overrides for card sizes, placement, knobs, spacing, themes and layout alternatives. Offer baseline comparison, reset and explicit adoption when useful. Follow [Progressive Formalization](progressive-formalization.md) to decide whether an experimental value should remain local, become a setting, become a shared default/token, or require an intentional code refactor. Do not make a runtime inspector a general-purpose source editor or allow edits to invariants.
 
 ## 4. Define a Property Schema
 
