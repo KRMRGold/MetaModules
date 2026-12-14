@@ -67,6 +67,18 @@ For each check, set `observed` to `true` when the expected behavior occurred, `f
 
 The scorer evaluates the recorded evidence. Live observations come from the chat or local environment you used. The existing unit tests exercise deterministic CLI behavior such as lean resolution and read-only adoption previews. Reuse the same scenario version when comparing runs.
 
+### Browser-first retrospective evaluation
+
+A request such as **"Evaluate MetaModules this week"**, **"MetaModules evaluation"**, or **"How well did you use MetaModules over the past week?"** triggers an on-demand review. The user need not supply module names, run commands, maintain a daily journal, or repeat context that can be recovered through authorized history access.
+
+1. Use the current canonical README, consent boundaries and Quick Reference to establish the evaluation criteria. Inspect relevant module bodies and existing evaluation guidance as necessary.
+2. Default to today and the preceding six local calendar days unless the user specifies another period. Recover available prior chats, receipts, relevant tool evidence and existing private evaluation records through authorized mechanisms. Use the user's specified period rather than searching unrelated personal material. Do not assume history access is complete or ask for manual exports before trying available retrieval.
+3. Identify distinct observable tasks or chat turns and their materially relevant modules. Count each module once per assessed task; distinguish confirmed retrieval/reuse, observed application, missed relevant modules, unnecessary loads and unknowns. A receipt or historical summary reporting retrieval is a reported claim, not independent tool evidence. If only partial history is available, report the actual sample and avoid extrapolating to all conversations. Do not classify an unobserved module as unused or a missing receipt as a confirmed missed retrieval.
+4. Return a compact dated report with the number of assessed tasks, per-module tallies, evidence examples or links where available, notable omissions or over-reading, unverified claims, and a few actionable improvements. Include the period and history coverage limitations. If useful, separate self-reported use from verified use rather than losing the former entirely. Use the existing evidence rules below; never present a model's self-assessment as independent verification.
+5. Keep the review read-only by default. Do not publish private conversation evidence, automatically write logs, or require the CLI. Offer an export or saved private record only if useful; ask for missing evidence only when it materially affects the requested evaluation. If no prior evidence can be recovered, explain the gap and provide a clearly labeled review of whatever evidence is available.
+
+This is an on-demand retrospective, not background tracking. A fresh conversation may recover only summaries or a subset of prior chats; neither the repository nor its evaluator grants access to private chat history. Use the curated scenarios for controlled experiments and the optional local records below when stronger repeatability or longitudinal tracking is needed.
+
 ### Review real-world module usage over time
 
 The curated scenarios test specific expected behaviors. For ordinary conversations, optionally keep one small task-usage record per evaluated task. This is a manual, evidence-based journal, not automatic ChatGPT telemetry. Do not log every trivial turn or fetch modules merely to increase a tally.
