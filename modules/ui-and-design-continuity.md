@@ -2,13 +2,23 @@
 id: ui-and-design-continuity
 name: UI and Design Continuity
 type: specialized
-version: "0.1.0"
+version: "0.2.0"
 related: [pafc, progressive-formalization, application-property-inspector, visual-communication-and-prototyping, code-review-and-change-assurance, testing-and-verification]
-purpose: Preserve established visual and interaction conventions as applications evolve while supporting reversible, granular experimentation and deliberate redesign.
-use_when: Add or modify an interface, theme, component, layout, control, settings surface, design system, or live design playground in an existing application.
+purpose: Design clear, minimal, usable interfaces and preserve established visual and interaction conventions while supporting reversible experimentation.
+use_when: Design, build, refine or review an interface, including UI copy, layout, controls, themes, settings, design systems and live design playgrounds in new or existing applications.
 ---
 
 # UI and Design Continuity
+
+## 0. Minimal UI and purposeful text
+
+Default to the simplest interface that makes the user’s task clear and efficient. Every visible element should earn its space through navigation, action, content, orientation, state, or feedback. Preserve the application’s intended identity and useful information density; minimalism does not require a sparse or generic visual style.
+
+- Prefer short, familiar, action-oriented labels and established project terminology. Remove redundant headings, filler subtitles, promotional copy, repeated explanations, decorative badges, needless status messages and duplicate controls. Do not explain an interaction that is already self-evident.
+- Express hierarchy through layout, spacing, grouping, typography and consistent controls. Use recognizable icons where their meaning is clear; provide accessible names and helpful tooltips or visible labels when meaning is ambiguous.
+- Keep frequent actions direct and discoverable. Put genuinely secondary or advanced options in appropriate menus, details or settings, using progressive disclosure without adding friction to common tasks.
+- Preserve actionable empty states, validation, warnings, progress, unsaved-state indicators, recovery guidance, accessibility and necessary onboarding. Transient feedback should clear or be dismissible when no longer useful; persistent important state must remain apparent.
+- Review the actual rendered interface in representative states. For each proposed text or control, ask what the user loses if it is removed or consolidated. Retain it when it meaningfully improves understanding, access, control or safety; otherwise simplify it. Avoid arbitrary word counts or hiding essential information merely to make a screen look cleaner.
 
 ## 1. Inherit established design
 
@@ -32,11 +42,13 @@ A theme editor changes appearance; a broader design playground may additionally 
 
 ## 4. Verification and adoption
 
-Before accepting interface changes, compare representative existing and new controls, render the actual affected states where possible, and verify theme propagation, layout responsiveness, accessibility and behavior. Check meaningful interactions such as disabled/hover/focus/selected states and narrow layouts. Use targeted component tests, screenshot comparisons or manual visual checks proportionate to risk; do not equate passing functional tests with visual consistency. An accepted redesign may intentionally change a visual baseline; update it only after reviewing the intended difference. Report missing runtime or visual evidence.
+Before accepting interface changes, compare representative existing and new controls, render the actual affected states where possible, and verify theme propagation, layout responsiveness, accessibility and behavior. Apply the minimal UI review in §0 to changed surfaces: check visible copy for redundancy, control hierarchy and discoverability, and whether essential feedback remains clear. Check meaningful interactions such as disabled/hover/focus/selected states and narrow layouts. Use targeted component tests, screenshot comparisons or manual visual checks proportionate to risk; do not equate passing functional tests with visual consistency. An accepted redesign may intentionally change a visual baseline; update it only after reviewing the intended difference. Report missing runtime or visual evidence.
 
 Record stable decisions in existing canonical project design and encode them in shared implementation when useful. Preserve experiments as optional presets only if useful; do not create separate permanent documents for every iteration.
 
 ## Prior art
+
+- [Nielsen Norman Group: 10 Usability Heuristics Applied to Complex Applications](https://www.nngroup.com/articles/usability-heuristics-complex-applications/): aesthetic and minimalist design, staged disclosure, clear feedback and recognition rather than recall.
 
 - [Storybook Controls](https://storybook.js.org/docs/essentials/controls) and [Args](https://storybook.js.org/docs/writing-stories/args): interactive component properties and reusable preview states.
 - [Design Tokens Community Group Format Module](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/): interoperable design token representation and references. A full token exchange standard is optional, not required.
