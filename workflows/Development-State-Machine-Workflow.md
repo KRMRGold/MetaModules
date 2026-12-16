@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "2.1.0"
+version: "2.2.0"
 related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v2.1.0
+## Reusable Workflow Prompt v2.2.0
 
-- **Workflow version:** 2.1.0
+- **Workflow version:** 2.2.0
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -127,6 +127,8 @@ When considering a workflow change:
 7. use the revised workflow and continue evaluating its results.
 
 **Revision rationale (2.0.0):** Milestone reconstruction was useful in one project, but the user does not routinely use it. Move the former S11 into an optional module so ordinary completion has no milestone requirement. This changes the state-machine contract; previously recorded adoption versions and explicit historical pins remain intact. Existing milestone documents are not deleted or rewritten.
+
+**Revision rationale (2.2.0):** Repeated UI refinement requests identify avoidable text and interface clutter. Expand the existing UI and Design Continuity module to cover purposeful copy and minimalism, and explicitly consult it during interface design and acceptance. This adds UI-specific guidance without changing the state machine, existing adoption records, or non-UI checks.
 
 Distinguish observed evidence from assumptions and expectations. A successful result in one context is useful evidence, but does not by itself prove that the same practice works in every context.
 
@@ -309,7 +311,7 @@ For a feature of meaningful complexity, the design should cover:
 9. **Acceptance checks:** observable evidence of success.
 10. **Risks and alternatives:** relevant trade-offs and reasonable options.
 
-For interface work, consult [UI and Design Continuity](../modules/ui-and-design-continuity.md) before implementation and during verification: inherit accepted UI patterns and consider a granular design playground when iterative changes create friction. For emerging repeated values, behaviors or architecture decisions, consult [Progressive Formalization](../modules/progressive-formalization.md) to choose suitable scope, mutability, reuse and enforcement. Preserve exploration and avoid premature abstraction; apply deliberate redesign or contract changes only within agreed scope.
+For interface work, consult [UI and Design Continuity](../modules/ui-and-design-continuity.md) before implementation and during verification: inherit accepted UI patterns, minimize unnecessary text and controls without losing usability or accessibility, and consider a granular design playground when iterative changes create friction. Include a proportionate rendered UI review for the changed surfaces in the acceptance criteria. For emerging repeated values, behaviors or architecture decisions, consult [Progressive Formalization](../modules/progressive-formalization.md) to choose suitable scope, mutability, reuse and enforcement. Preserve exploration and avoid premature abstraction; apply deliberate redesign or contract changes only within agreed scope.
 
 ### Pre-implementation architecture review
 
@@ -554,6 +556,7 @@ Before accepting a feature:
 - [ ] Required checks and actual results are recorded as PASS, FAIL, BLOCKED, or NOT RUN; for any BLOCKED or NOT RUN check, automation was attempted where practical and the blocker and minimum human action are stated.
 - [ ] Failed checks were fixed in a new version and relevant regression tests rerun.
 - [ ] Failed candidates and useful evidence remain traceable.
+- [ ] For interface changes, UI and Design Continuity was applied: unnecessary copy and controls were removed, established design patterns and essential feedback remain clear, and actual visual checks or their limitations are recorded.
 - [ ] Compatibility and persistence were checked where relevant.
 - [ ] Maintenance documentation accurately records the accepted implementation, exact version, and evidence.
 - [ ] Code/build artifact versions are independent and their history is clear.
