@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.2"
+version: "0.7.3"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -50,6 +50,18 @@ Apply the [Context Continuity cold-start walk test](../modules/context-continuit
 [Engelbart's Augmenting Human Intellect (1962)](https://www.dougengelbart.org/content/view/138/) frames intellectual effectiveness as a property of the human and the tools, representations, methods and training available to them. Its Sections II-A and IV motivate evaluating Meta-Modules as part of a human-directed working environment and using observed gains to guide subsequent improvements, rather than treating more capable models or more orchestration as ends in themselves.
 
 [Clief Notes](https://www.skool.com/cliefnotes/about) describes file-based AI environments, reusable prompts and computing fundamentals intended to remain useful across model changes. Consider its concrete examples alongside ICM Architect for portable guidance, durable artifacts and minimal context assembly. Public description inspected; course content and comparative effectiveness remain unverified. Compare the existing lean startup and cold-start walk against any proposed additions using task correctness, handoff effort, context cost and user control. Neither reference changes adopted workflows or tool permissions.
+
+### Engineering workflow and learning systems (prior art)
+
+Reviewed 2026-12-16 from Lauren Tan's public repositories and the Cursor plugin sources. These are comparison candidates only, not adopted instructions or dependencies.
+
+- [pstack](https://github.com/poteto/plugins/tree/main/pstack): compare its task-specific playbooks and composable engineering principles with the existing Development State Machine Workflow; particularly [blinded skill evaluation](https://github.com/poteto/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md), [decision trails](https://github.com/poteto/plugins/tree/main/pstack/skills/show-me-your-work), [architecture sketches](https://github.com/poteto/plugins/tree/main/pstack/skills/architect), [comparative alternatives](https://github.com/poteto/plugins/tree/main/pstack/skills/arena), and [structural enforcement of recurring lessons](https://github.com/poteto/plugins/tree/main/pstack/skills/principle-encode-lessons-in-structure). Evaluate these within existing modules and evidence gates rather than installing a second workflow.
+- [Brainmaxxing](https://github.com/poteto/brainmaxxing) and [Continual Learning](https://github.com/poteto/plugins/tree/main/continual-learning): selective reflection, retrospective transcript mining, pruning and consolidation of durable knowledge; compare with context continuity and the existing weekly evaluation. Preserve explicit review, scoped private evidence and canonical instruction ownership rather than automatically promoting inferred preferences.
+- [How](https://github.com/poteto/how): source-grounded architecture explanation, independent exploration of complex questions and optional critique; compare with Architecture Mapping and Comprehension.
+- [Verification Skill Example](https://github.com/poteto/verification-skill-example): feature-level behavior inventory and real user-path verification with evidence of effects and persistence. Fictional example with the automation driver omitted; evaluate alongside Testing and Verification and Demo Creation.
+- [Noodle](https://github.com/poteto/noodle): skill-defined scheduling, event-driven backlog orchestration and isolated execution; useful comparison for optional runtime adapters, not a replacement for metadata-first discovery or the current human-directed workflow.
+
+Assess concrete improvements through comparable ordinary tasks, evidence of actual instruction use, outcome correctness and context overhead. Keep existing consent, branch, adoption and acceptance contracts. The referenced documents were inspected; runtime performance, cost, effectiveness and platform compatibility have not been independently tested.
 
 ## 2. What to Test
 
