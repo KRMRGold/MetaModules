@@ -10,7 +10,7 @@ MetaModules was born while building [Chess the Infinity](https://github.com/KRMR
 
 **Try it:** Start with the foundational guidance below or browse the [AI Quick Reference](Meta-Modules-Quick-Reference.md). The Python CLI and validation tools are documented in [metamod](metamod/README.md).
 
-**Evaluate MetaModules:** In a new chat, ask "Evaluate MetaModules this week" (or specify a period). Follow the [browser-first retrospective evaluation](metamod/README.md#browser-first-retrospective-evaluation) using available conversation evidence and the existing evaluation criteria. Recover authorized history before asking the user for it; report coverage and uncertainty. No CLI or daily logging is required for an on-demand review.
+**Evaluate MetaModules:** In a new chat, ask "Evaluate MetaModules this week" (or specify a period). Follow the [browser-first retrospective evaluation](metamod/README.md#browser-first-retrospective-evaluation) using available conversation evidence and the existing evaluation criteria. Recover authorized history before asking the user for it; report coverage and uncertainty. No CLI or daily logging is required for an on-demand review. To assess whether a proposed instruction change actually improves behavior, use the optional [blinded comparison protocol](metamod/README.md#blinded-comparison-of-instruction-variants).
 
 **Development:** Markdown/YAML modules, Python tooling, generated references and automated tests.
 

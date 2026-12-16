@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "2.2.0"
+version: "2.3.0"
 related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v2.2.0
+## Reusable Workflow Prompt v2.3.0
 
-- **Workflow version:** 2.2.0
+- **Workflow version:** 2.3.0
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -129,6 +129,8 @@ When considering a workflow change:
 **Revision rationale (2.0.0):** Milestone reconstruction was useful in one project, but the user does not routinely use it. Move the former S11 into an optional module so ordinary completion has no milestone requirement. This changes the state-machine contract; previously recorded adoption versions and explicit historical pins remain intact. Existing milestone documents are not deleted or rewritten.
 
 **Revision rationale (2.2.0):** Repeated UI refinement requests identify avoidable text and interface clutter. Expand the existing UI and Design Continuity module to cover purposeful copy and minimalism, and explicitly consult it during interface design and acceptance. This adds UI-specific guidance without changing the state machine, existing adoption records, or non-UI checks.
+
+**Revision rationale (2.3.0):** Add selectable task-specific execution paths within the existing development state machine, informed by [pstack's playbooks](https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode/playbooks). These sharpen the method and evidence for distinct kinds of work without changing state transitions, acceptance, consent, Git defaults, or existing adoption records. Comparative effectiveness remains to be evaluated.
 
 Distinguish observed evidence from assumptions and expectations. A successful result in one context is useful evidence, but does not by itself prove that the same practice works in every context.
 
@@ -312,6 +314,21 @@ For a feature of meaningful complexity, the design should cover:
 10. **Risks and alternatives:** relevant trade-offs and reasonable options.
 
 For interface work, consult [UI and Design Continuity](../modules/ui-and-design-continuity.md) before implementation and during verification: inherit accepted UI patterns, minimize unnecessary text and controls without losing usability or accessibility, and consider a granular design playground when iterative changes create friction. Include a proportionate rendered UI review for the changed surfaces in the acceptance criteria. For emerging repeated values, behaviors or architecture decisions, consult [Progressive Formalization](../modules/progressive-formalization.md) to choose suitable scope, mutability, reuse and enforcement. Preserve exploration and avoid premature abstraction; apply deliberate redesign or contract changes only within agreed scope.
+
+### Task-specific execution paths
+
+Classify the task by its intended outcome, not by a keyword alone. Use the relevant path below within the existing state machine; if a task changes category, choose the appropriate path again. These are method variations, not additional states or mandatory documents. Scale the plan to risk, use existing design and maintenance records, and keep all applicable acceptance gates and consent boundaries.
+
+| Task | Execution path | Evidence before completion |
+|---|---|---|
+| Read-only investigation | Define the question; inspect current source, history and relevant contracts; trace behavior; verify claims against available evidence; explain findings and unknowns. | Source-grounded answer with scope and limits; no implementation or repository writes unless separately authorized. |
+| Bug fix | Reproduce the reported defect on the affected surface; establish the expected behavior; form and test hypotheses; fix the confirmed cause with a scoped change; rerun the original reproduction and adjacent checks. | Failing-before and passing-after evidence when feasible. If reproduction or a failing test is impractical, state the specific limitation and use the closest informative check; do not claim an unobserved defect is fixed. |
+| Performance | Identify the observed bottleneck; measure a representative baseline; profile or instrument to locate the cause; change the smallest justified part; repeat the same measurement and regression checks. | Comparable before/after results, workload and environment, measurement uncertainty, and preserved correctness. Avoid optimizations justified only by intuition. |
+| Feature | Trace existing behavior and analogous components; define the user flow, data shape, ownership and interfaces; resolve meaningful design choices; implement a scoped candidate; verify real behavior, failure paths and persistence. | Agreed acceptance criteria, inspected change, real user-path evidence where supported, and regression results. Use the full S1–S3 design path for substantive work. |
+| Refactor | Define the preserved behavior and baseline; establish or inspect regression checks; simplify one coherent boundary at a time; remove superseded internal code only when its callers and compatibility obligations are addressed; verify equivalence. | Before/after behavioral checks and a reviewed diff. Intentional behavior changes require a separate explicit design decision. |
+| Exploratory prototype | Name the decision or uncertainty; inspect prior art; choose a lightweight, reversible experiment or two meaningful alternatives when warranted; observe results; discard or explicitly retire the prototype and use the chosen direction in the normal implementation path. | Observations, trade-offs and a recommended decision; a prototype is not a production candidate or acceptance proof. Keep experiments separate from accepted source and obtain permission for restricted tools, new Git worktrees or execution boundaries. |
+
+When an ambiguity concerns an observable fact, use a small authorized test or source inspection to resolve it before asking the user. Reserve questions for meaningful product preferences, scope, consent and other decisions evidence alone cannot settle. Do not execute an experiment when read-only evidence is sufficient or the tools are unavailable. For larger multi-step work, finish each coherent unit with its own verification before moving on, preserving the accepted baseline and agreed Git workflow.
 
 ### Pre-implementation architecture review
 
