@@ -1,10 +1,8 @@
-# Meta-Modules
+# MetaModules
 
-A modular collaboration framework for AI assistants and agents.
+A modular instruction framework for AI assistants and agents.
 
-This repository contains a modular instruction system for working with AI assistants and agents across conversations, tasks, and projects.
-
-The goal is to help AI assistants and agents discover and use the right instructions, workflows, and capabilities for the current task without requiring the user to know every available module in advance.
+MetaModules was born while building [Chess the Infinity](https://github.com/KRMRGold/Chess-The-Infinity) with AI: I needed the assistant to stay consistent and stop hallucinating. It grew from a development state machine into a system that helps an assistant discover and use the right instructions, workflows, and capabilities for the current task, without the user having to know every available module in advance.
 
 **Core mechanics:** Discover relevant modules through metadata, load canonical instructions selectively, preserve user control over tool use, and verify development work against explicit evidence.
 
