@@ -10,6 +10,7 @@ from pathlib import Path
 
 from metamod.adoptions import check_adoptions, print_adoption_report
 from metamod.evaluation import run_evaluation, usage_template, usage_summary, print_usage_summary
+from metamod.reliability import reliability_template, run_reliability
 from scripts.validate_repository import ROOT, markdown_files, read_front_matter, validate_repository
 
 __version__ = "0.10.0"
@@ -150,12 +151,19 @@ def main():
     evaluation_mode.add_argument("--template", metavar="SCENARIO", help="Print a blank evidence record")
     evaluation_mode.add_argument("--usage-template", action="store_true", help="Print a blank private task-usage record")
     evaluation_mode.add_argument("--summary", type=Path, metavar="DIRECTORY", help="Summarize private task-usage records")
+    evaluation_mode.add_argument("--reliability", type=Path, metavar="RECORD", help="Score a Code Reliability Index record (arXiv:2612.12651, adapted)")
+    evaluation_mode.add_argument("--reliability-template", action="store_true", help="Print a blank Code Reliability Index record")
     evaluation.add_argument("--days", type=int, help="Summary window in days (default: 7)")
     evaluation.add_argument("--as-of", type=date.fromisoformat, help="Summary end date (default: today)")
     evaluation.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "evaluate":
+            if args.reliability_template:
+                print(json.dumps(reliability_template(), indent=2, ensure_ascii=False))
+                return 0
+            if args.reliability is not None:
+                return run_reliability(args.reliability, as_json=args.json)
             if args.summary is None and (args.days is not None or args.as_of is not None):
                 raise ValueError("--days and --as-of require --summary")
             if args.usage_template:

@@ -67,6 +67,17 @@ For each check, set `observed` to `true` when the expected behavior occurred, `f
 
 The scorer evaluates the recorded evidence. Live observations come from the chat or local environment you used. The existing unit tests exercise deterministic CLI behavior such as lean resolution and read-only adoption previews. Reuse the same scenario version when comparing runs.
 
+### Code Reliability Index
+
+Score a recorded coding session with an adaptation of the Code Reliability Index from Kavathekar et al., *Measuring the Mistakes: Evaluating Code Hallucinations in LLMs* (arXiv:2612.12651): mapping, naming, resource, and logic hallucinations, with logic always reported separately, plus a MetaModules compliance-evidence category so unconfirmed module loading is scored visibly instead of assumed. Severity is 0-100, lower is better.
+
+```powershell
+python -m metamod evaluate --reliability-template
+python -m metamod evaluate --reliability .\session-reliability.json
+```
+
+Worked example: [Chess the Infinity, 2026-12-15](examples/code-reliability-chess-2026-12-15.md) rescoring the 12 retrospective clusters (mean severity 24.38/100; module loading confirmed 0/12), with its record in `examples/chess-2026-12-15-reliability.json`.
+
 ### Browser-first retrospective evaluation
 
 A request such as **"Evaluate MetaModules this week"**, **"MetaModules evaluation"**, or **"How well did you use MetaModules over the past week?"** triggers an on-demand review. The user need not supply module names, run commands, maintain a daily journal, or repeat context that can be recovered through authorized history access.
