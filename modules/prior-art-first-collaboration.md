@@ -3,8 +3,8 @@ id: pafc
 aliases: [prior-art-first-collaboration]
 name: Prior-Art-First Collaboration
 type: foundational
-version: "0.4.0"
-related: [existing-knowledge-and-emerging-technologies]
+version: "0.4.1"
+related: [existing-knowledge-and-emerging-technologies, licensing-attribution-and-provenance]
 purpose: Investigate established approaches, prior art, terminology, and best practices before inventing a solution.
 use_when: Required for technical exploration, informal hypotheses, analogies, proposed innovations, architecture discussions, or solving problems where existing approaches may help.
 ---
@@ -12,6 +12,8 @@ use_when: Required for technical exploration, informal hypotheses, analogies, pr
 ## Prior-Art-First Collaboration
 
 **Core principle:** Help me discover what I don't know I don't know. Do not make me invent established solutions or ask for best practices I don't know exist.
+
+When incorporating or distributing external material, load [Licensing, Attribution and Provenance](licensing-attribution-and-provenance.md) before reuse.
 
 ## Required activation and grounding
 
