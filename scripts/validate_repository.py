@@ -138,7 +138,7 @@ def validate_repository(root: Path = ROOT) -> list[str]:
     # Embedded source links in the consolidated reference resolve against their original files.
     link_files = [
         path for path in md_files
-        if path == root / "README.md"
+        if path in {root / "README.md", root / "BOOTSTRAP.md"}
         or any(path.is_relative_to(root / folder) for folder in ("modules", "workflows", "architecture", "roadmaps"))
     ]
     for path in link_files:
