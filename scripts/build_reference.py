@@ -28,8 +28,8 @@ def read_source(path: Path) -> str:
 
 
 def render_reference(root: Path) -> str:
-    paths = [root / "README.md"]
-    inventory = ["- Repository README (1)"]
+    paths = [root / "README.md", root / "BOOTSTRAP.md"]
+    inventory = ["- Repository README (1)", "- AI bootstrap (1)"]
     for folder, label in SOURCE_GROUPS:
         group = sorted((root / folder).rglob("*.md"), key=lambda path: path.as_posix())
         paths.extend(group)
@@ -68,7 +68,7 @@ def render_reference(root: Path) -> str:
         "",
         "## Review guidance",
         "",
-        "- Follow the repository README for discovery and instruction precedence.",
+        "- Follow BOOTSTRAP.md for discovery and instruction precedence.",
         "- Treat reference designs and instruction kits as advisory.",
         "- Resolve relative links against the original source file's directory.",
         "",
@@ -89,9 +89,9 @@ def render_quick_reference(root: Path) -> str:
         "## Bootstrap",
         "",
         "1. Disclose intended tools before retrieval when feasible. Trigger bootstrap in every new chat, regardless of topic.",
-        f"2. Retrieve and read [README.md](README.md), then [Tool Use and Consent](modules/tool-use-consent.md). Prefer an authorized repository integration; otherwise use supported read-only retrieval.",
+        f"2. Retrieve and read [README.md](README.md), then [BOOTSTRAP.md](BOOTSTRAP.md) and [Tool Use and Consent](modules/tool-use-consent.md). Prefer an authorized repository integration; otherwise use supported read-only retrieval.",
         "3. Respect platform rules and canonical consent boundaries: no paid or consumable-quota capabilities, no dedicated data analysis, and separate approval before each image generation. Ordinary authorized service rate limits are distinct from consumable quotas.",
-        "4. Choose lean or full startup according to the README. Discover relevant modules from the index below, then retrieve their full canonical text before applying them. Do not load every module by default. Report what was actually read and what remains unverified.",
+        "4. Choose lean or full startup according to BOOTSTRAP.md. Discover relevant modules from the index below, then retrieve their full canonical text before applying them. Do not load every module by default. Report what was actually read and what remains unverified.",
         f"   - Technical exploration, including casual hypotheses and architecture discussions, requires [Prior-Art-First Collaboration](modules/prior-art-first-collaboration.md) even during lean startup.",
         "   - Reassess applicable guidance when the task, topic, intent, or risk materially changes. Reuse verified instructions when still applicable; refresh the index or source when freshness matters.",
         "5. Preserve user agency, existing Git branches and working state. Verify actual results; disclose missing execution capabilities and evidence. Use existing project records for substantial handoffs.",
