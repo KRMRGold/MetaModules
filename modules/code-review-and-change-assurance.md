@@ -2,7 +2,7 @@
 id: code-review-and-change-assurance
 name: code-review-and-change-assurance
 type: specialized
-version: "0.4.0"
+version: "0.5.0"
 related: [testing-and-verification, Development-State-Machine-Workflow, sandboxing-and-safe-execution, ui-and-design-continuity, progressive-formalization]
 purpose: Review proposed software changes systematically for correctness, maintainability, security, scope control, and evidence quality before acceptance.
 use_when: A code change, pull request, generated patch, agent-produced implementation, or meaningful configuration change needs review beyond confirming that tests pass.
@@ -55,13 +55,9 @@ For substantive changes, explicitly evaluate two distinct questions: does the ca
 
 ## 3. Distinguish Review from Testing
 
-- A passing test suite does not establish that the change is well-designed, secure, or complete.
-- Source inspection does not establish runtime behavior.
-- Static-analysis output is evidence about the checks it actually performs, not a general approval.
-- A reviewer must not describe an unexecuted test as passed.
-- A test author should not weaken or remove meaningful assertions merely to make a candidate pass.
+Passing tests do not prove design quality, security or completeness; source inspection does not prove runtime behavior. Static analysis supports only the checks it performs.
 
-Use [Testing and Verification](testing-and-verification.md) for test strategy and execution evidence. Use [Sandboxing and Safe Execution](sandboxing-and-safe-execution.md) when code or tools will be executed and their permissions or isolation matter.
+[Testing and Verification](testing-and-verification.md) owns test strategy, [test quality](testing-and-verification.md#4-coverage-and-test-quality) and [execution evidence](testing-and-verification.md#7-evidence-and-reporting). Consult those rules when reviewing tests: never weaken meaningful assertions to pass or report an unexecuted test as passed. Consult [Sandboxing and Safe Execution](sandboxing-and-safe-execution.md) when execution permissions or isolation matter.
 
 ## 4. Independence and Reviewer Roles
 

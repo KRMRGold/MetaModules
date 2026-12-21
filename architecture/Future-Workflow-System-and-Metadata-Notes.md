@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.6"
+version: "0.7.7"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -488,6 +488,21 @@ These are optional content roles orthogonal to module types and authority. No ne
 **Pilot:** [Progressive Formalization](../modules/progressive-formalization.md) uses concise canonical directives, distinct explanatory roles and retained examples. [Weather Pattern](../modules/weather-pattern.md) adds contrasting evocative fragments while preserving creative authority and the existing exploration loop. Git history retains the earlier versions for matched A/B comparison; there is no duplicate canonical module.
 
 Use the existing [blinded comparison protocol](../metamod/README.md#linguistic-minimalism-trials) to evaluate correctness, restraint, usefulness, user recognition and retrieval cost separately. An evocative response need not be shorter to be better. No empirical result or cross-model equivalence is claimed. Established progressive disclosure and the existing context-first research above remain the baseline; this is an editing/evaluation experiment, not a claim of a novel linguistic theory or learned model representation.
+
+#### Reduce cross-module redundancy without losing behavior
+
+Use canonical ownership by responsibility, not a universal compression ratio. Initial consolidation boundaries:
+
+| Shared responsibility | Canonical owner | Distinct local application |
+|---|---|---|
+| Project setup and adoption defaults | [Bootstrap](../BOOTSTRAP.md#defaults-for-substantial-projects) | Capability & Agency recommends them |
+| Intent and clarification | [Intent & Clarity](../modules/intent-and-clarity.md) | Discovery finds possibilities; Refinement improves an existing target |
+| Context recovery and handoff | [Context Continuity](../modules/context-continuity.md) | Development workflow owns software pause/save/resume steps |
+| Compression and source selection | [Context Compression & Retrieval](../modules/context-compression-and-retrieval.md) | Continuity triggers context recovery |
+| Test quality and evidence | [Testing and Verification](../modules/testing-and-verification.md) | Code Review assesses correctness, standards and findings |
+| Source-grounded architecture maps | [Architecture Mapping and Comprehension](../modules/architecture-mapping-and-comprehension.md) | As-built maps use the same method; development observability records process |
+
+Consent, workflow acceptance, safeguards, examples that change interpretation and expressive language are not expendable duplicates. References do not imply automatic activation or retrieval success. Assess overlap by intended behavior and exceptions, not just matching words; compare lean execution against the baseline using the redundancy trial. No automatic deduplication or general module migration is adopted.
 
 ### For DVA
 

@@ -154,7 +154,7 @@ The system should work at multiple levels:
 
 A project is one consumer of this system, not the organizing principle for the entire system.
 
-Prefer small, composable modules over one enormous instruction file. Keep the entry point concise, make modules discoverable, and avoid duplicating rules unnecessarily.
+Prefer small, composable modules over one enormous instruction file. Keep the entry point concise, make modules discoverable, and avoid duplicating rules unnecessarily. Give shared procedures one canonical owner; retain essential local guardrails and retrieve applicable linked guidance before relying on its details. See [semantic density across modules](modules/context-compression-and-retrieval.md#semantic-density-across-modules).
 
 **Packaging prior art (research only):** [HashiCorp Agent Skills](https://github.com/hashicorp/agent-skills) maintains canonical skill directories with product bundles, platform-specific plugin manifests, lifecycle metadata, ownership and supported-model documentation. Evaluate this pattern for optional Meta-Modules bundles and adapters for Codex, Claude Code and other compatible clients, preserving canonical module files, metadata-first discovery and consent boundaries. Study the [Agent Plugins specification](https://agent-plugins.org/specification) and [skill catalog](https://github.com/hashicorp/agent-skills/blob/main/SKILLS.md) before adopting a packaging format. Compatibility and lifecycle metadata should distinguish tested support from assumptions; no installation or migration is implied.
 

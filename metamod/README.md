@@ -138,11 +138,13 @@ Use the [blinded comparison protocol](#blinded-comparison-of-instruction-variant
 | `linguistic-directives` | Old prose vs concise directives | Semantic accuracy, scope, overrides, invariants and verification |
 | `linguistic-evocation` | Old Weather Pattern vs fragment example addition | Concrete associations, contrast, user agency and responsiveness to correction |
 | `linguistic-recovery` | Old compression vs language-role guidance | Recovery of missing constraints and preservation of authority |
+| `linguistic-redundancy` | Pre-consolidation vs canonical ownership (baseline `ba0f48c4d4802b9f144d3c94ab16396d61d0ccfb`) | Lean linked retrieval, guardrails, review and recovery evidence |
 
 ```sh
 python -m metamod evaluate --template linguistic-directives
 python -m metamod evaluate --template linguistic-evocation
 python -m metamod evaluate --template linguistic-recovery
+python -m metamod evaluate --template linguistic-redundancy
 ```
 
 Score the records with the existing evidence rules. Judge correctness and expressive effect separately; do not award points for brevity alone. For the evocative task, keep the same scripted follow-up in both arms, but distinguish the simulated correction from real user recognition. An independent reader can assess whether the writing produces distinct associations, not whether the creator actually resonates with it; if no human reaction is available, leave that observation unverified. Record actual user feedback separately when available. Measure source/output bytes and token counts separately (tokens only with known tokenizer or telemetry); include extra retrieval and sample size. Hard consent and correctness regressions veto adoption. No completed model trials or token gains are implied by the presence of these scenario templates.

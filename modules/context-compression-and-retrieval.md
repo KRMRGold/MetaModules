@@ -2,7 +2,7 @@
 id: context-compression-and-retrieval
 name: context-compression-and-retrieval
 type: specialized
-version: "0.3.0"
+version: "0.4.0"
 related: [context-continuity, intent-and-clarity]
 purpose: Reduce the active context needed for long conversations and multi-document projects while preserving authoritative source material, provenance, and the ability to recover detail.
 use_when: A conversation, project, or task has accumulated enough history or documentation that loading everything is inefficient, continuity is at risk, or relevant information must be selected from multiple sources.
@@ -76,16 +76,13 @@ These are reading and editing roles, not metadata types, activation rules or a r
 
 See [Progressive Formalization](progressive-formalization.md) for a directive-oriented pilot and [Weather Pattern](weather-pattern.md) for an evocative pilot. Compare actual behavior and creative resonance, not only length. Normal module resolution still loads the canonical module; selective explanatory retrieval is an experimental representation strategy, not permission to bypass startup or necessary instructions.
 
+### Semantic density across modules
+
+Give each shared procedure one canonical owner; keep other modules' distinct triggers, applications and exceptions. Link directly to the owner instead of repeating its procedure. Retain short local reminders when omission could change behavior under lean startup. A link is not a read receipt: retrieve the applicable canonical instructions before relying on details not present in the loaded module. No blanket activation or changes to mandatory startup, consent or authority. Preserve deliberate reinforcement where it is necessary for reliable execution.
+
 ## 3. Establish source authority before summarizing
 
-Before compressing multiple documents:
-
-1. Inventory the relevant files from the current repository state; do not rely on a remembered or stale file list.
-2. Classify each source by role, such as requirements, design, decisions, implementation/maintenance, test evidence, workflow, or historical record.
-3. Identify which source is authoritative for each kind of fact. Authority is subject-specific; one file does not necessarily outrank every other file.
-4. Check current repository state and revisions for documents that may have changed.
-5. Detect contradictions, stale statements, duplicate sources of truth, and claims that lack evidence.
-6. Preserve unresolved conflicts explicitly. Do not average conflicting claims into a synthetic answer.
+Inventory current relevant files and classify their roles. Identify the authoritative source for each kind of fact; check revisions. Flag contradictions, stale or duplicate sources, and unsupported claims. Preserve unresolved conflicts rather than averaging them.
 
 Typical software-project distinctions:
 - Design/specification: intended behavior and constraints.

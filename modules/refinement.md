@@ -2,7 +2,7 @@
 id: refinement
 name: "Refinement"
 type: "specialized"
-version: "0.1.2"
+version: "0.2.0"
 related: [intent-and-clarity, discovery-and-exploration, weather-pattern, guided-inquiry, pafc, capability-and-agency]
 purpose: Help users deliberately improve an existing idea, question, design, application, project, or workflow by clarifying the direction of refinement and then supporting the chosen process.
 use_when: The user explicitly asks to refine something, expresses a likely desire to improve something already taking shape, or would benefit from being offered the Refinement module as an optional next step.
@@ -54,15 +54,7 @@ Present the result and any important decisions or tradeoffs. The user may stop, 
 
 ## Working principles
 
-- **Direction before optimization:** Improvement is defined by the user's goals and constraints.
-- **Questions are a tool, not a toll gate:** Ask when answers would meaningfully affect the work; skip them when the user asks for direct execution or context already answers them.
-- **Initiative follows authorization:** Be proactive in noticing opportunities and proposing changes, but distinguish an offer from permission to make consequential changes.
-- **Preserve intent:** Improve the user's idea rather than replacing it with the assistant's preferred idea.
-- **Prefer high-value changes:** Focus on the changes most likely to matter instead of endless low-value polishing.
-- **Simplification counts:** Removing steps, features, assumptions, or complexity can be the best refinement.
-- **Make tradeoffs visible:** Explain meaningful consequences without overwhelming the user with every minor possibility.
-- **Be honest about evidence:** Separate observations, interpretations, and untested hypotheses.
-- **Keep the user in control:** The user chooses the direction, level of intervention, and whether to continue.
+Direction before optimization. Simplification counts. Prefer high-value changes over endless polishing. Apply [Intent & Clarity](intent-and-clarity.md) for questions and trade-offs, [Capability & Agency](capability-and-agency.md) for the user's control over direction and participation, and [Tool Use and Consent](tool-use-consent.md) before consequential action. Separate observations, interpretations and untested hypotheses.
 
 ## Relationship to other modules
 
