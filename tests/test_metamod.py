@@ -109,6 +109,8 @@ class ModuleTests(unittest.TestCase):
              "ci-cd-pipeline", "guidance-candidate"),
             ("Add a live inspector to edit app properties",
              "application-property-inspector", "guidance-candidate"),
+            ("Implement tunable properties with a developer playground instead of hard-coded adjustments",
+             "application-property-inspector", "guidance-candidate"),
             ("Make this draft safe to share externally by removing private details",
              "external-sharing-cleanup", "guidance-candidate"),
             ("Add regression tests for the broken mobile eraser",

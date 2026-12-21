@@ -2,7 +2,7 @@
 id: ui-and-design-continuity
 name: UI and Design Continuity
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [pafc, progressive-formalization, application-property-inspector, visual-communication-and-prototyping, code-review-and-change-assurance, testing-and-verification]
 purpose: Design clear, minimal, usable interfaces and preserve established visual and interaction conventions while supporting reversible experimentation.
 use_when: Design, build, refine or review an interface, including UI copy, layout, controls, themes, settings, design systems and live design playgrounds in new or existing applications.
@@ -32,13 +32,13 @@ Prefer semantic theme tokens, shared components and behavior contracts over dupl
 
 ## 3. Granular live design playgrounds
 
-When repeated visual adjustments cause friction, consider a reversible playground that uses the actual implemented UI rather than requiring the developer to reconstruct it in a separate design tool. A component sandbox, preview route, developer-only panel or in-app inspector may be sufficient; choose according to the application's stack and workflow. Separate design tools remain useful for early concepts and alternatives.
+During interface development, identify meaningful tunable properties early and prefer a reversible developer playground when it would make iteration easier, rather than waiting for repeated adjustment requests. Follow the development default in [Application Property Inspector](application-property-inspector.md#development-default-easy-tuning-outside-the-user-facing-app). Use the actual implemented UI rather than requiring the developer to reconstruct it in a separate design tool. A component sandbox, preview route, developer-only panel or in-app inspector may be sufficient; choose according to the application's stack and workflow. Separate design tools remain useful for early concepts and alternatives.
 
 Expose meaningful approved properties through [Application Property Inspector](application-property-inspector.md), for example card dimensions, min/max sizes, spacing, padding, alignment, grouping, control order, button placements, icon size, knob size and placement, labels, typography, colors, borders, opacity, scrollbars, visibility, breakpoints and layout variants. Provide typed controls (sliders with exact numeric entry where useful, toggles, selectors, color pickers, drag/reorder where supported), clear units and scope, meaningful bounds and keyboard access. Discover candidates from real code, including hard-coded values that could become safe customization points. Do not expose arbitrary internals or every variable.
 
 Use actual reusable components, themes and representative content. Support isolated component previews and, where useful, whole-screen or full-app previews to reveal interactions, responsive constraints, clipping, overflow and related states. Allow comparison with the accepted baseline, temporary overrides, reset/revert, and saving named experimental presets or exporting a structured delta when useful. Keep drafts separate from accepted defaults and user data; use the real source of truth through a safe adapter. Make application of a change an explicit decision, with scope and affected consumers visible. Do not silently persist changes to production settings or overwrite accepted defaults. A developer-only playground should be disabled or safely inaccessible in production unless intended as a user-facing feature.
 
-A theme editor changes appearance; a broader design playground may additionally explore structure, layout and interaction variants within approved boundaries. Structural changes may require real code refactoring rather than arbitrary runtime edits. Start with the controls needed for the current friction, expand from use, and avoid requiring a universal inspector or design-tool dependency.
+Keep developer controls in a separate preview, playground or restricted development mode by default; do not turn ordinary app screens into development tools. A user-facing theme editor changes appearance; a broader design playground may additionally explore structure, layout and interaction variants within approved boundaries. Structural changes may require real code refactoring rather than arbitrary runtime edits. Start with the controls needed for the current friction, expand from use, and avoid requiring a universal inspector or design-tool dependency.
 
 ## 4. Verification and adoption
 

@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "2.4.0"
-related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization]
+version: "2.5.0"
+related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization, application-property-inspector]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v2.4.0
+## Reusable Workflow Prompt v2.5.0
 
-- **Workflow version:** 2.4.0
+- **Workflow version:** 2.5.0
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -131,6 +131,8 @@ When considering a workflow change:
 **Revision rationale (2.2.0):** Repeated UI refinement requests identify avoidable text and interface clutter. Expand the existing UI and Design Continuity module to cover purposeful copy and minimalism, and explicitly consult it during interface design and acceptance. This adds UI-specific guidance without changing the state machine, existing adoption records, or non-UI checks.
 
 **Revision rationale (2.3.0):** Add selectable task-specific execution paths within the existing development state machine, informed by [pstack's playbooks](https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode/playbooks). These sharpen the method and evidence for distinct kinds of work without changing state transitions, acceptance, consent, Git defaults, or existing adoption records. Comparative effectiveness remains to be evaluated.
+
+**Revision rationale (2.5.0):** The SoundThing playground, website previews and inspector design work motivate making tunable properties accessible during development rather than waiting for repeated source edits. Add a conditional inspector trigger and prefer a separate, lightweight developer surface over public UI controls. This is an optional implementation method activated by relevant feature scope, not a new state or mandatory tool for existing adopters. Effectiveness remains to be evaluated.
 
 Distinguish observed evidence from assumptions and expectations. A successful result in one context is useful evidence, but does not by itself prove that the same practice works in every context.
 
@@ -313,7 +315,7 @@ For a feature of meaningful complexity, the design should cover:
 9. **Acceptance checks:** observable evidence of success.
 10. **Risks and alternatives:** relevant trade-offs and reasonable options.
 
-For interface work, consult [UI and Design Continuity](../modules/ui-and-design-continuity.md) before implementation and during verification: inherit accepted UI patterns, minimize unnecessary text and controls without losing usability or accessibility, and consider a granular design playground when iterative changes create friction. Include a proportionate rendered UI review for the changed surfaces in the acceptance criteria. For emerging repeated values, behaviors or architecture decisions, consult [Progressive Formalization](../modules/progressive-formalization.md) to choose suitable scope, mutability, reuse and enforcement. Preserve exploration and avoid premature abstraction; apply deliberate redesign or contract changes only within agreed scope.
+For interface work, consult [UI and Design Continuity](../modules/ui-and-design-continuity.md) before implementation and during verification: inherit accepted UI patterns, minimize unnecessary text and controls without losing usability or accessibility, and follow the developer playground guidance for meaningful tunable properties. Include a proportionate rendered UI review for the changed surfaces in the acceptance criteria. For emerging repeated values, behaviors or architecture decisions, consult [Progressive Formalization](../modules/progressive-formalization.md) to choose suitable scope, mutability, reuse and enforcement. Preserve exploration and avoid premature abstraction; apply deliberate redesign or contract changes only within agreed scope.
 
 ### Task-specific execution paths
 
@@ -324,6 +326,7 @@ Before implementation, select the applicable execution paths and check the trigg
 | Trigger | Guidance to apply | Evidence |
 |---|---|---|
 | A meaningful change to component boundaries, ownership of shared state, persistence, or how components communicate | Load [Architecture Mapping and Comprehension](../modules/architecture-mapping-and-comprehension.md) and use the [pre-implementation architecture review](#pre-implementation-architecture-review). | Trace one representative operation. Name what owns the state, what boundary changes, and what behavior or compatibility must be preserved. |
+| A feature introduces or changes meaningful tunable appearance, layout, timing, behavior or domain parameters, or requires repeated source edits to adjust them | Load [Application Property Inspector](../modules/application-property-inspector.md). Prefer scoped, validated properties and reuse or consider a lightweight developer playground/preview outside the ordinary user-facing UI; avoid unnecessary infrastructure. | Identify the tunable scope and existing tool or simplest justified alternative. If controls are added, verify actual edits, reset/reversion, and separation from production UI and protected state. |
 | An observed slowdown or an explicit performance goal | Use the Performance execution path below and load [Diagnostics and Observability](../modules/diagnostics-and-observability.md) to establish or diagnose a representative baseline. | Record the workload, environment and metric before optimizing; repeat the same check afterward. If blocked, state what was not measured and why. |
 | A change to how a person interacts with a web app | Apply [Testing and Verification](../modules/testing-and-verification.md). Exercise the affected interaction through the real browser entry point with the project's browser test setup, such as Playwright, where available. | Test the input and result actually changed. A keyboard pass does not verify a pointer click. If browser execution is unavailable, report the exact path left unverified. |
 

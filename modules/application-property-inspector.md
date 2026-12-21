@@ -2,10 +2,10 @@
 id: application-property-inspector
 name: application-property-inspector
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [pafc, existing-knowledge-and-emerging-technologies, intent-and-clarity, testing-and-verification, ui-and-design-continuity, progressive-formalization]
-purpose: Guide an AI assistant in inspecting an existing application, identifying appropriate editable properties, designing a property schema, and implementing an integrated inspector suited to the application's architecture.
-use_when: The user wants to add an inspector, developer panel, live configuration editor, theme editor, or structured interface for inspecting and changing selected application properties.
+purpose: Make meaningful tunable properties easy to inspect and adjust during development through lightweight editor tooling, safe property schemas, and the application's existing architecture.
+use_when: Design or implement a feature with meaningful tunable properties; avoid hard-coded adjustments; build or extend an inspector, developer playground, configuration editor, or theme editor.
 ---
 
 # Application Property Inspector
@@ -16,7 +16,17 @@ Help an AI assistant add a structured property-inspection and editing interface 
 
 The goal is not simply to draw a panel full of inputs. The assistant must discover what is safe and useful to expose, understand where each value lives, define how it is represented, connect edits to the application, and verify that the changes have the intended effect.
 
-This is an implementation method for adapting an inspector to an existing application. It is **not** a requirement to build a universal inspector framework or reusable cross-application library.
+This method applies to new features as well as existing applications. It is **not** a requirement to build a universal inspector framework or reusable cross-application library.
+
+## Development default: easy tuning outside the user-facing app
+
+- When introducing a value that is meaningfully and repeatedly tunable (appearance, layout, timing, sensitivity, behavior or domain parameters), prefer named, validated properties over hidden literals. Make approved tunables editable in the existing developer tool as part of the feature, rather than waiting for a later request to change code.
+- Prefer a lightweight development-only playground, preview route, editor tab or existing inspector outside the normal user-facing flow. Use real components and application behavior, not a duplicate mock. Do not add public settings, controls or navigation solely for development convenience.
+- Reuse the existing property registration, configuration, controls and reset mechanisms. Support quick feedback, exact values, reversible edits and comparison to defaults where useful. Keep experimental values separate from accepted defaults; promote them deliberately.
+- If no tooling exists, choose the smallest useful option: a centralized configuration with a simple preview or editor can be enough. Propose a playground when it removes meaningful iteration friction; do not build a new subsystem for every small feature.
+- Treat approved low-risk tunables as a category of the feature's development scope; do not require a separate discussion for each routine property. Explicitly register each editable property, resolve meaningful or risky exposure decisions with the maintainer, and preserve the restrictions in §7. Constants required for integrity, secrets and arbitrary internal state are not tunables.
+
+The goal is for a developer to make and evaluate ordinary adjustments without another source-code change, while the shipped application stays focused on its users.
 
 ## 1. Understand the Intended Inspector
 
@@ -31,7 +41,7 @@ First establish what the user wants to inspect or change. Possible scopes includ
 
 These are discovery categories, not a required menu structure. Use the application's concepts and the user's intended workflow to choose useful groupings.
 
-Determine whether the inspector should be a permanent dock, contextual side panel, settings page, floating window, developer-only panel, or another form. Prefer an existing application convention when one exists. Do not impose a Godot-like dock merely because Godot's Inspector is the reference.
+For development tuning, prefer the separate development surface above. For deliberate user-facing inspection, determine whether the inspector should be a permanent dock, contextual side panel, settings page, floating window, or another form. Prefer an existing application convention when one exists. Do not impose a Godot-like dock merely because Godot's Inspector is the reference.
 
 If the user has not specified the scope, inspect the application and recommend a useful first slice rather than designing an all-encompassing control surface.
 
@@ -219,7 +229,7 @@ An inspector can become a powerful control surface. Limit it deliberately.
 - Keep diagnostic and destructive operations separate from ordinary appearance or preference controls.
 - Avoid exposing internal state whose modification could corrupt documents, projects, or application data.
 
-For an inspector intended only for development, ensure it is disabled or inaccessible in production builds unless production use is explicitly intended and safely designed.
+For an inspector intended only for development, omit it from production builds or enforce a real restricted access boundary. A hidden route or menu alone is not authorization. Public previews intended for safe demonstration may expose only deliberately approved harmless controls with isolated state.
 
 ## 8. Verify the Inspector Against the Real Application
 
@@ -239,6 +249,7 @@ At minimum, verify as applicable:
 - Missing context, unavailable properties, and adapter failures are handled clearly.
 - The inspector fits the application's layout, navigation, accessibility, and interaction conventions.
 - Existing application behavior remains intact when the inspector is closed or disabled.
+- Development-only controls do not appear in or introduce access paths into the normal production experience; approved tunables can be adjusted without a source edit.
 
 Test the adapter and schema independently where useful, then test representative end-to-end edits in the actual application runtime. Do not claim a property is editable merely because its control renders. Confirm that changing it reaches the real source of truth and produces the expected result.
 
@@ -272,6 +283,12 @@ Do not build this reusable component merely because the first application needs 
 ### Related application research: AI execution inspectors
 
 Interactive AI observability and intervention is a candidate application of the inspector method to AI execution state. Explore read-only trace fields alongside deliberately editable run configuration, typed descriptors, validated adapters, scoped overrides and branch-safe changes. Historical execution records remain immutable; edits create new configurations or runs rather than rewriting provenance. This cross-reference is not a requirement to implement a universal inspector or adopt AI-specific dependencies.
+
+## Prior art
+
+- [Unreal Engine property specifiers](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-uproperties): explicit editability and scope for defaults and instances, with read-only alternatives.
+- [Unreal Engine Editor Utility Widgets](https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine): custom development tools in the editor rather than the game UI.
+- See [UI and Design Continuity](ui-and-design-continuity.md#3-granular-live-design-playgrounds) for component playgrounds and design-tool prior art.
 
 ## Success Criteria
 
