@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "2.3.0"
+version: "2.4.0"
 related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v2.3.0
+## Reusable Workflow Prompt v2.4.0
 
-- **Workflow version:** 2.3.0
+- **Workflow version:** 2.4.0
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -319,6 +319,16 @@ For interface work, consult [UI and Design Continuity](../modules/ui-and-design-
 
 Classify the task by its intended outcome, not by a keyword alone. Use the relevant path below within the existing state machine; if a task changes category, choose the appropriate path again. These are method variations, not additional states or mandatory documents. Scale the plan to risk, use existing design and maintenance records, and keep all applicable acceptance gates and consent boundaries.
 
+Before implementation, select the applicable execution paths and check the triggers below against the intended change. Retrieve the linked canonical guidance, or reuse it if already read in the current context. Apply only what matches; reroute if scope changes. This is part of planning, including lightweight work, not a new user questionnaire or approval gate.
+
+| Trigger | Guidance to apply | Evidence |
+|---|---|---|
+| A meaningful change to component boundaries, ownership of shared state, persistence, or how components communicate | Load [Architecture Mapping and Comprehension](../modules/architecture-mapping-and-comprehension.md) and use the [pre-implementation architecture review](#pre-implementation-architecture-review). | Trace one representative operation. Name what owns the state, what boundary changes, and what behavior or compatibility must be preserved. |
+| An observed slowdown or an explicit performance goal | Use the Performance execution path below and load [Diagnostics and Observability](../modules/diagnostics-and-observability.md) to establish or diagnose a representative baseline. | Record the workload, environment and metric before optimizing; repeat the same check afterward. If blocked, state what was not measured and why. |
+| A change to how a person interacts with a web app | Apply [Testing and Verification](../modules/testing-and-verification.md). Exercise the affected interaction through the real browser entry point with the project's browser test setup, such as Playwright, where available. | Test the input and result actually changed. A keyboard pass does not verify a pointer click. If browser execution is unavailable, report the exact path left unverified. |
+
+When the choice matters, record the matched trigger and actual evidence in the existing work receipt. A documentation typo alone does not trigger architecture mapping, profiling or browser testing. For an optional routing trial, compare a real performance request with a docs-only edit in fresh sessions without naming modules; use [the existing evaluation tools](../metamod/README.md#review-real-world-module-usage-over-time) to distinguish relevance, retrieval and observed application.
+
 | Task | Execution path | Evidence before completion |
 |---|---|---|
 | Read-only investigation | Define the question; inspect current source, history and relevant contracts; trace behavior; verify claims against available evidence; explain findings and unknowns. | Source-grounded answer with scope and limits; no implementation or repository writes unless separately authorized. |
@@ -548,7 +558,7 @@ The packet must be independently useful if the previous chat disappears. Do not 
 
 ## 11. Lightweight Use
 
-For a small fix, the process may be brief:
+For a small fix, check the [task-specific triggers](#task-specific-execution-paths) and keep the process brief:
 
 `identify accepted baseline → read maintenance checks → clarify expected behavior → create versioned candidate → inspect → run checks → repair/retest → preserve evidence → update maintenance notes`
 

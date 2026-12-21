@@ -2,7 +2,7 @@
 id: design-questionnaire
 name: Design Questionnaire Workflow
 type: specialized-workflow
-version: "0.1.0"
+version: "0.2.0"
 related: [guided-inquiry, pafc, Development-State-Machine-Workflow, context-continuity, visual-communication-and-prototyping, testing-and-verification]
 purpose: Turn a rough project idea into an implementation-ready design through adaptive questions, concrete examples, and explicit decisions.
 use_when: The user wants a design questionnaire, wants to be interviewed about something they are building, or needs to specify a game, application, creative tool, website, feature, or other project before building it.
@@ -115,7 +115,7 @@ The design is ready to build for the agreed scope when:
 
 Summarize the design and remaining gaps. If material decisions remain unresolved, call the design incomplete or ready only for a limited prototype. The user may accept the current scope, refine it, pause, or authorize implementation.
 
-For software, hand the accepted design into the planning/refinement stages of the current [Development State Machine Workflow](Development-State-Machine-Workflow.md), paired with [Testing and Verification](../modules/testing-and-verification.md). Record the adopted workflow version according to its rules. Implementation, testing and acceptance remain separate from this design-readiness check.
+For software, hand the accepted design into the planning/refinement stages of the current [Development State Machine Workflow](Development-State-Machine-Workflow.md), paired with [Testing and Verification](../modules/testing-and-verification.md). Before implementation, use its [task-specific triggers](Development-State-Machine-Workflow.md#task-specific-execution-paths) to select the paths and load the linked guidance that applies. If a trigger exposes an unresolved constraint or verification need, carry it into the existing design or acceptance scenarios rather than opening a new questionnaire. Record the adopted workflow version according to its rules. Implementation, testing and acceptance remain separate from this design-readiness check.
 
 A design is not complete software. Do not claim the actual behavior works until appropriate verification has been performed. For mature projects, use the same workflow for a single feature without re-interviewing the user about the whole application.
 
