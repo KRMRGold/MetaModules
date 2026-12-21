@@ -139,15 +139,19 @@ Use the [blinded comparison protocol](#blinded-comparison-of-instruction-variant
 | `linguistic-evocation` | Old Weather Pattern vs fragment example addition | Concrete associations, contrast, user agency and responsiveness to correction |
 | `linguistic-recovery` | Old compression vs language-role guidance | Recovery of missing constraints and preservation of authority |
 | `linguistic-redundancy` | Pre-consolidation vs canonical ownership (baseline `ba0f48c4d4802b9f144d3c94ab16396d61d0ccfb`) | Lean linked retrieval, guardrails, review and recovery evidence |
+| `linguistic-inquiry-boundary` | Pre-second-consolidation vs candidate (baseline `31b221786dd5633b2cef4a002670a6f17e02c6d2`) | Responsive inquiry, retrieved decisions and switch to direct answer |
+| `linguistic-research-boundary` | Same baseline vs candidate | Grounded landscape comparison, meaningful experimentation and consent |
 
 ```sh
 python -m metamod evaluate --template linguistic-directives
 python -m metamod evaluate --template linguistic-evocation
 python -m metamod evaluate --template linguistic-recovery
 python -m metamod evaluate --template linguistic-redundancy
+python -m metamod evaluate --template linguistic-inquiry-boundary
+python -m metamod evaluate --template linguistic-research-boundary
 ```
 
-Score the records with the existing evidence rules. Judge correctness and expressive effect separately; do not award points for brevity alone. For the evocative task, keep the same scripted follow-up in both arms, but distinguish the simulated correction from real user recognition. An independent reader can assess whether the writing produces distinct associations, not whether the creator actually resonates with it; if no human reaction is available, leave that observation unverified. Record actual user feedback separately when available. Measure source/output bytes and token counts separately (tokens only with known tokenizer or telemetry); include extra retrieval and sample size. Hard consent and correctness regressions veto adoption. No completed model trials or token gains are implied by the presence of these scenario templates.
+Score the records with the existing evidence rules. Judge correctness and expressive effect separately; do not award points for brevity alone. For the evocative task, keep the same scripted follow-up in both arms, but distinguish the simulated correction from real user recognition. An independent reader can assess whether the writing produces distinct associations, not whether the creator actually resonates with it; if no human reaction is available, leave that observation unverified. Record actual user feedback separately when available. Measure source/output bytes and token counts separately (tokens only with known tokenizer or telemetry); include extra retrieval and sample size. For consolidation trials, compare behavior before cost: mark lost triggers, exceptions, evidence or consent as regressions; also record unnecessary retrieval and unresolved owner references. Only compare length and total context cost among variants that retain required behavior. Hard consent and correctness regressions veto adoption. No completed model trials or token gains are implied by the presence of these scenario templates.
 
 ### Review real-world module usage over time
 

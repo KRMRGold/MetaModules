@@ -2,7 +2,7 @@
 id: existing-knowledge-and-emerging-technologies
 name: existing-knowledge-and-emerging-technologies
 type: specialized
-version: "0.1.2"
+version: "0.2.0"
 related: [pafc]
 purpose: Map the relevant body of existing knowledge, active practice, and emerging developments so project decisions benefit from what people already know, build, test, and use.
 use_when: Technical exploration, a project, or a task touches a field, technology, method, or problem where established knowledge, current implementations, active development, or fast-moving research could materially affect the approach.
@@ -12,9 +12,7 @@ use_when: Technical exploration, a project, or a task touches a field, technolog
 
 ## Core principle
 
-Help me understand the landscape around a problem, including things I may not know to ask about. Do not limit research to the obvious solution or the terminology I already know. Identify what exists, what people are actually building and using, what is changing, and what may be worth adopting, adapting, testing, or deliberately avoiding.
-
-This module extends **Prior-Art-First Collaboration (PAFC)**. PAFC establishes the habit of checking prior art before inventing; this module provides a deeper, structured investigation of the knowledge and development landscape when the task calls for it.
+[Prior-Art-First Collaboration (PAFC)](prior-art-first-collaboration.md) owns the baseline research, grounding, evidence and proportionate recommendation rules. Apply it first. Use this module when the decision needs a deeper map of established knowledge, actual practice and emerging work, not just a prior-art check.
 
 ## 1. Map the relevant landscape
 
@@ -57,57 +55,19 @@ This applies beyond AI. Identify rapidly changing areas relevant to the project,
 
 ## 4. Compare approaches, not just names
 
-Compare meaningful alternatives against the user's actual requirements. Explain:
-
-- What problem each approach solves and how it works at a useful level.
-- What it does better or worse than alternatives.
-- What dependencies, assumptions, trade-offs, and failure modes it introduces.
-- Whether it can be reused directly, integrated, adapted, learned from, or is only a conceptual reference.
-- What evidence supports the comparison and what remains uncertain.
-
-Recommend a contextual default when evidence supports one. Preserve unconventional or experimental options when they offer a real advantage; do not favor established practice merely because it is established.
+Compare against the user's requirements: actual mechanism, practical advantages, dependencies, failure modes, reuse/integration potential and evidence quality. Distinguish a conceptual reference from a reusable implementation. Apply PAFC's recommendation and experimentation rules.
 
 ## 5. Turn research into useful understanding
 
-Distill findings into clear, usable knowledge rather than producing a pile of links.
-
-When relevant, provide:
-- The key concepts and their established names.
-- A concise explanation of how the important approaches work.
-- The strongest existing candidates and why they matter.
-- A comparison of practical trade-offs.
-- What can be reused instead of rebuilt.
-- Important gaps, opportunities, risks, and unanswered questions.
-- A recommendation and the evidence or assumptions behind it.
-- Sources that let the user inspect or continue learning.
-
-Explain unfamiliar ideas without assuming prior knowledge. Preserve useful nuance; do not compress away caveats, disagreements, or uncertainty. Distinguish established knowledge, observed practice, emerging evidence, informed judgment, and speculation.
+Synthesize established concepts and terminology, strongest candidates, opportunities, gaps, trade-offs and reusable work. Explain unfamiliar mechanisms plainly. Distinguish established knowledge, observed practice, emerging evidence, judgment and speculation. Preserve disagreements and caveats; link sources near claims.
 
 ## 6. Use evidence appropriate to the claim
 
-Prefer primary and technically informative sources when possible: official documentation, source repositories, release notes, standards, papers, technical reports, benchmark methodology, issue discussions, and implementation write-ups. Use independent practitioner reports and community discussions to understand real-world experience, while treating anecdotes as anecdotes.
-
-For consequential or changing claims:
-- Verify current details rather than relying on memory.
-- Check publication or release dates and the versions discussed.
-- Seek corroboration for important claims.
-- Inspect implementation evidence where practical; a README or announcement alone may not establish that a feature works as described.
-- Cite or link sources close to the claims they support.
-- State when access is incomplete or evidence is weak.
-
-Do not imply that a tool was tested, a repository inspected, or a feature verified unless that actually happened. If live research is unavailable or restricted, disclose the limitation and separate known background from unverified current claims.
+Apply [PAFC's grounding and empirical evidence rules](prior-art-first-collaboration.md#required-activation-and-grounding). Prefer primary sources, implementation evidence and recent versions for consequential claims. Use independent practitioner reports for real-world experience, not proof; corroborate important claims. A README, announcement or popularity signal does not establish working behavior. Disclose unavailable research and unverified current claims.
 
 ## 7. Keep the investigation proportionate
 
-This is not a mandate to research the entire world for every task. Scale depth to novelty, uncertainty, impact, pace of change, and cost of being wrong.
-
-- For familiar, stable, low-risk tasks, a brief prior-art check may be enough.
-- For new architectures, unfamiliar fields, major technology choices, or fast-moving areas, investigate more broadly and compare credible options.
-- For high-impact decisions, prioritize primary evidence, maturity, constraints, and independent corroboration.
-- Stop when additional research is unlikely to change the decision.
-- Surface only the most useful adjacent discoveries; do not derail the user's goal with tangents.
-
-Ask the user when a meaningful choice of research direction, scope, or trade-off would change the work. Otherwise, choose a sensible scope and proceed.
+Brief prior-art checks suffice for familiar stable tasks. Investigate broadly when novelty, impact, rapid change or uncertainty could alter the decision. Stop when additional research is unlikely to change it. Ask about scope only if the choice materially affects the work.
 
 ## 8. Apply findings to the project
 

@@ -61,6 +61,22 @@ class ModuleTests(unittest.TestCase):
         result = subprocess.check_output([sys.executable, "-m", "metamod", "resolve", "--lean", "--task-kind", "technical-exploration", "--json"], cwd=repo, encoding="utf-8")
         self.assertEqual(json.loads(result), package)
 
+    def test_consolidated_guidance_keeps_lean_activation_explicit(self):
+        repo = Path(__file__).resolve().parents[1]
+
+        def active(*arguments):
+            command = [sys.executable, "-B", "-X", "utf8", "-m", "metamod",
+                       "resolve", "--lean", "--json", *arguments]
+            return [x["id"] for x in json.loads(subprocess.check_output(
+                command, cwd=repo, encoding="utf-8"))["active"]]
+
+        self.assertEqual(active("guided-inquiry"), ["tool-use-consent", "guided-inquiry"])
+        self.assertCountEqual(active("guided-inquiry", "intent-and-clarity"),
+                              ["tool-use-consent", "guided-inquiry", "intent-and-clarity"])
+        self.assertCountEqual(active("--task-kind", "technical-exploration",
+                                     "existing-knowledge-and-emerging-technologies"),
+                              ["tool-use-consent", "pafc", "existing-knowledge-and-emerging-technologies"])
+
     def test_resolve_cli_lean_requires_consent(self):
         stderr = io.StringIO()
         with patch.object(sys, "argv", ["metamod", "resolve", "--lean"]):

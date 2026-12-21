@@ -20,7 +20,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(ids, {
             "browser-lean-startup", "codex-substantial-task", "github-retrieval-fallback", "adoption-review", "informal-technical-exploration",
             "compact-performance", "compact-negative-control", "compact-update-recovery", "compact-context-recovery",
-            "linguistic-directives", "linguistic-evocation", "linguistic-recovery", "linguistic-redundancy",
+            "linguistic-directives", "linguistic-evocation", "linguistic-recovery", "linguistic-redundancy", "linguistic-inquiry-boundary", "linguistic-research-boundary",
         })
         for case in self.cases:
             with self.subTest(case=case["id"]):
@@ -34,7 +34,7 @@ class EvaluationTests(unittest.TestCase):
 
     def test_linguistic_trials_do_not_infer_success_from_self_report(self):
         cases = [case for case in self.cases if case["id"].startswith("linguistic-")]
-        self.assertEqual(len(cases), 4)
+        self.assertEqual(len(cases), 6)
         for case in cases:
             with self.subTest(case=case["id"]):
                 record = template(case)

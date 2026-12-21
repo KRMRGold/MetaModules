@@ -2,7 +2,7 @@
 id: environment-aware-development
 name: environment-aware-development
 type: specialized
-version: "0.2.2"
+version: "0.3.0"
 related: [Development-State-Machine-Workflow, context-continuity, testing-and-verification, tool-use-consent, sandboxing-and-safe-execution]
 purpose: Match development tasks to available execution environments and preserve progress when capabilities become unavailable.
 use_when: Developing across browser, repository integrations, local coding agents or other environments, especially when access, quotas, hardware or verification capabilities change.
@@ -40,9 +40,7 @@ Optional [stack-specific manual verification templates](../templates/verificatio
 
 ## Graceful degradation and handoff
 
-If a preferred agent reaches a limit or a capability fails, preserve the checkpoint using Context Continuity and the Development State Machine Workflow. Offer an authorized alternative, decompose into independently useful work, or defer the blocked portion. Do not lower acceptance criteria to fit the environment. Clearly distinguish source review, CI, local execution and user-reported checks; mark unavailable checks BLOCKED or NOT RUN as appropriate. Never claim remote commits preserve unseen local changes.
-
-On switching environments, reconcile branch, commit, local changes where visible, candidate state, permissions, tests and next action. Prefer existing canonical records and compact handoffs; no mandatory new environment document per project. Keep the user in control of consequential routing choices.
+When access or capability fails, use [Context Continuity](context-continuity.md#pause-anytime-checkpoint) and [Development State Machine Workflow](../workflows/Development-State-Machine-Workflow.md#10-pause-save-and-resume-at-any-time) for checkpoints and reconciliation. Offer a permitted alternative, independently useful subset, or defer. Never lower acceptance criteria or claim remote commits preserve unseen local changes. On switching environments, recheck capabilities, permissions and candidate state; distinguish local, CI, source-only and user-reported evidence. Use [Testing and Verification](testing-and-verification.md#7-evidence-and-reporting) for BLOCKED/NOT RUN and actual results. Keep routing choices proportionate and under user control.
 
 ## Success criteria
 

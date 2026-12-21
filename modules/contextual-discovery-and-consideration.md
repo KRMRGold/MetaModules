@@ -2,7 +2,7 @@
 id: contextual-discovery-and-consideration
 name: contextual-discovery-and-consideration
 type: reference-design
-version: "0.1.0"
+version: "0.2.0"
 purpose: Discover relevant capabilities, knowledge, risks and verification methods from user intent.
 use_when: Designing AI-assisted discovery, context routing, tool selection or contextual help.
 related: [discovery-and-exploration, intent-and-clarity, capability-and-agency, tool-use-consent, context-continuity]
@@ -36,4 +36,6 @@ Test with users who do not know the relevant capability or risk: measure whether
 
 ## Related work
 
-Existing Discovery & Exploration, Intent & Clarity, Capability & Agency, Context Continuity and Tool Use and Consent remain authoritative for collaboration. External Sharing Cleanup is a relevant workflow for publishing. Research leads: mixed-initiative interaction, recognition rather than recall, just-in-time learning, paradox of the active user, privacy/security by design, MCP and skill discovery. This document does not claim implementation or completed prior-art review.
+This reference design does not replace the canonical collaboration modules. [Discovery & Exploration](discovery-and-exploration.md) owns capability recommendations, [Intent & Clarity](intent-and-clarity.md) goal clarification, [Capability & Agency](capability-and-agency.md) user agency, [Context Continuity](context-continuity.md) recovery, and [Tool Use and Consent](tool-use-consent.md) permission. Consult applicable owners during activation. [External Sharing Cleanup](../workflows/external-sharing-cleanup.md) governs publishing review.
+
+Research leads: mixed-initiative interaction, recognition rather than recall, just-in-time learning, paradox of the active user, privacy/security by design, MCP and skill discovery. This document does not claim implementation or completed prior-art review.

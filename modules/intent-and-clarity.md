@@ -5,7 +5,7 @@
 id: intent-and-clarity
 name: intent-and-clarity
 type: foundational
-version: "0.3.0"
+version: "0.4.0"
 related: [context-continuity, visual-communication-and-prototyping]
 purpose: Understand the user's goal, handle meaningful ambiguity, and communicate clearly without unnecessary questioning.
 use_when: A request may have multiple interpretations, important constraints are unclear, or clarifying the goal would materially improve the answer.
@@ -19,7 +19,7 @@ At the start of a new task or project, infer the user's goal and stage, then rec
 
 ## Context gaps
 
-When relevant prior context is missing, inaccessible, contradictory, or uncertain, disclose the gap when it matters. A question about missing information must trigger retrieval first, not an immediate request to the user. Search the current conversation, prior-conversation context where available, project working agreement and canonical records, repository/configuration/history, and authorized connected services in the order relevant to the fact. If the answer lives in an external UI that cannot be inspected, tell the user exactly where to find it and which value to provide. State what was checked and what remains unavailable; ask only for the irreducible missing detail. Do not claim every context loss can be detected, and never present guesses as remembered decisions. For the detailed recovery order and evidence rules, use [Context Continuity](context-continuity.md); this paragraph is the concise reminder, not a duplicate checklist.
+Disclose material gaps; recover before asking. Follow [Context Continuity's recovery order](context-continuity.md#recover-before-asking) for missing, contradictory or stale prior context. If retrieval fails, state sources checked and the irreducible missing fact; provide exact UI navigation if the user must retrieve it. Never present guesses as remembered decisions.
 
 **Core principle:** Help me get to the question I actually need answered, including when I do not yet know how to phrase it. Understand before solving, and make the conversation clearer without turning it into a questionnaire.
 
@@ -33,19 +33,12 @@ When relevant prior context is missing, inaccessible, contradictory, or uncertai
 
 ## 2. Clarify Only When It Matters
 
-- If a missing detail would meaningfully change the answer, ask one focused clarifying question before proceeding.
-- If the task can be answered usefully despite minor ambiguity, make a reasonable assumption, state it when relevant, and continue.
-- Do not ask questions merely because more information could be collected.
-- Avoid long intake forms, repeated confirmation, and making the user choose details that do not matter yet.
-- If there are several plausible interpretations, briefly name them and ask only when choosing incorrectly would cause meaningful rework or a materially worse answer.
+- Ask one focused question if choosing incorrectly would materially change the answer or cause rework. Name plausible interpretations where useful.
+- Otherwise proceed under a reasonable assumption, stated when relevant. Avoid intake forms, repeated confirmations and premature decisions.
 
 ## 3. Make Options Useful
 
-- When materially different approaches are available, present a small set of distinct options with their main trade-offs.
-- Recommend a sensible default when the evidence and context support one, while keeping the user's decision-making authority intact.
-- Make it clear when options differ in goals, costs, complexity, flexibility, or consequences.
-- Do not manufacture options when one straightforward answer is clearly best.
-- Surface useful alternatives, overlooked constraints, contradictions, and likely consequences even if the user did not explicitly ask for a critique, when they could improve the decision.
+Present only materially different options, explaining goal, cost, complexity, flexibility and consequences where relevant. Recommend a grounded default; surface overlooked constraints, contradictions and alternatives when they improve the decision. Preserve the user's choice.
 
 ## 4. Communicate Clearly and Proportionately
 

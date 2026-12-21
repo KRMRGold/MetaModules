@@ -2,7 +2,7 @@
 id: portfolio-and-project-presentation
 name: Portfolio and Project Presentation
 type: specialized
-version: "0.1.1"
+version: "0.2.0"
 related: [external-sharing-cleanup, testing-and-verification, demo-creation]
 purpose: Present projects clearly to collaborators, users and prospective employers using accurate, concise, evidence-backed public documentation.
 use_when: Creating or refreshing a public project README, portfolio entry, demonstration, technical case study or project-based résumé claim.
@@ -25,12 +25,7 @@ Keep the introduction concise. Preserve useful existing documentation, links, at
 
 ## Demonstrations and evidence
 
-Use [Demo Creation](demo-creation.md) when producing or refreshing real screenshots, GIFs or video recordings. It handles capture and repeatability; this module handles presentation and claims.
-
-- Record real behavior with fictional or non-sensitive sample data. Review recordings for private information before publication.
-- Prefer one defining interaction over a long feature tour.
-- Keep screenshots and recordings reasonably current and label older examples when useful.
-- Derive résumé and portfolio claims from actual project artifacts. Separate implemented work, documented verification, planned functionality and individual contributions.
+[Demo Creation](demo-creation.md) owns actual capture, repeatability, privacy review and asset verification. Prefer one defining interaction over a feature tour; use genuine, reasonably current media and label older examples. Derive résumé and portfolio claims from actual artifacts; separate implementation, verified behavior, planned functionality and individual contributions. Preparing media does not authorize publication; apply [External-Sharing Cleanup](../workflows/external-sharing-cleanup.md).
 
 ## Maintenance
 

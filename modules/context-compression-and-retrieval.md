@@ -2,7 +2,7 @@
 id: context-compression-and-retrieval
 name: context-compression-and-retrieval
 type: specialized
-version: "0.4.0"
+version: "0.5.0"
 related: [context-continuity, intent-and-clarity]
 purpose: Reduce the active context needed for long conversations and multi-document projects while preserving authoritative source material, provenance, and the ability to recover detail.
 use_when: A conversation, project, or task has accumulated enough history or documentation that loading everything is inefficient, continuity is at risk, or relevant information must be selected from multiple sources.
@@ -79,6 +79,8 @@ See [Progressive Formalization](progressive-formalization.md) for a directive-or
 ### Semantic density across modules
 
 Give each shared procedure one canonical owner; keep other modules' distinct triggers, applications and exceptions. Link directly to the owner instead of repeating its procedure. Retain short local reminders when omission could change behavior under lean startup. A link is not a read receipt: retrieve the applicable canonical instructions before relying on details not present in the loaded module. No blanket activation or changes to mandatory startup, consent or authority. Preserve deliberate reinforcement where it is necessary for reliable execution.
+
+Before editing, identify each passage's language role, trigger, obligation, prohibition, exception, distinct method and evidence requirement as applicable. Preserve examples that change interpretation or evoke a useful response. Verify owner links and compare before/after behavior; if essential linked guidance is unavailable, disclose the gap and block the affected consequential action. Compare total context cost, including retrieval, only after checking semantic fidelity. A shorter representation is not an improvement if it loses behavior.
 
 ## 3. Establish source authority before summarizing
 

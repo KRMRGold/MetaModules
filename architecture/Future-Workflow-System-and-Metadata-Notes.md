@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.7"
+version: "0.7.8"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -491,18 +491,22 @@ Use the existing [blinded comparison protocol](../metamod/README.md#linguistic-m
 
 #### Reduce cross-module redundancy without losing behavior
 
-Use canonical ownership by responsibility, not a universal compression ratio. Initial consolidation boundaries:
+Use canonical ownership by responsibility, not a universal compression ratio. Consolidation boundaries:
 
 | Shared responsibility | Canonical owner | Distinct local application |
 |---|---|---|
 | Project setup and adoption defaults | [Bootstrap](../BOOTSTRAP.md#defaults-for-substantial-projects) | Capability & Agency recommends them |
-| Intent and clarification | [Intent & Clarity](../modules/intent-and-clarity.md) | Discovery finds possibilities; Refinement improves an existing target |
-| Context recovery and handoff | [Context Continuity](../modules/context-continuity.md) | Development workflow owns software pause/save/resume steps |
+| Intent and clarification | [Intent & Clarity](../modules/intent-and-clarity.md) | Discovery finds possibilities; Refinement improves an existing target; Guided Inquiry uses responsive questions and dependency-aware decisions |
+| Context recovery and handoff | [Context Continuity](../modules/context-continuity.md) | Development workflow owns software pause/save/resume steps; Environment-Aware Development selects execution surfaces and verifies available capabilities |
 | Compression and source selection | [Context Compression & Retrieval](../modules/context-compression-and-retrieval.md) | Continuity triggers context recovery |
 | Test quality and evidence | [Testing and Verification](../modules/testing-and-verification.md) | Code Review assesses correctness, standards and findings |
 | Source-grounded architecture maps | [Architecture Mapping and Comprehension](../modules/architecture-mapping-and-comprehension.md) | As-built maps use the same method; development observability records process |
+| Prior-art grounding | [PAFC](../modules/prior-art-first-collaboration.md) | Existing Knowledge investigates the wider landscape and current practice |
+| Demonstration capture | [Demo Creation](../modules/demo-creation.md) | Portfolio & Project Presentation owns public claims and placement |
 
-Consent, workflow acceptance, safeguards, examples that change interpretation and expressive language are not expendable duplicates. References do not imply automatic activation or retrieval success. Assess overlap by intended behavior and exceptions, not just matching words; compare lean execution against the baseline using the redundancy trial. No automatic deduplication or general module migration is adopted.
+**Behavior-first edit gate:** Apply the canonical [semantic density procedure](../modules/context-compression-and-retrieval.md#semantic-density-across-modules); compare behavior before cost using the blinded trials. The table illustrates ownership, not automatic activation.
+
+Consent, workflow acceptance, safeguards, examples that change interpretation and expressive language are not expendable duplicates. References do not imply automatic activation or retrieval success. Assess overlap by intended behavior and exceptions, not just matching words; compare lean execution against the baseline using the redundancy trial. No automatic deduplication or general module migration is adopted. The test checklist, security and consent constraints, and creative examples can intentionally reinforce important behavior. The second consolidation retains those rather than treating textual similarity as evidence of waste.
 
 ### For DVA
 
