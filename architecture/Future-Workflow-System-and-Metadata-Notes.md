@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.3"
+version: "0.7.4"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -456,6 +456,20 @@ Progress from written guidance to structured contracts, reusable tools and execu
 3. Evaluate any broader search or metadata changes against recurring misses before adopting them.
 
 **Model representation interoperability (research, not adopted):** [SMH-Tree's cross-model representation alignment note](https://github.com/KRMRGold/SMH-Tree/blob/main/Distributed-Cognitive-Architecture.md#91-cross-model-representation-alignment-and-portable-model-customization-research) tracks the Platonic Representation Hypothesis, Plato's Key and compact model customization. MetaModules externalizes portable procedural guidance in human-readable modules. This is distinct from model-internal representations and parameter changes. A future model-independent behavioral specification could serve as a common evaluation contract across models, with explicit implementation and evidence tied to each model/version; it should not assume semantic equivalence or automatic transfer of a model's learned behavior. Continue using instruction-level portability and existing comparative evaluation tools as the default. Model-level experiments remain separate, explicitly authorized research with provenance and verification; no new module, model patch mechanism or adoption requirement is proposed.
+
+### Versioned instruction core and AI interpretation (experimental)
+
+Evaluate a compact, model-independent instruction representation alongside canonical Markdown. The goal is reliable instruction adherence per token, not maximum compression. Separate normative requirements from rationale, examples and optional explanatory prose; retain the latter in the canonical source. The AI interpretation layer maps intent to rules, applies contextual judgment and retrieves missing detail. It cannot waive constraints or invent missing rules.
+
+Start with a small pilot using Diagnostics and Observability performance guidance. Compare four representations: canonical Markdown, dense natural language, structured rules, and structured rules with selective canonical retrieval. A candidate rule record contains a stable module-scoped rule ID, trigger, required/prohibited actions, exceptions, precedence or dependencies where needed, evidence requirements and source section. Preserve exact wording of hard consent boundaries; do not use compressed substitutes for them in the pilot. Structured syntax is not inherently more token-efficient or semantically equivalent.
+
+Use existing module IDs, versions and source hashes. Record the exact source revision and representation format version for each derived packet. Retain rule IDs for the same conceptual requirement across edits, explicitly record changed or retired rules, and invalidate derived packets when source hashes change. Regenerate from canonical sources, not previous summaries. A runtime may refresh changed rules only when it can establish that the unchanged rules remain available; otherwise reload the complete applicable packet. Missing or stale critical guidance requires canonical retrieval or an explicit blocker. Do not claim this prevents host-controlled truncation.
+
+Use the existing blinded evaluation harness with matched tasks, models and conditions. Include performance work, a docs-only negative control, a changed rule, and a simulated context reset. Score task correctness, required and prohibited behavior, relevant retrieval, unnecessary activation, recovery after updates and context loss, and token counts using the target tokenizer where available. Distinguish measured counts from estimates. Compare against selective Markdown retrieval; adopt no replacement until evidence supports it. Keep pilot fixtures and results in the existing evaluation structure rather than creating a parallel module catalog.
+
+Prior-art comparison candidates: prompt compression (LLMLingua, https://arxiv.org/abs/2310.05736), soft prompts (https://arxiv.org/abs/2104.08691), intermediate representations and content-addressed storage. These are research leads, not verified dependencies. Raw token IDs are tokenizer-specific and do not themselves reduce model context length; learned prompts require model-specific access and are outside the browser-first pilot.
+
+A future SMH-Tree runtime could maintain an external revision-aware rule cache, assemble task packets and rehydrate applicable guidance after compaction. Browser chats without such runtime control should continue selective canonical retrieval. No runtime, new canonical format or migration is adopted by this proposal.
 
 ### For DVA
 
