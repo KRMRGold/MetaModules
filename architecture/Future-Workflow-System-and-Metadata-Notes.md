@@ -455,6 +455,8 @@ Progress from written guidance to structured contracts, reusable tools and execu
 2. Improve module names, purposes, and use cases when evidence shows missed or irrelevant matches.
 3. Evaluate any broader search or metadata changes against recurring misses before adopting them.
 
+**Model representation interoperability (research, not adopted):** [SMH-Tree's cross-model representation alignment note](https://github.com/KRMRGold/SMH-Tree/blob/main/Distributed-Cognitive-Architecture.md#91-cross-model-representation-alignment-and-portable-model-customization-research) tracks the Platonic Representation Hypothesis, Plato's Key and compact model customization. MetaModules externalizes portable procedural guidance in human-readable modules. This is distinct from model-internal representations and parameter changes. A future model-independent behavioral specification could serve as a common evaluation contract across models, with explicit implementation and evidence tied to each model/version; it should not assume semantic equivalence or automatic transfer of a model's learned behavior. Continue using instruction-level portability and existing comparative evaluation tools as the default. Model-level experiments remain separate, explicitly authorized research with provenance and verification; no new module, model patch mechanism or adoption requirement is proposed.
+
 ### For DVA
 
 1. Define the core object types and what each represents.
