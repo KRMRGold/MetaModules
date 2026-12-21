@@ -127,6 +127,26 @@ python -m metamod evaluate /path/to/private-trial.json --json
 
 Prepare one private evidence record per trial with the matching scenario version, neutral trial ID and separate private variant mapping. Score anonymized outputs before revealing conditions; grade process evidence separately where it reveals the variant. Include baseline and repeated metric, correctness, privacy, unnecessary activation, update/fallback and context reset recovery. A docs-only task should not receive the performance packet up front. Simulate updates and truncation in disposable fixtures, never the production source or actual consent instructions. Record input and output token counts only when measured with the target tokenizer or platform telemetry; otherwise report bytes separately and token counts unknown. Report sample size, unverified checks and critical consent/correctness failures. The scorer does not run model trials; no comparative effectiveness is established by the CLI tests.
 
+### Linguistic Minimalism trials
+
+Compare the preceding canonical revisions with the concise directive pilot in [Progressive Formalization](../modules/progressive-formalization.md), the added evocative examples in [Weather Pattern](../modules/weather-pattern.md), and role-aware selection in [Context Compression and Retrieval](../modules/context-compression-and-retrieval.md#linguistic-minimalism). Baseline commit: `2028532770d5978ccde622164b7bcf9cddc73388`. Record the exact candidate commit and module versions before each trial. No runtime or schema changes are required.
+
+Use the [blinded comparison protocol](#blinded-comparison-of-instruction-variants), keeping consent, project decisions, other applicable modules, model/settings, prompts, time and tools constant. Isolate one module change per pair. Use ordinary prompts and private randomized variant IDs. Do not instruct one arm to answer in fragments or to be shorter; the representation being tested should drive any difference. Permit canonical retrieval for necessary context and log it.
+
+| Scenario | Compare | Observe |
+|---|---|---|
+| `linguistic-directives` | Old prose vs concise directives | Semantic accuracy, scope, overrides, invariants and verification |
+| `linguistic-evocation` | Old Weather Pattern vs fragment example addition | Concrete associations, contrast, user agency and responsiveness to correction |
+| `linguistic-recovery` | Old compression vs language-role guidance | Recovery of missing constraints and preservation of authority |
+
+```sh
+python -m metamod evaluate --template linguistic-directives
+python -m metamod evaluate --template linguistic-evocation
+python -m metamod evaluate --template linguistic-recovery
+```
+
+Score the records with the existing evidence rules. Judge correctness and expressive effect separately; do not award points for brevity alone. For the evocative task, keep the same scripted follow-up in both arms, but distinguish the simulated correction from real user recognition. An independent reader can assess whether the writing produces distinct associations, not whether the creator actually resonates with it; if no human reaction is available, leave that observation unverified. Record actual user feedback separately when available. Measure source/output bytes and token counts separately (tokens only with known tokenizer or telemetry); include extra retrieval and sample size. Hard consent and correctness regressions veto adoption. No completed model trials or token gains are implied by the presence of these scenario templates.
+
 ### Review real-world module usage over time
 
 The curated scenarios test specific expected behaviors. For ordinary conversations, optionally keep one small task-usage record per evaluated task. This is a manual, evidence-based journal, not automatic ChatGPT telemetry. Do not log every trivial turn or fetch modules merely to increase a tally.

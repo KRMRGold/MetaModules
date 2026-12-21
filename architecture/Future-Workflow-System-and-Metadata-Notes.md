@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.5"
+version: "0.7.6"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -474,6 +474,20 @@ Prior-art comparison candidates: prompt compression (LLMLingua, https://arxiv.or
 Review changed source text and update the derived manifest deliberately; do not blindly rehash old rules. Preserve conceptual IDs, increment affected rule revisions and the packet revision; record retirement or replacement in Git history and update the expected rule inventory and tests together if scope changes. The complete applicable packet is reloaded after loss rather than applying an unchecked delta. Normal resolution, consent, project adoption and startup are unchanged. This pilot covers performance only, not the full diagnostics module. It does not automatically activate, alter model internals, enforce behavior or prevent host truncation; a consumer must validate and rehydrate externally. Four curated evaluation scenarios exercise performance, irrelevant activation, stale updates and simulated context loss; actual comparative model trials remain outstanding.
 
 A future SMH-Tree runtime could maintain an external revision-aware rule cache, assemble task packets and rehydrate applicable guidance after compaction. Browser chats without such runtime control should continue selective canonical retrieval. No production runtime, new canonical format or migration is adopted by this proposal.
+
+### Linguistic Minimalism: language function before compression
+
+**Principle:** Minimize language without minimizing its intended effect. A human-readable instruction can be concise without becoming an opaque token sequence. The AI interpretation layer still supplies contextual understanding, not permission to add or waive requirements.
+
+- **Directive:** specifies applicable action or constraint. Prefer concise imperatives with triggers, exceptions, boundaries and evidence.
+- **Explanatory:** establishes meaning, rationale or distinctions. Keep essential explanation; retrieve optional detail from the canonical source when necessary.
+- **Evocative:** evokes associations or recognition. Preserve the expressive function, including ambiguity, rhythm and sequence; fragments can work without explicit explanation.
+
+These are optional content roles orthogonal to module types and authority. No new schema, loader, mandatory tags or alternate source of truth is introduced. A fragment is not a command, and concise directives must not silently discard caveats. Apply [Context Compression and Retrieval](../modules/context-compression-and-retrieval.md#linguistic-minimalism) for selection, provenance and recovery. Hard consent and startup rules remain verbatim and unchanged.
+
+**Pilot:** [Progressive Formalization](../modules/progressive-formalization.md) uses concise canonical directives, distinct explanatory roles and retained examples. [Weather Pattern](../modules/weather-pattern.md) adds contrasting evocative fragments while preserving creative authority and the existing exploration loop. Git history retains the earlier versions for matched A/B comparison; there is no duplicate canonical module.
+
+Use the existing [blinded comparison protocol](../metamod/README.md#linguistic-minimalism-trials) to evaluate correctness, restraint, usefulness, user recognition and retrieval cost separately. An evocative response need not be shorter to be better. No empirical result or cross-model equivalence is claimed. Established progressive disclosure and the existing context-first research above remain the baseline; this is an editing/evaluation experiment, not a claim of a novel linguistic theory or learned model representation.
 
 ### For DVA
 

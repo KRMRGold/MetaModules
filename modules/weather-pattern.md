@@ -2,7 +2,7 @@
 id: weather-pattern
 name: "Weather Pattern"
 type: "specialized"
-version: "0.1.1"
+version: "0.2.0"
 related: [intent-and-clarity, discovery-and-exploration, guided-inquiry, refinement]
 purpose: "Help users translate a vague impression, feeling, atmosphere, or half-formed creative idea into language or other expressive directions through evocative examples that spark their own imagination."
 use_when: "The user senses what they want but struggles to describe, write, draw, or otherwise express it; examples, contrasts, sensory details, or exploratory variations may help them recognize and refine their own intent."
@@ -47,6 +47,26 @@ Depending on the task, offer:
 - Nearby terms and distinctions that may help the user name what they notice.
 
 Choose forms that fit the medium. A user trying to describe a drawing may benefit from visual features; a user describing a character's presence may benefit from gestures, posture, voice, or atmosphere.
+
+### Evocative fragments (Linguistic Minimalism pilot)
+
+Offer fragments when images, rhythm or implication communicate a quality better than explanation. Shortness is optional: preserve sequence, contrast, sensory texture, ambiguity and the user's language. A fragment is a probe, not a diagnosis, instruction, or final interpretation.
+
+For a user seeking something “quiet, but not quite lonely”:
+
+**Possible direction A**
+> Empty station.  
+> Last train gone.  
+> One lamp still lit.  
+> The feeling that someone might arrive.
+
+**Possible direction B**
+> Kitchen at dawn.  
+> Two cups on the table.  
+> The kettle hasn't boiled.  
+> No hurry to speak.
+
+Offer the contrast without naming the correct feeling. Let the user react, reject both, or redirect. Expand into prose, another medium or direct drafting when useful; do not force every creative response into fragments.
 
 ### 4. Use contrast to reveal distinctions
 

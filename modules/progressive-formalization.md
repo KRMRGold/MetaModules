@@ -2,7 +2,7 @@
 id: progressive-formalization
 name: Progressive Formalization
 type: specialized
-version: "0.1.0"
+version: "0.2.0"
 related: [pafc, ui-and-design-continuity, application-property-inspector, code-review-and-change-assurance, testing-and-verification]
 purpose: Deliberately evolve exploratory software decisions into scoped defaults, shared abstractions, contracts or invariants when evidence supports doing so, while preserving useful flexibility.
 use_when: Discover repeated values, behaviors or patterns; consolidate a maturing design; decide what should be configurable, fixed, shared, abstracted or enforced; or reconsider an established software decision.
@@ -10,46 +10,54 @@ use_when: Discover repeated values, behaviors or patterns; consolidate a maturin
 
 # Progressive Formalization
 
+**Linguistic Minimalism pilot:** State the directives directly; keep distinctions and examples where they prevent a change in meaning. This is the canonical module, not a lossy summary.
+
 ## 1. Preserve freedom where it has value
 
-Software decisions may begin as local experiments, then become accepted defaults or conventions through actual use. Recognize repeated decisions and unnecessary corrections as opportunities to encode meaningful intent in the software. Do not prematurely generalize, freeze a value, or introduce a framework solely because something might recur. Use [Prior-Art-First Collaboration](prior-art-first-collaboration.md) to investigate existing solutions.
+- Preserve local experiments. Promote decisions through evidence and acceptance.
+- Recognize repeated decisions, corrections and inconsistency as candidates.
+- Investigate existing solutions using [Prior-Art-First Collaboration](prior-art-first-collaboration.md).
+- Do not generalize, freeze values or introduce frameworks merely because a pattern might recur.
 
-This module uses progressive formalization as an umbrella for established practices such as refactoring, named constants, configuration, encapsulation, reusable components, interface contracts and invariants; it is not a claim of a standardized linear maturity model.
+Progressive formalization covers refactoring, constants, configuration, encapsulation, components, contracts and invariants; it is not a standardized linear maturity model.
 
 ## 2. Classify before promoting
 
-Consider independent dimensions: ownership/scope, intended mutability, source of truth, persistence, allowed overrides and enforcement. A language-level constant does not by itself make a design decision immutable; a runtime-configurable token can still represent an established shared convention.
+Identify scope, ownership, mutability, source of truth, persistence, overrides and enforcement separately.
 
-Possible roles include:
+| Role | Meaning |
+|---|---|
+| Exploratory / instance value | Local freedom or temporary experiment |
+| Configurable property | Approved setting with validation |
+| Established default | Inherited value with meaningful overrides |
+| Shared token / named constant | One semantic source for a recurring decision |
+| Reusable abstraction | Component, function, schema or policy carrying repeated behavior |
+| Architectural contract | Obligations across component or API boundaries |
+| Invariant | Correctness or integrity condition enforced at the appropriate boundary |
 
-- Exploratory or instance-specific value: local freedom or temporary experiment.
-- Configurable property: approved setting or runtime parameter with validation.
-- Established default: inherited value with meaningful overrides.
-- Shared token or named constant: one semantic source for a recurring decision; fixed or configurable according to intent.
-- Reusable abstraction: shared component, function, schema or policy that carries repeated behavior.
-- Architectural contract: explicit obligations across component or API boundaries.
-- Invariant: a condition that must always hold for correctness or integrity, enforced at the appropriate boundary.
+**Distinctions:** These roles overlap; none is a mandatory next stage. Equal values may encode unrelated decisions. A constant does not make a decision immutable; a configurable token may encode an established convention. An invariant can constrain a variable without freezing it.
 
-These are alternative or overlapping roles, not mandatory steps. Equal numeric values can represent independent decisions. A configurable property need not become immutable; an invariant can constrain a variable's valid range or relationship. For example, a card's default width can be a theme token, its own width an override, and a loop's start/end ordering an enforced invariant.
+Example: a card's default width is a theme token; its own width is an override; a loop's start/end ordering is an invariant.
 
 ## 3. Promote and demote deliberately
 
-When repeated patterns or accepted decisions emerge:
-
-1. Inspect actual consumers and semantic intent; identify whether duplication or drift is real.
-2. Determine appropriate scope, owner, source of truth, override policy and the consequences of changing it.
-3. Prefer the smallest useful change: name a value, share a token, extract a component, introduce a contract or enforce a real invariant as justified.
-4. Preserve existing behavior and compatibility unless a change is agreed. Explain consequential trade-offs, migration or new constraints.
-5. Verify consumers, defaults, valid overrides and boundary cases; update the existing canonical design where the decision matters.
-
-Reconsider an established decision when new use cases or friction justify it. Demote a constant to a validated configurable value, narrow a shared abstraction, or revise a contract deliberately when appropriate. Preserve compatibility, integrity and security requirements; never weaken an invariant merely for easier customization. Use versioning and migration where contracts or persisted formats change.
+1. Inspect actual consumers and semantic intent. Establish real duplication or drift.
+2. Define scope, owner, source, override policy and change impact.
+3. Choose the smallest justified abstraction or enforcement.
+4. Preserve behavior and compatibility unless change is agreed. Explain consequential trade-offs, migration and constraints.
+5. Verify consumers, defaults, valid overrides and boundary cases. Update existing canonical design where the decision matters.
+6. Reconsider when new uses or friction justify it: demote constants to validated settings, narrow abstractions or revise contracts.
+7. Preserve compatibility, integrity and security. Never weaken an invariant for customization convenience. Version and migrate changed contracts or persisted formats.
 
 ## 4. Connect experimentation to architecture
 
-A design playground or inspector can reveal candidate properties and permit temporary variations of approved values. Compare against the accepted baseline and explicitly choose whether to discard, keep a preset, adopt an instance override, change a shared default, extract a reusable abstraction or make a code-level convention. Changing a UI control does not itself authorize refactoring or exposure of a protected internal value. For safe property classification and integration, follow [Application Property Inspector](application-property-inspector.md). For visual and interaction decisions, follow [UI and Design Continuity](ui-and-design-continuity.md).
+- Use playgrounds or inspectors to vary approved values and reveal candidates.
+- Compare against the accepted baseline; explicitly choose discard, preset, instance override, shared default, reusable abstraction or code-level convention.
+- A control change does not authorize refactoring or exposing protected internals.
+- Follow [Application Property Inspector](application-property-inspector.md) for safe integration and [UI and Design Continuity](ui-and-design-continuity.md) for visual or interaction decisions.
 
 ## 5. Apply proportionately
 
-Use this approach for UI, APIs, data models, domain behavior, configuration and architecture. Do not create an inventory of every variable or formalize every small decision. A useful result reduces recurring work or inconsistency, makes the intended freedom and constraints clear, and can be reconsidered as the software evolves.
+Apply to UI, APIs, data models, domain behavior, configuration and architecture. Do not inventory every variable or formalize every minor decision. Reduce recurring work or inconsistency; clarify freedom and constraints; retain the ability to reconsider.
 
 Prior art: [Replace Magic Literal](https://refactoring.com/catalog/replaceMagicLiteral.html), [Introduce Parameter Object](https://refactoring.com/catalog/introduceParameterObject.html), and semantic design tokens. These are examples of concrete techniques, not prerequisites.

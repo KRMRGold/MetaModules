@@ -2,7 +2,7 @@
 id: context-compression-and-retrieval
 name: context-compression-and-retrieval
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [context-continuity, intent-and-clarity]
 purpose: Reduce the active context needed for long conversations and multi-document projects while preserving authoritative source material, provenance, and the ability to recover detail.
 use_when: A conversation, project, or task has accumulated enough history or documentation that loading everything is inefficient, continuity is at risk, or relevant information must be selected from multiple sources.
@@ -61,6 +61,20 @@ Create topic summaries only where they reduce repeated retrieval. Prefer one com
 - Do not claim that a summary preserves hidden reasoning. Record outcomes, evidence, decisions, and concise rationales, not private chain-of-thought.
 
 If the source material cannot be recovered, label the affected information as unavailable or unverified. Do not invent a replacement.
+
+### Linguistic Minimalism
+
+Minimize language without minimizing its intended effect. Identify the function of a passage before compressing it; one passage may perform multiple functions.
+
+| Language role | Compression strategy |
+|---|---|
+| Directive | State triggers, obligations, prohibitions, exceptions, priorities and evidence directly. Preserve exact critical wording. |
+| Explanatory | Keep the distinctions, rationale and examples that change interpretation; retrieve additional detail when needed. |
+| Evocative | Preserve words, sequence, ambiguity, rhythm, sensory details and associations when they carry the effect. Short fragments are optional. |
+
+These are reading and editing roles, not metadata types, activation rules or a requirement to label every passage. Do not turn an explanation or evocative example into a binding rule. Never weaken consent, safety, requirements or user authority to save tokens. When a compact representation cannot retain an important distinction or its source revision is stale or unknown, retrieve current canonical text rather than guessing.
+
+See [Progressive Formalization](progressive-formalization.md) for a directive-oriented pilot and [Weather Pattern](weather-pattern.md) for an evocative pilot. Compare actual behavior and creative resonance, not only length. Normal module resolution still loads the canonical module; selective explanatory retrieval is an experimental representation strategy, not permission to bypass startup or necessary instructions.
 
 ## 3. Establish source authority before summarizing
 
