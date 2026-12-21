@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.8"
+version: "0.8.0"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -483,7 +483,7 @@ A future SMH-Tree runtime could maintain an external revision-aware rule cache, 
 - **Explanatory:** establishes meaning, rationale or distinctions. Keep essential explanation; retrieve optional detail from the canonical source when necessary.
 - **Evocative:** evokes associations or recognition. Preserve the expressive function, including ambiguity, rhythm and sequence; fragments can work without explicit explanation.
 
-These are optional content roles orthogonal to module types and authority. No new schema, loader, mandatory tags or alternate source of truth is introduced. A fragment is not a command, and concise directives must not silently discard caveats. Apply [Context Compression and Retrieval](../modules/context-compression-and-retrieval.md#linguistic-minimalism) for selection, provenance and recovery. Hard consent and startup rules remain verbatim and unchanged.
+These are optional content roles orthogonal to module types and authority. No new schema, loader, mandatory tags or alternate source of truth is introduced. A fragment is not a command, and concise directives must not silently discard caveats. Apply [Context Compression and Retrieval](../modules/context-compression-and-retrieval.md#linguistic-minimalism) for selection, provenance and recovery. Hard consent remains verbatim; any startup edits must preserve activation and authority rules.
 
 **Pilot:** [Progressive Formalization](../modules/progressive-formalization.md) uses concise canonical directives, distinct explanatory roles and retained examples. [Weather Pattern](../modules/weather-pattern.md) adds contrasting evocative fragments while preserving creative authority and the existing exploration loop. Git history retains the earlier versions for matched A/B comparison; there is no duplicate canonical module.
 
@@ -507,6 +507,12 @@ Use canonical ownership by responsibility, not a universal compression ratio. Co
 **Behavior-first edit gate:** Apply the canonical [semantic density procedure](../modules/context-compression-and-retrieval.md#semantic-density-across-modules); compare behavior before cost using the blinded trials. The table illustrates ownership, not automatic activation.
 
 Consent, workflow acceptance, safeguards, examples that change interpretation and expressive language are not expendable duplicates. References do not imply automatic activation or retrieval success. Assess overlap by intended behavior and exceptions, not just matching words; compare lean execution against the baseline using the redundancy trial. No automatic deduplication or general module migration is adopted. The test checklist, security and consent constraints, and creative examples can intentionally reinforce important behavior. The second consolidation retains those rather than treating textual similarity as evidence of waste.
+
+**Startup and semantic-density revision:** After repeated use of MetaModules during software discussion and developer-tool design, reduce ordinary startup cost rather than introduce another entry point. Keep both existing startup modes, mandatory PAFC activation, consent, precedence and working-agreement triggers. Move rarely needed clean-history migration instructions and packaging research here; the Bootstrap explicitly routes maintainers to them. Compress the inspector, intent, discovery and context-compression modules in place; retain critical safeguards, verification and language-role distinctions. Compare Git revisions using the existing linguistic redundancy trial; repository validation and textual reduction are not proof of equivalent model behavior.
+
+### Packaging prior art (research only)
+
+[HashiCorp Agent Skills](https://github.com/hashicorp/agent-skills) maintains canonical skill directories with product bundles, platform-specific plugin manifests, lifecycle metadata, ownership and supported-model documentation. Evaluate this pattern for optional Meta-Modules bundles and adapters for Codex, Claude Code and other compatible clients, preserving canonical module files, metadata-first discovery and consent boundaries. Study the [Agent Plugins specification](https://agent-plugins.org/specification) and [skill catalog](https://github.com/hashicorp/agent-skills/blob/main/SKILLS.md) before adopting a packaging format. Compatibility and lifecycle metadata should distinguish tested support from assumptions; no installation or migration is implied.
 
 ### For DVA
 
@@ -536,3 +542,18 @@ Those layers can cooperate without being the same thing. Keeping them separate a
 ---
 
 *Section 6 records the accepted direction for linked guidance adoption and assisted migration. The existing CLI covers discovery and resolution. DVA guidance remains exploratory.*
+## Repository portability and clean-history migration
+
+This is the project-specific maintenance procedure referenced by the canonical Bootstrap when a clean-history migration is authorized. It does not activate during ordinary startup or authorize migration, publication, Git workflow changes or deletion.
+
+The reusable instruction system is independent of a GitHub owner or repository name. The generated Quick Reference uses repository-relative links; when reading a detached copy, resolve paths against the canonical README URL explicitly supplied by the user. The adoption checker accepts repository identifiers from project records rather than a built-in owner allowlist. Its local comparison does not authenticate a remote repository.
+
+For a clean-history migration, keep the original repository and any historical evidence in a secure private backup until the new snapshot is verified. A rename, new remote, shallow clone or history-preserving mirror is not a clean-history migration.
+
+1. Start from a reviewed, current committed snapshot in a new empty directory, not the old working tree or its .git directory. Copy only reviewed source files. Exclude caches, local settings, credentials, logs, local archives, unreviewed generated outputs and private evidence.
+2. The reusable core consists of README, BOOTSTRAP.md, modules, workflows, architecture, instruction-kits, metamod, scripts, tests, templates, dependency requirements, .gitignore and the reviewed CI configuration. Review every file and any attribution before sharing. Keep personal roadmaps, research notes, conversation transcripts and historical evaluation evidence outside this reusable repository in an appropriate private workspace. Retain only generic evaluation cases and reusable guidance here. The empty context.json is optional; do not migrate populated private context. Do not copy old adoption records into public source merely for convenience.
+3. Regenerate both reference files using the cleaned sources. Run the repository validator, unit tests and freshness check with Python 3.12+ and the reviewed development requirements. Audit all exported bytes, including generated files and hidden configuration, with a secret scanner and a personal-information review; scanner success is not proof of anonymity. If genuine credentials were exposed, rotate them. Confirm that no old owner URLs, private paths, identifying data or original history remain in the export.
+4. Initialize a new Git repository only in the reviewed export. Before the first commit, verify the intended author/committer name and email (a GitHub-provided no-reply email if appropriate), signing settings, staged files, remote URL and privacy settings. Inspect both author and committer metadata after committing. Create/push to the new repository only when the user authorizes it. Keep the old repository intact until backup and new-repository verification are complete.
+5. Update the canonical README URL in assistant custom instructions (such as ChatGPT's), agent startup configuration, external links and project guidance records as appropriate. Retain stable module IDs and versions. A fresh history has new commit identities: historical adoption revisions cannot be resolved from it. Preserve original records and historical evidence privately; explicitly review and re-adopt the new baseline where appropriate. Do not silently rewrite initial/effective historical commit identities or fabricate a mapping. Confirm manual CI and generated references on the new repository, and review permissions/visibility, workflow logs and artifacts separately.
+
+Removing history from a new repository does not erase copies, forks, caches, past disclosures or the old repository. Do not publish the snapshot before reviewing it. No migration or deletion is performed by these instructions.

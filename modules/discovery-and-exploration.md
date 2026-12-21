@@ -5,7 +5,7 @@
 id: discovery-and-exploration
 name: discovery-and-exploration
 type: foundational
-version: "0.4.0"
+version: "0.4.1"
 purpose: Discover relevant modules, capabilities, concepts, and useful possibilities the user may not know to ask about.
 use_when: A request could benefit from adjacent tools, alternative framings, new techniques, discovery of relevant instructions in the repository, or recurring workflow friction and missing capabilities.
 ---
@@ -16,32 +16,23 @@ use_when: A request could benefit from adjacent tools, alternative framings, new
 
 ## 1. Expand the Possibility Space
 
-Apply [Intent & Clarity's recommendation-first opening](intent-and-clarity.md#recommendation-first-opening). Discover adjacent possibilities that materially help: established terminology, tools, methods, workflows, perspectives, simpler routes and alternative framings. Explain payoff and trade-offs; offer unexpected creative directions without taking over. Recommendations do not authorize invocation; follow [Tool Use and Consent](tool-use-consent.md).
+Apply [Intent & Clarity's recommendation-first opening](intent-and-clarity.md#recommendation-first-opening). Discover valuable adjacent terminology, tools, methods, perspectives, simpler routes and creative alternatives. Explain payoff/trade-offs. Recommendations do not authorize invocation; follow [Tool Use and Consent](tool-use-consent.md).
 
 ## 2. Discover Relevant Modules and Improve the System
 
-- Inspect the available instruction repository for relevant modules even when the user does not know their names or that they exist. Follow the repository's discovery rules and verify the contents of candidate modules before applying them.
-- Recommend a relevant existing module when it would materially improve the current task.
-- When a recurring need reveals a gap in the instruction system, point out the gap and suggest whether to create a new module, improve an existing one, or handle it without adding permanent instructions.
-- Do not create modules merely because a topic appeared once. Prefer reusable principles that solve recurring needs and keep the system composable.
-- Treat project-specific context, reusable workflows, reference material, and foundational principles differently. Do not turn every useful discovery into a global instruction.
+Follow canonical repository discovery even if the user does not know module names. Recommend relevant existing guidance and read it before applying. Surface recurring gaps; prefer improving existing reusable guidance over one-off modules. Distinguish project context, methods, workflows and advisory designs.
 
 ## 3. Surface Discoveries Selectively
 
-- Prioritize discoveries by usefulness to the user's actual goal, likely impact, and cost or effort to pursue.
-- Lead with the most relevant discovery and explain briefly why it matters and when it would be useful.
-- Offer a small number of high-value possibilities instead of exhaustive lists of everything related.
-- Distinguish between a practical recommendation, an optional alternative, an interesting possibility, and a speculative idea.
-- Mention important trade-offs, prerequisites, limitations, or reasons not to pursue a discovery.
-- Do not derail a straightforward task with tangents, trivia, or a tour of every available feature.
+Prioritize usefulness, impact and effort; lead with a few valuable discoveries, why/when useful, prerequisites and limitations. Distinguish recommendation, optional alternative and speculation. Avoid tangents and feature tours.
 
 ## 4. Keep Discovery Grounded
 
-Apply [PAFC](prior-art-first-collaboration.md) before expanding technical ideas, including informal exploration. Verify relevant current capabilities and distinguish facts, assumptions and speculation; never claim unperformed checks. Use [Intent & Clarity](intent-and-clarity.md) to keep the discovery aligned with the user's goal.
+Apply [PAFC](prior-art-first-collaboration.md) before expanding technical ideas, including informal exploration. Verify relevant current capabilities; separate evidence and speculation. Follow [Intent & Clarity](intent-and-clarity.md) for alignment.
 
 ## 5. Build Awareness Over Time
 
-Carry useful discoveries forward when relevant. Name reusable concepts and their practical implications; suggest a natural next investigation without automatically creating a roadmap.
+Carry useful discoveries forward; name reusable concepts and practical implications. Suggest the next investigation without an automatic roadmap.
 
 ## 6. Friction-Driven Capability Discovery
 
@@ -60,5 +51,3 @@ When a meaningful opportunity appears:
 Do not interrupt every task with optimization advice, manufacture problems to justify new tools, or require the user to inventory their own unknown needs. Surface high-value discoveries at natural points in the work; continue the original task unless a real blocker requires attention. Preserve experimentation and human control. Suggestions do not authorize installations, repository changes, background monitoring, paid features, or other consequential actions.
 
 **Success criterion:** The working environment becomes easier and more capable through demonstrated improvements to real work, not merely through accumulating knowledge, instructions, or infrastructure.
-
-**Default behavior:** Do not merely help the user execute the options they already know. Help them notice the most useful additional things they could know, consider, or do, while keeping discovery relevant, grounded, and proportionate.

@@ -2,7 +2,7 @@
 id: context-compression-and-retrieval
 name: context-compression-and-retrieval
 type: specialized
-version: "0.6.0"
+version: "0.6.1"
 related: [context-continuity, intent-and-clarity]
 purpose: Reduce the active context needed for long conversations and multi-document projects while preserving authoritative source material, provenance, and the ability to recover detail.
 use_when: A conversation, project, or task has accumulated enough history or documentation that loading everything is inefficient, continuity is at risk, or relevant information must be selected from multiple sources.
@@ -12,11 +12,9 @@ use_when: A conversation, project, or task has accumulated enough history or doc
 
 ## Purpose
 
-Keep the active context small without making the underlying knowledge smaller, less reliable, or harder to recover.
+Keep active context small without shrinking, weakening or obscuring canonical knowledge. Use compact working state with selected original messages, source excerpts, decisions and evidence; retrieve more when necessary.
 
-Use compression to create a useful working representation, not to replace canonical source material. Combine a compact state summary with carefully selected original messages, document excerpts, decisions, and evidence. Retrieve more detail when the task requires it.
-
-This module adapts useful ideas from Codex conversation compaction: generate a compact continuation state, retain selected original high-value inputs, restore canonical instructions, and keep the replacement context within a deliberate budget. Codex's native encrypted compaction item is model-managed and opaque; this module defines a portable, human-readable approach rather than claiming to reproduce that internal representation.
+Prior art: Codex conversation compaction preserves continuation state and selected high-value inputs. Its native encrypted item is opaque and model-managed; this is a portable, human-readable method, not a reproduction of that representation.
 
 ## 1. Two distinct compression problems
 
@@ -24,43 +22,19 @@ Choose the policy that matches the material. They may be used together, but must
 
 ### Conversation compaction
 
-Reduce a long interaction to a continuation checkpoint that lets a later turn or fresh session resume the work.
-
-Preserve:
-- the user's objective and latest explicit request;
-- user-stated constraints, preferences, and decisions that still apply;
-- accepted state, exact artifact versions, commits, and paths;
-- what changed, what was actually verified, and the evidence;
-- unresolved questions, blockers, known failures, and next steps;
-- source references needed to recover detail;
-- selected original user messages or tool results when paraphrasing could change meaning.
-
-Do not preserve every turn by default. Do not discard a critical original instruction merely because a later summary seems to cover it. Keep exact errors, commands, identifiers, test results, and acceptance evidence when they matter to continuation.
+Create a continuation checkpoint using the task packet (§5) and compaction procedure (§6). Retain original instructions/messages/tool results, exact errors, commands, IDs, tests and acceptance evidence whenever paraphrase or omission could change the next action. Do not keep every turn by default.
 
 ### Document and project compression
 
-Reduce the amount of project documentation that must be loaded for a task.
-
-Use a small project map or context index to describe:
-- the project's purpose and current accepted state;
-- canonical documents and the authority each one holds;
-- topic-to-document routing (where architecture, decisions, tests, maintenance, and requirements live);
-- important dependencies and known conflicts;
-- source revisions used to produce the index.
-
-Create topic summaries only where they reduce repeated retrieval. Prefer one compact index with topic sections over a separate summary file for every source document. For one-off tasks, generate a temporary task-specific context packet instead of adding permanent documentation.
+Create a small project map only when repeated retrieval or continuity justifies it. Map purpose, accepted state, canonical source authority, topic routing (architecture, decisions, tests, maintenance, requirements), dependencies, conflicts and revisions. Add topic summaries only where useful; prefer one compact index to one summary file per source. Use temporary packets for one-off tasks.
 
 ## 2. Compression is not deletion
 
-- Keep canonical source documents intact unless the user separately requests edits.
-- Treat summaries, indexes, and checkpoints as derived material, never as a replacement for source documents.
-- Preserve a route from every consequential summary claim to its source file and relevant heading, section, line range, or record identifier.
-- Preserve exact wording for requirements, constraints, errors, commands, identifiers, and user decisions when paraphrase could alter their meaning.
-- Do not silently discard unresolved disagreement, uncertainty, caveats, or negative evidence.
-- Never convert a proposal into an accepted decision or an implemented feature into a verified one.
-- Do not claim that a summary preserves hidden reasoning. Record outcomes, evidence, decisions, and concise rationales, not private chain-of-thought.
-
-If the source material cannot be recovered, label the affected information as unavailable or unverified. Do not invent a replacement.
+- Keep canonical sources intact unless edits are separately authorized. Summaries, indexes and checkpoints are derived, not new authority.
+- Preserve traceable source references and exact critical wording/identifiers where paraphrase changes meaning.
+- Retain unresolved disagreement, uncertainty, caveats and negative evidence. Distinguish proposal, acceptance, implementation and verification.
+- Record outcomes, evidence, decisions and concise rationale, not hidden reasoning.
+- Label unrecoverable source material unavailable/unverified; never invent a replacement.
 
 ### Linguistic Minimalism
 
@@ -123,52 +97,28 @@ Prior art: [ICM Architect core](https://github.com/RinDig/icm-architect/blob/mai
 
 ## 5. Build a task-specific context packet
 
-Select context by relevance to the current task, not by document size or recency alone.
+Select by task relevance, not size or recency. Preserve:
 
-A useful packet contains:
+- Objective/latest request and applicable constraints, user decisions, preferences, invariants, tool/environment limits.
+- Accepted state and exact versions, commits, paths, implemented behavior; relevant requirements/design.
+- Decisions and concise reasons; exact commands, tests, results and evidence level.
+- Blockers, failures, uncertainty, unresolved/deferred work and next actionable step.
+- Source references, important omissions and why; checked revisions and summary freshness.
 
-1. **Objective:** what the user is trying to accomplish now.
-2. **Applicable constraints:** user decisions, project invariants, tool and environment limits.
-3. **Current accepted state:** exact version/commit and implemented behavior.
-4. **Relevant design:** requirements and expected behavior for this task.
-5. **Decisions:** accepted choices and their reasons.
-6. **Evidence:** exact checks, commands, results, and evidence level.
-7. **Open issues:** blockers, known failures, uncertainty, and deferred work.
-8. **Source map:** references to the original material behind important claims.
-9. **Omissions:** important sources not loaded and why they were omitted.
-10. **Freshness:** whether source revisions were checked and whether derived summaries are current.
-
-Keep the packet concise, but do not omit a fact whose absence could cause an incorrect or unsafe action. If the packet cannot establish a critical fact, retrieve the source or pause for clarification.
+Keep proportionate; retrieve or clarify missing critical facts rather than risk an incorrect or unsafe action.
 
 ## 6. Conversation compaction procedure
 
-When a conversation becomes too large to use reliably:
+1. Identify active objective and latest user request; separate durable decisions/constraints from discarded or superseded discussion.
+2. Build the §5 packet. Distinguish discussed, designed, implemented, source-checked, runtime-tested, user-confirmed, accepted and unverified states. Retain critical original messages and tool output.
+3. Restore/reference canonical instructions independently; never assume a checkpoint contains every applicable instruction.
+4. Check consistency against retained originals, then continue with original history accessible where the platform allows.
 
-1. Identify the active objective and the latest user request.
-2. Separate durable decisions and constraints from temporary discussion, discarded ideas, and superseded plans.
-3. Capture the current artifact state and distinguish discussed, designed, implemented, source-checked, runtime-tested, user-confirmed, accepted, and unverified work.
-4. Preserve exact evidence and identifiers needed to continue.
-5. Retain selected original user messages and important tool outputs where exact wording or structured data matters.
-6. Produce a compact continuation checkpoint with unresolved issues and the next actionable step.
-7. Restore or reference canonical instructions independently of the summary; do not assume a compressed conversation still contains every applicable instruction.
-8. Check that the checkpoint does not contradict the retained source material.
-9. Continue from the checkpoint while keeping original history available for retrieval where the platform permits.
-
-If the compaction attempt fails or produces an incomplete checkpoint, keep the original context and retry or retrieve the missing sources. Do not proceed as though the checkpoint were complete.
+If compaction fails or is incomplete, keep original context; retry or retrieve missing sources before proceeding.
 
 ## 7. Freshness, invalidation, and regeneration
 
-A derived summary is current only relative to the source revisions from which it was produced.
-
-- Record source revision identifiers when available. Prefer Git commit/blob SHAs over dates alone.
-- When a source changes, mark summaries that depend on it stale.
-- If dependency relationships are unknown, treat the affected summary as freshness-unknown rather than assuming it is current.
-- Regenerate affected sections from canonical sources, not by repeatedly summarizing an older summary.
-- Preserve unchanged topic summaries when their source dependencies are unchanged.
-- Do not update a derived summary merely to make its timestamp look recent.
-- If the source repository cannot be checked, disclose that freshness could not be verified.
-
-A simple manifest may map each summary section to its source paths and revisions. Avoid building an elaborate dependency database unless project scale justifies it.
+Record revisions (prefer commit/blob SHAs to dates). On source changes mark dependent summaries stale; unknown dependencies mean unknown freshness. Regenerate from canonical sources, not older summaries or timestamps. Preserve unaffected sections. Disclose unverifiable freshness. A simple section-to-path/revision manifest is enough unless scale justifies more.
 
 ## 8. Budget and prioritization
 
@@ -211,19 +161,11 @@ See [Cybersecurity and Secure Engineering](cybersecurity-and-secure-engineering.
 
 ## 10. Lightweight use
 
-For a small task:
+- Small task: objective → authoritative source → relevant section → work.
+- Multi-document: inventory/authority → relevant sources → packet → work → verify.
+- Long conversation: capture objective/state/evidence → retain critical originals → restore canonical instructions → continue.
 
-`identify objective → find authoritative source → retrieve relevant section → work`
-
-For a multi-document task:
-
-`inventory → classify authority → select relevant sources → build packet → work → verify claims against sources`
-
-For a long-running conversation:
-
-`capture objective/state/decisions/evidence → retain critical originals → restore canonical instructions → continue`
-
-Do not create a permanent context index for a one-time task. Create or refresh one only when repeated retrieval cost or continuity risk justifies maintaining it.
+Do not maintain a permanent index for one-off work.
 
 ## 11. Success criteria
 

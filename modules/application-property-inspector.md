@@ -2,7 +2,7 @@
 id: application-property-inspector
 name: application-property-inspector
 type: specialized
-version: "0.3.0"
+version: "0.3.1"
 related: [pafc, existing-knowledge-and-emerging-technologies, intent-and-clarity, testing-and-verification, ui-and-design-continuity, progressive-formalization]
 purpose: Make meaningful tunable properties easy to inspect and adjust during development through lightweight editor tooling, safe property schemas, and the application's existing architecture.
 use_when: Design or implement a feature with meaningful tunable properties; avoid hard-coded adjustments; build or extend an inspector, developer playground, configuration editor, or theme editor.
@@ -12,11 +12,7 @@ use_when: Design or implement a feature with meaningful tunable properties; avoi
 
 ## Purpose
 
-Help an AI assistant add a structured property-inspection and editing interface to an existing application. The result should feel native to the application, expose meaningful controls for its actual architecture, and modify real application settings or state through supported interfaces.
-
-The goal is not simply to draw a panel full of inputs. The assistant must discover what is safe and useful to expose, understand where each value lives, define how it is represented, connect edits to the application, and verify that the changes have the intended effect.
-
-This method applies to new features as well as existing applications. It is **not** a requirement to build a universal inspector framework or reusable cross-application library.
+Expose meaningful properties of real applications through supported, native controls. Identify safe candidates, authoritative values, representation, update paths and observable effects. Apply to new or existing features; no universal inspector framework is required.
 
 ## Development default: easy tuning outside the user-facing app
 
@@ -30,67 +26,32 @@ The goal is for a developer to make and evaluate ordinary adjustments without an
 
 ## 1. Understand the Intended Inspector
 
-First establish what the user wants to inspect or change. Possible scopes include:
+Determine users, scope and form. Discover categories, not a prescribed menu: appearance (themes, fonts, colors, spacing, effects); layout (sizes, positions, visibility, docking, responsive behavior); behavior (modes, shortcuts, defaults, feature switches); app/workspace/project/environment settings; selected domain objects; read-only diagnostics (status, timing, counters).
 
-- **Appearance:** colors, fonts, spacing, borders, opacity, themes, and visual effects.
-- **Layout:** panel sizes, positions, visibility, docking, split ratios, and responsive behavior.
-- **Behavior:** feature toggles, interaction modes, shortcuts, defaults, and workflow options.
-- **Configuration:** application preferences, workspace settings, project settings, and environment-specific options.
-- **Content or domain properties:** properties of selected objects, nodes, tracks, layers, documents, or other application entities.
-- **Diagnostics:** read-only status, counters, timing, and other useful runtime information.
-
-These are discovery categories, not a required menu structure. Use the application's concepts and the user's intended workflow to choose useful groupings.
-
-For development tuning, prefer the separate development surface above. For deliberate user-facing inspection, determine whether the inspector should be a permanent dock, contextual side panel, settings page, floating window, or another form. Prefer an existing application convention when one exists. Do not impose a Godot-like dock merely because Godot's Inspector is the reference.
-
-If the user has not specified the scope, inspect the application and recommend a useful first slice rather than designing an all-encompassing control surface.
+Prefer the separate development surface above. For deliberate user-facing tooling, use existing conventions for docks, side panels, settings, floating windows or another suitable form, not a copied engine inspector. If scope is unspecified, inspect the app and recommend a useful first slice.
 
 ## 2. Inspect the Existing Application Before Designing
 
-Read the relevant source, configuration, architecture notes, and existing UI patterns before proposing implementation details.
+Read actual code, configuration, architecture and neighboring UI. Identify stack/runtime, settings, themes, state stores, object models, serialization, read/update/validate/persist/reset/load paths, property ownership (app, workspace/project, selected object, session), and suitable placement.
 
-Identify:
-
-- The language, framework, UI toolkit, runtime, and application architecture.
-- Existing settings, theme systems, configuration files, state stores, object models, and serialization.
-- How values are currently read, changed, validated, persisted, reset, and loaded.
-- Existing component libraries or inspector/property-editor capabilities that could be reused.
-- The natural place for the inspector in the current navigation, panel, window, and interaction model.
-- Whether properties belong to the whole application, a workspace/project, a selected object, or a temporary runtime session.
-
-Follow **Prior-Art-First Collaboration**. Search for established capabilities in the app's current stack before building custom controls. For example, a framework may already provide a settings binding system, property editor, form generator, theme tokens, or reactive state mechanism. Reuse or adapt a suitable solution when that is simpler and maintainable.
-
-Do not infer the architecture from a framework name alone. Inspect the actual code and existing conventions.
+Follow [Prior-Art-First Collaboration](prior-art-first-collaboration.md): reuse supported property editors, settings bindings, form generators, theme tokens or reactive state mechanisms when simpler. Do not infer architecture from a framework name.
 
 ## 3. Discover Properties: Propose Broadly, Expose Deliberately
 
-Use source inspection and application structure to identify candidate properties. Look for:
-
-- Existing configuration fields and settings objects.
-- Theme tokens and design-system variables.
-- Layout values and component properties that already support runtime updates.
-- State belonging to selected domain objects.
-- Repeated hard-coded values that appear to represent intended customization points.
-- Existing commands or APIs that safely change application behavior.
-
-Automatic discovery is useful for generating candidates, not for granting edit permissions. The assistant should explain why a property is a good candidate and identify its source and likely effects. The user or application maintainer decides which candidates become editable.
-
-Use an explicit allowlist or equivalent registration mechanism for properties the inspector may modify. Do not expose every discovered variable, field, environment value, or object member automatically.
+Find settings, theme tokens, runtime-updatable layout/component values, selected domain-object state, repeated hard-coded customization points and safe update commands/APIs. Explain each meaningful candidate's source, scope and effects; obtain maintainer approval for the editable set (routine low-risk properties may be approved as a category). Discovery does not grant write permission. Explicitly register allowed properties.
 
 ### Classify each candidate
 
-Distinguish at least these categories:
+| Role | Meaning |
+|---|---|
+| Configuration | Intended to change and possibly persist. |
+| Runtime state | Changeable during execution, not necessarily persisted. |
+| Theme/design token | Shared visual property. |
+| Read-only diagnostic | Inspect, not edit. |
+| Implementation detail | Hide absent a justified use. |
+| Immutable constant | Fixed by implementation contract. |
 
-1. **Configuration:** intended to be changed and potentially persisted.
-2. **Runtime state:** currently changeable during execution but not necessarily persisted.
-3. **Theme/design token:** a shared visual value that may affect many parts of the application.
-4. **Read-only diagnostic:** useful to inspect but not modify.
-5. **Implementation detail:** internal value that should remain hidden unless there is a specific, justified use.
-6. **Immutable constant:** a value whose fixed nature is part of the implementation contract.
-
-Do not label a value a constant merely because it is declared with a language-level constant keyword, and do not assume every hard-coded value should become a setting. Determine its actual role and intended mutability.
-
-Never silently turn an immutable implementation invariant into a user-editable setting. If a hard-coded value appears to be a useful customization point, propose a deliberate refactor into configuration and explain the scope of its effects.
+Classify by semantic role, not language-level constant syntax or hard-coding. Never expose an invariant as editable. Propose a deliberate configuration refactor and explain impact when an existing literal is a genuine customization point.
 
 ### Choose the right exposure boundary
 
@@ -105,7 +66,7 @@ Avoid direct mutation of private internals, arbitrary object traversal, reflecti
 
 ### Design playgrounds and property evolution
 
-For granular exploration of an implemented interface, follow [UI and Design Continuity](ui-and-design-continuity.md). Prefer real components and scoped draft overrides for card sizes, placement, knobs, spacing, themes and layout alternatives. Offer baseline comparison, reset and explicit adoption when useful. Follow [Progressive Formalization](progressive-formalization.md) to decide whether an experimental value should remain local, become a setting, become a shared default/token, or require an intentional code refactor. Do not make a runtime inspector a general-purpose source editor or allow edits to invariants.
+Use [UI and Design Continuity](ui-and-design-continuity.md) for real-component playgrounds, scoped draft overrides, baseline/reset and explicit adoption. Use [Progressive Formalization](progressive-formalization.md) to choose local override, setting, shared default/token or refactor. No arbitrary source editing or invariant mutation.
 
 ## 4. Define a Property Schema
 
@@ -132,87 +93,33 @@ Include only fields that have a real purpose. A property schema should describe 
 
 ### Map types to appropriate controls
 
-Examples include:
-
-- Boolean → toggle or checkbox.
-- Bounded number → slider, numeric input, or both.
-- Unbounded or high-precision number → numeric input.
-- String → text input, multiline editor, or specialized editor.
-- Enumerated values → select or segmented control.
-- Color → color picker with the application's supported color representation.
-- Vector or dimensions → grouped numeric fields or a suitable vector editor.
-- File, path, or resource reference → application-appropriate picker or validated reference control.
-- Structured domain object → a contextual nested editor, not a generic text field unless that is genuinely useful.
-- Diagnostic value → read-only display.
-
-Use constraints that reflect the application domain. Do not invent arbitrary min/max values merely to make a slider convenient. Preserve units, precision, color spaces, coordinate systems, and serialization formats.
+Boolean: toggle/check; bounded number: slider and/or exact input; unbounded/high-precision number: numeric input; string: text/multiline/specialized editor; enum: select/segmented control; color: supported picker; vector: grouped fields; file/resource: validated picker; structured object: contextual nested editor; diagnostic: read-only. Preserve units, precision, color spaces, coordinates and serialization. Use domain constraints, not invented slider bounds.
 
 ## 5. Design the Integration
 
-Choose the smallest integration that respects the application's existing architecture.
-
 ### Direct integration
 
-Use when the inspector and application share a runtime and can safely use the existing state/configuration interfaces. The inspector subscribes to the source of truth and dispatches supported updates.
+When sharing a runtime, subscribe to authoritative state and dispatch supported updates.
 
 ### Adapter
 
-Use when the inspector UI should remain separate from application-specific storage or state. Define a narrow adapter that can:
-
-- Read a property's current value.
-- Validate a proposed value.
-- Apply an approved change.
-- Reset to a known default when supported.
-- Persist or discard changes according to the property's scope.
-- Report errors and unavailable properties.
-
-This is often the best boundary when the application has several settings sources or when the UI toolkit should not know about application internals.
+Use a narrow adapter if UI and storage/state should remain separate, particularly with multiple sources. It reads, validates, applies, resets when supported, persists/discards by scope, and reports errors/unavailable properties.
 
 ### External inspector
 
-Use only when a separate process, window, or tool is genuinely useful. The application must expose an intentional interface through an API, local IPC, message channel, or another suitable transport. Define connection lifecycle, message validation, authorization, failure handling, and version compatibility.
-
-A separate inspector cannot safely edit an application merely by existing beside it. The application must provide a supported way to observe and apply changes.
+Use a separate process/window/tool only when useful. Require an intentional API, local IPC or message channel; specify connection lifecycle, validation, authorization, failures and version compatibility. External tools cannot safely mutate arbitrary internals.
 
 ### Keep the layers clear
 
-A typical arrangement is:
-
 `Application source of truth ↔ Property adapter/schema ↔ Inspector UI`
 
-The UI renders descriptors and presents controls. The adapter owns application-specific reads, validation, writes, and persistence. The application's existing state/configuration mechanism remains authoritative.
-
-Do not create a second settings database or duplicate state unless the application has a deliberate draft/preview workflow that requires it.
+UI renders descriptors; adapter owns application-specific access and validation. Do not duplicate authoritative state or settings storage apart from deliberate draft/preview state.
 
 ## 6. Make Editing Predictable
 
-Define behavior for the full edit lifecycle:
+Read authoritative current value → render typed control/constraints → receive edit → validate → apply through supported path → reflect authoritative result → persist only by policy → report errors.
 
-1. Read the current value from the authoritative source.
-2. Display the correct control and constraints.
-3. Receive a proposed edit.
-4. Validate it before applying.
-5. Apply it through the supported application interface.
-6. Reflect the resulting authoritative value in the inspector.
-7. Persist it only when the property's policy requires persistence.
-8. Report validation, save, or runtime errors clearly.
-
-Consider the following where relevant:
-
-- Live preview versus explicit Apply/Cancel.
-- Reset to default and reset to inherited value.
-- Undo/redo or revert.
-- Dirty-state indication for unsaved changes.
-- Presets or theme variants.
-- External changes while the inspector is open.
-- Disabled or unavailable controls when their owning context does not exist.
-- Dependencies between properties and conditional visibility.
-- Restart-required changes.
-- Multi-selection and mixed values when editing domain objects.
-
-Do not add every feature by default. Choose the smallest behavior set that makes edits understandable and recoverable.
-
-Avoid feedback loops where inspector updates trigger application changes that are mistaken for new user edits. Keep subscription and update direction explicit.
+Choose useful lifecycle features, not all by default: live preview or Apply/Cancel; reset to default/inherited; undo/revert; dirty state; presets; external updates; missing-context disablement; dependent/conditional controls; restart-required edits; multi-selection/mixed values. Explicit subscription/update direction prevents feedback loops.
 
 ## 7. Preserve Safety and Application Integrity
 
@@ -257,28 +164,11 @@ Record which properties and behaviors were tested, what passed, and what remains
 
 ## 9. Implementation Sequence
 
-Use this adaptable sequence:
-
-1. **Understand:** establish the inspector's intended purpose, users, scope, and UI form.
-2. **Inspect:** read the application architecture and find existing settings, state, themes, and property-editing capabilities.
-3. **Research:** check the framework and relevant libraries for reusable inspector or binding functionality.
-4. **Discover:** identify candidate properties and classify them by role, scope, and mutability.
-5. **Propose:** present a concise property inventory, explaining likely effects and any risky or ambiguous candidates.
-6. **Approve:** establish the explicit set of properties that may be edited. Resolve meaningful architecture or behavior choices with the user.
-7. **Specify:** define the property descriptors, constraints, source of truth, persistence policy, and adapter contract.
-8. **Integrate:** build the inspector using the application's established UI patterns and the smallest suitable adapter.
-9. **Verify:** test actual reads, writes, validation, persistence, failure handling, and existing behavior.
-10. **Document:** update the application's canonical design or maintenance record with the accepted architecture, exposed properties, limitations, and test evidence.
-
-For a small, low-risk inspector, combine steps and keep documentation lightweight. Do not turn the sequence into paperwork or delay a useful prototype with unnecessary abstraction.
+Define purpose, users, scope and UI (§1) → inspect/research (§2) → classify, propose and approve candidates, resolving meaningful design choices (§3) → specify schema and integration (§§4–5) → build predictable editing with safety (§§6–7) → verify (§8) → update existing canonical design/maintenance record with accepted architecture, properties, limitations and evidence. Combine steps for low-risk tasks; avoid needless paperwork.
 
 ## 10. Future Direction: Reusable Inspector Component
 
-A standalone, cross-application inspector library is a possible future direction, not a prerequisite for using this module.
-
-If multiple applications eventually need the same capability, compare their actual implementations and identify stable shared contracts before extracting a library. Potential shared pieces include property descriptors, generated controls, validation, grouping, and adapter interfaces. Framework-specific rendering and application-specific access should remain replaceable.
-
-Do not build this reusable component merely because the first application needs an inspector. First validate the method against real applications and learn which parts are genuinely common.
+Extract a shared library only after real implementations reveal stable contracts (descriptors, controls, validation, grouping, adapters). Keep framework rendering and application access replaceable; this is optional, not a prerequisite.
 
 ### Related application research: AI execution inspectors
 
@@ -292,13 +182,4 @@ Interactive AI observability and intervention is a candidate application of the 
 
 ## Success Criteria
 
-An implementation is successful when:
-
-- The inspector serves a clear application purpose and fits its UI conventions.
-- The exposed properties are deliberately selected and correctly classified.
-- Every editable property has a known source of truth and supported update path.
-- The schema accurately describes types, constraints, scope, and persistence.
-- Changes are validated and produce the intended application behavior.
-- Read-only, sensitive, and internal properties remain protected.
-- The inspector does not introduce unnecessary parallel state or architecture.
-- Relevant behavior has been tested in the actual application, with remaining gaps reported honestly.
+Meet §8 with approved/classified properties, accurate schema, supported authoritative updates, validated boundaries, native UI and no unnecessary parallel state. Report remaining runtime verification gaps.
