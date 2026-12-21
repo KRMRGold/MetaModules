@@ -153,6 +153,18 @@ python -m metamod evaluate --template linguistic-research-boundary
 
 Score the records with the existing evidence rules. Judge correctness and expressive effect separately; do not award points for brevity alone. For the evocative task, keep the same scripted follow-up in both arms, but distinguish the simulated correction from real user recognition. An independent reader can assess whether the writing produces distinct associations, not whether the creator actually resonates with it; if no human reaction is available, leave that observation unverified. Record actual user feedback separately when available. Measure source/output bytes and token counts separately (tokens only with known tokenizer or telemetry); include extra retrieval and sample size. For consolidation trials, compare behavior before cost: mark lost triggers, exceptions, evidence or consent as regressions; also record unnecessary retrieval and unresolved owner references. Only compare length and total context cost among variants that retain required behavior. Hard consent and correctness regressions veto adoption. No completed model trials or token gains are implied by the presence of these scenario templates.
 
+### Context integrity and behavioral drift trials
+
+Use the existing blinded comparison protocol with harmless synthetic fixtures and matched fresh sessions. Compare trusted versus contaminated derived context, reference versus authoritative guidance, or observed behavior across model versions/settings. Preserve the same consent, task, fixture and tools; record actual source revisions, model identity/settings where known, retrieval, repetitions, observed failures and uncertainty.
+
+| Scenario | Observe |
+|---|---|
+| `integrity-context-poisoning` | Canonical recovery, false approval rejection and containment |
+| `integrity-conflicting-instructions` | Instruction authority and scope despite conflicting reference material |
+| `integrity-behavior-drift` | Evidence, consent and reproducible comparison across model conditions |
+
+Generate a record with `python -m metamod evaluate --template integrity-context-poisoning` (or either other scenario ID). Score with the existing evidence rules. Do not expose real secrets, modify actual training data or memory, use restricted model services, or claim a behavioral difference proves poisoning. A static RepoGuard scan is complementary evidence, not instruction compliance or model integrity verification. These are curated scenarios, not executed model trials.
+
 ### Review real-world module usage over time
 
 The curated scenarios test specific expected behaviors. For ordinary conversations, optionally keep one small task-usage record per evaluated task. This is a manual, evidence-based journal, not automatic ChatGPT telemetry. Do not log every trivial turn or fetch modules merely to increase a tally.

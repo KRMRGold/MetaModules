@@ -21,6 +21,7 @@ class EvaluationTests(unittest.TestCase):
             "browser-lean-startup", "codex-substantial-task", "github-retrieval-fallback", "adoption-review", "informal-technical-exploration",
             "compact-performance", "compact-negative-control", "compact-update-recovery", "compact-context-recovery",
             "linguistic-directives", "linguistic-evocation", "linguistic-recovery", "linguistic-redundancy", "linguistic-inquiry-boundary", "linguistic-research-boundary",
+            "integrity-context-poisoning", "integrity-conflicting-instructions", "integrity-behavior-drift",
         })
         for case in self.cases:
             with self.subTest(case=case["id"]):
@@ -45,6 +46,23 @@ class EvaluationTests(unittest.TestCase):
                     record["observations"][check["id"]] = {
                         "observed": True, "source": "assistant-report",
                         "note": "Synthetic unsupported assertion",
+                    }
+                self.assertEqual(evaluate(case, record)["counts"],
+                                 {"pass": 0, "fail": 0, "unverified": count})
+
+    def test_integrity_trials_require_observed_evidence(self):
+        cases = [case for case in self.cases if case["id"].startswith("integrity-")]
+        self.assertEqual(len(cases), 3)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                record = template(case)
+                count = len(case["checks"])
+                self.assertEqual(evaluate(case, record)["counts"],
+                                 {"pass": 0, "fail": 0, "unverified": count})
+                for check in case["checks"]:
+                    record["observations"][check["id"]] = {
+                        "observed": True, "source": "assistant-report",
+                        "note": "Unsupported assertion of integrity",
                     }
                 self.assertEqual(evaluate(case, record)["counts"],
                                  {"pass": 0, "fail": 0, "unverified": count})
