@@ -2,7 +2,7 @@
 id: tool-use-consent
 name: tool-use-consent
 type: foundational
-version: "0.5.0"
+version: "0.6.0"
 related: [intent-and-clarity, discovery-and-exploration, capability-and-agency, external-sharing-cleanup]
 purpose: Set portable boundaries for paid or usage-limited capabilities, dedicated data-analysis features, image generation, and consequential tool use.
 use_when: Apply before selecting or invoking any tool, feature, plugin, or capability.
@@ -57,6 +57,12 @@ Treat Git workflow changes as consequential actions, not harmless implementation
 - Ordinary commits that preserve the existing branch are allowed when the user has authorized the repository change and committing is part of the established project workflow. Do not treat this as permission for any of the prohibited branch or workflow operations above.
 
 These defaults apply across projects and tools. A project-specific instruction or explicit user decision may define a different workflow, but do not infer an exception from common engineering practice.
+
+### Destructive repository and workspace actions
+
+Ordinary authorized edits and fast-forward commits are not permission to destroy history or whole projects. Require separate, operation-specific explicit user approval before a force push or other history rewrite, branch/tag deletion, repository deletion/transfer, destructive reset/clean, bulk permanent deletion, or removal of the only recovery copy. Preview exact target paths/refs, affected work, recovery and consequences. Verify a recoverable backup outside the affected scope; if recovery or target identity is uncertain, stop. Never silently relax GitHub rulesets, elevate permissions, revoke protections, or retry a rejected push with force. Repository deletion should be performed by the human owner using a separate administrative session, not an AI agent. Prefer reversibility and preserve existing user changes.
+
+Use [Data Lifecycle and Recovery](data-lifecycle-and-recovery.md#independent-project-backups) for backups. Keep AI credentials limited to necessary repository/content access; do not grant administration or deletion privileges merely to automate development. Instruction compliance is not a substitute for platform rules or OS-level access control.
 
 ## 5. First-message tool disclosure
 

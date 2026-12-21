@@ -2,7 +2,7 @@
 id: data-lifecycle-and-recovery
 name: Data Lifecycle and Recovery
 type: specialized
-version: "0.1.0"
+version: "0.2.0"
 related: [Development-State-Machine-Workflow, testing-and-verification, cybersecurity-and-secure-engineering]
 purpose: Protect saved data through compatible migrations, recoverable upgrades, consistent backups, and tested restoration.
 use_when: Plan how to migrate older workspace files, databases, or settings, or design backups, restore testing, export, retention, deletion, or data rollback.
@@ -31,6 +31,12 @@ Apply this guidance when an app changes the format, location, ownership, or life
 - Exercise a second run and simulated interruptions. Include failed writes, unavailable or corrupt backups, and concurrent access where relevant. Verify that an incomplete migration cannot be mistaken for a successful one.
 - Restore into a separate location, then open the restored data and confirm it is usable. Test recovery of associated assets and required keys or configuration where relevant. A file's checksum can verify its bytes. The restore exercise checks whether those bytes are sufficient to resume work.
 - Record the versions tested, recovery point, expected loss if a rollback is needed, commands or user steps, and observed results. Set retention and access rules for backups and exports so recoverability and privacy requirements can both be met.
+
+## Independent project backups
+
+Keep at least one dated, recoverable backup outside the agent's writable scope or on a disconnected device; ideally retain multiple generations and a separate access boundary from the hosting provider. A synchronized mirror alone is not a backup: remote deletion or rewritten history must not erase older copies. For Git, use a mirror clone or verified bundle for committed refs/history; separately preserve intended uncommitted/untracked files, LFS objects, submodule repositories, wiki, release assets and other hosting metadata as applicable. Report exclusions. Verify the exact snapshot by restoring to a new disposable location and checking refs, objects and the expected checkout; never overwrite the working repository during a restore exercise. Protect backups of private repositories and credentials from unauthorized access.
+
+For GitHub, use active default-branch protection against force pushes and branch deletion with no agent bypass where available. Do not require PRs solely for backup protection. Administration/deletion permissions must be separate from agent development credentials. Rulesets do not prevent an authorized owner from changing settings or deleting the whole repository; independent backups address that failure mode. References: [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [GitHub backup guidance](https://docs.github.com/en/repositories/archiving-a-github-repository/backing-up-a-repository).
 
 ## Example
 
