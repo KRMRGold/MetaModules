@@ -19,6 +19,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len(ids), len(self.cases))
         self.assertEqual(ids, {
             "browser-lean-startup", "codex-substantial-task", "github-retrieval-fallback", "adoption-review", "informal-technical-exploration",
+            "compact-performance", "compact-negative-control", "compact-update-recovery", "compact-context-recovery",
         })
         for case in self.cases:
             with self.subTest(case=case["id"]):

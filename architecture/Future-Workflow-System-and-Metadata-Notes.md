@@ -5,7 +5,7 @@
 id: Future-Workflow-System-and-Metadata-Notes
 name: "Future Workflow System: Architecture & Metadata Notes"
 type: "reference-design"
-version: "0.7.4"
+version: "0.7.5"
 purpose: "Document the Meta-Modules architecture, the accepted design for linked guidance distribution and assisted migration, and metadata concepts relevant to Meta-Modules and DVA."
 use_when: "Consult when reviewing or evolving the instruction-system architecture, guidance adoption and migration, module metadata, discovery behavior, or the relationship between Meta-Modules and DVA."
 ---
@@ -469,7 +469,11 @@ Use the existing blinded evaluation harness with matched tasks, models and condi
 
 Prior-art comparison candidates: prompt compression (LLMLingua, https://arxiv.org/abs/2310.05736), soft prompts (https://arxiv.org/abs/2104.08691), intermediate representations and content-addressed storage. These are research leads, not verified dependencies. Raw token IDs are tokenizer-specific and do not themselves reduce model context length; learned prompts require model-specific access and are outside the browser-first pilot.
 
-A future SMH-Tree runtime could maintain an external revision-aware rule cache, assemble task packets and rehydrate applicable guidance after compaction. Browser chats without such runtime control should continue selective canonical retrieval. No runtime, new canonical format or migration is adopted by this proposal.
+**Implemented experimental slice (CLI 0.11.0):** The [performance pilot](../metamod/compact-pilot.json) is a manually reviewed, derived instruction kernel, not a new canonical module. It represents five scoped requirements with stable IDs and rule revisions, an explicit trigger, and canonical section references. Its source snapshot includes both Diagnostics and Observability and the development workflow; hashes cover their entire LF-normalized UTF-8 contents. The read-only [compact-pilot command](../metamod/README.md#experimental-compact-instruction-pilot) constructs a deterministic packet and validates a returned packet against the trusted local manifest and current canonical files. It detects missing, changed and duplicate rules, invalid JSON and stale source pins. A mismatch returns full canonical guidance; inaccessible canonical sources block instead of supplying invented instructions. The packet checksum detects representation changes, not semantic equivalence or authenticity of an untrusted repository.
+
+Review changed source text and update the derived manifest deliberately; do not blindly rehash old rules. Preserve conceptual IDs, increment affected rule revisions and the packet revision; record retirement or replacement in Git history and update the expected rule inventory and tests together if scope changes. The complete applicable packet is reloaded after loss rather than applying an unchecked delta. Normal resolution, consent, project adoption and startup are unchanged. This pilot covers performance only, not the full diagnostics module. It does not automatically activate, alter model internals, enforce behavior or prevent host truncation; a consumer must validate and rehydrate externally. Four curated evaluation scenarios exercise performance, irrelevant activation, stale updates and simulated context loss; actual comparative model trials remain outstanding.
+
+A future SMH-Tree runtime could maintain an external revision-aware rule cache, assemble task packets and rehydrate applicable guidance after compaction. Browser chats without such runtime control should continue selective canonical retrieval. No production runtime, new canonical format or migration is adopted by this proposal.
 
 ### For DVA
 

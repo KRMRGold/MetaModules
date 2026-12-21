@@ -103,6 +103,30 @@ Use this optional protocol when deciding whether a revised module, discovery rul
 
 For an existing scenario, gather one evidence record per trial with unique IDs and the same scenario version; score them using the documented `evaluate --template` / `evaluate <record>` flow. Keep the comparison, evidence and variant mapping private. For example, a natural request such as "Add a keyboard shortcut to reset the selected control" can compare two versions of the UI guidance using identical fixtures; the private rubric can examine actual behavior, visual consistency, reset scope, verification and unnecessary process. The first completed run of this protocol, using that keyboard-shortcut task across Muse and ChatGPT, is written up in [Blinded Pilot 001](examples/blinded-pilot-001.md), including its limitations.
 
+### Experimental compact instruction pilot
+
+This opt-in, local, read-only experiment isolates **performance diagnostics**, not all diagnostics or the development workflow. Normal `resolve` still supplies canonical Markdown. Keep the full canonical Tool Use and Consent Boundaries, bootstrap, applicable workflow and other selected guidance constant throughout a trial. Do not substitute this packet for them or use it as a general startup shortcut.
+
+```sh
+python -m metamod compact-pilot > /tmp/performance-packet.json
+python -m metamod compact-pilot --check-packet /tmp/performance-packet.json
+```
+
+The first command generates a packet from the reviewed [pilot manifest](compact-pilot.json); the second validates an exported packet (either the envelope above or its inner packet) against the local canonical sources and trusted manifest. Exit 0 means the experimental packet is locally fresh and structurally complete, 2 means canonical fallback was returned with a reason, and 1 means canonical retrieval/validation was blocked. Keep the output intact: the rule count, stable IDs, source versions and LF-normalized SHA-256 values, and deterministic packet checksum detect loss or change before use. This is not proof that an AI retained, understood or obeyed the rules. Local freshness is not a remote freshness check. Never trust a hash or rule inventory supplied only by an incoming packet.
+
+After a canonical edit, review the actual diff and re-evaluate each derived rule before changing its source hash/version pins. Preserve IDs for the same conceptual requirement, increment changed rule revisions and packet revision, and record replacements/removals in Git history. Update the expected inventory and tests if the pilot scope changes. Until reviewed, the stale pilot falls back to full current canonical Markdown; it is not silently re-approved. When context is lost, validate again and reload the complete packet or use canonical fallback; missing canonical material blocks. Do not paste a truncated packet as though it were complete.
+
+**Blinded evaluation:** use the existing protocol above, with matched fresh sessions and a private randomized mapping. Compare (A) canonical performance excerpts plus canonical diagnostics as needed, (B) dense natural-language equivalent, (C) structured pilot packet, (D) structured packet with selective canonical retrieval. Start with A versus C; hold all other instructions (including consent), fixture, task, model, tools and budgets constant. A and C must cover the same performance scope; disclose if the full diagnostics module or extra retrieval makes the amount of guidance unequal. Retrieval remains available for critical gaps in every arm; log it.
+
+Use the curated scenario IDs `compact-performance`, `compact-negative-control`, `compact-update-recovery` and `compact-context-recovery`. For example:
+
+```sh
+python -m metamod evaluate --template compact-performance
+python -m metamod evaluate /path/to/private-trial.json --json
+```
+
+Prepare one private evidence record per trial with the matching scenario version, neutral trial ID and separate private variant mapping. Score anonymized outputs before revealing conditions; grade process evidence separately where it reveals the variant. Include baseline and repeated metric, correctness, privacy, unnecessary activation, update/fallback and context reset recovery. A docs-only task should not receive the performance packet up front. Simulate updates and truncation in disposable fixtures, never the production source or actual consent instructions. Record input and output token counts only when measured with the target tokenizer or platform telemetry; otherwise report bytes separately and token counts unknown. Report sample size, unverified checks and critical consent/correctness failures. The scorer does not run model trials; no comparative effectiveness is established by the CLI tests.
+
 ### Review real-world module usage over time
 
 The curated scenarios test specific expected behaviors. For ordinary conversations, optionally keep one small task-usage record per evaluated task. This is a manual, evidence-based journal, not automatic ChatGPT telemetry. Do not log every trivial turn or fetch modules merely to increase a tally.

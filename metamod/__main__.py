@@ -8,12 +8,13 @@ from datetime import date
 import yaml
 from pathlib import Path
 
+from metamod.compact import resolve_pilot
 from metamod.adoptions import check_adoptions, print_adoption_report
 from metamod.evaluation import run_evaluation, usage_template, usage_summary, print_usage_summary
 from metamod.reliability import reliability_template, run_reliability
 from scripts.validate_repository import ROOT, markdown_files, read_front_matter, validate_repository
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 def catalog(root=ROOT):
     errors = validate_repository(root)
@@ -145,6 +146,8 @@ def main():
         adoption = sub.add_parser(name)
         adoption.add_argument("record", type=Path, help="Path to a project's guidance-adoptions.yml")
         adoption.add_argument("--json", action="store_true")
+    compact = sub.add_parser("compact-pilot", help="Opt-in performance instruction experiment; not normal resolution")
+    compact.add_argument("--check-packet", type=Path, help="Validate a previously exported packet against current local sources")
     evaluation = sub.add_parser("evaluate", help="List or score behavior scenarios")
     evaluation_mode = evaluation.add_mutually_exclusive_group()
     evaluation_mode.add_argument("evidence", nargs="?", type=Path, help="Recorded observations in JSON")
@@ -158,6 +161,10 @@ def main():
     evaluation.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
+        if args.command == "compact-pilot":
+            result = resolve_pilot(packet_path=args.check_packet)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result["mode"] == "experimental" else 2
         if args.command == "evaluate":
             if args.reliability_template:
                 print(json.dumps(reliability_template(), indent=2, ensure_ascii=False))

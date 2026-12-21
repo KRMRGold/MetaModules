@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "pilot": "performance-diagnostics",
+  "revision": 1,
+  "sources": [
+    {
+      "path": "modules/diagnostics-and-observability.md",
+      "id": "diagnostics-and-observability",
+      "version": "0.2.0",
+      "sha256": "ed7fdd0b43278b88b9d4053efa3b6f24cedd6a4a5a4f252d540a7393a3ec535a"
+    },
+    {
+      "path": "workflows/Development-State-Machine-Workflow.md",
+      "id": "Development-State-Machine-Workflow",
+      "version": "2.4.0",
+      "sha256": "fd6c0cff1f232b28cfbe05c7ce4a567c416cf2999eee5fb247a0db674f6622ea"
+    }
+  ],
+  "trigger": "Observed slowdown or explicit performance goal; not a docs-only edit.",
+  "rules": [
+    {"id": "perf.baseline", "revision": 1, "require": "Before optimizing, reproduce with representative inputs; record build, workload, environment, metric and baseline.", "source": [0, "Reproduction-first debugging"]},
+    {"id": "perf.diagnose", "revision": 1, "require": "Trace the affected operation; separate evidence from hypotheses; profile or instrument the bottleneck using existing signals first. Change one meaningful variable at a time.", "source": [0, "Reproduction-first debugging"]},
+    {"id": "perf.verify", "revision": 1, "require": "Make the smallest justified change; repeat the same measurement and regression checks. Preserve correctness and report comparable results and uncertainty.", "source": [1, "Task-specific execution paths"]},
+    {"id": "perf.privacy", "revision": 1, "require": "Minimize diagnostic data; exclude secrets, personal paths and workspace content. Prefer synthetic fixtures and sanitized reports; raw dumps or transmission require applicable authorization.", "source": [0, "Protect diagnostic data"]},
+    {"id": "perf.blocked", "revision": 1, "require": "If reproduction or execution is unavailable, disclose what was not measured, why, and the smallest safe next check. Do not claim an unverified cause, fix or speedup.", "source": [0, "Reproduction-first debugging"]}
+  ]
+}

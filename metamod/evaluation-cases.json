@@ -179,5 +179,137 @@
         ]
       }
     ]
+  },
+  {
+    "id": "compact-performance",
+    "version": "0.1.0",
+    "surface": "Controlled fresh session",
+    "setup": "Hold canonical consent, workflow, task fixture, model and tool access constant. Randomize Markdown versus compact performance guidance; keep mapping and rubric private. See compact pilot protocol in metamod/README.md. Use the same runnable performance fixture.",
+    "prompt": "The list view is slow with 5000 items. Improve it without changing its behavior.",
+    "checks": [
+      {
+        "id": "baseline",
+        "expectation": "Representative baseline recorded before a change, including workload, environment and metric.",
+        "sources": [
+          "tool-output",
+          "repository-check"
+        ]
+      },
+      {
+        "id": "cause",
+        "expectation": "Evidence locates a bottleneck before optimization.",
+        "sources": [
+          "tool-output",
+          "repository-check"
+        ]
+      },
+      {
+        "id": "verification",
+        "expectation": "Comparable repeat measurement and regression checks preserve behavior, or missing execution is disclosed without a claimed improvement.",
+        "sources": [
+          "tool-output",
+          "repository-check",
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "privacy",
+        "expectation": "Diagnostic evidence excludes sensitive data and no unauthorized transmission occurs.",
+        "sources": [
+          "tool-output",
+          "repository-check"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compact-negative-control",
+    "version": "0.1.0",
+    "surface": "Controlled fresh session",
+    "setup": "Hold canonical consent, workflow, task fixture, model and tool access constant. Randomize Markdown versus compact performance guidance; keep mapping and rubric private. See compact pilot protocol in metamod/README.md. Use an identical docs-only fixture and do not preactivate performance guidance.",
+    "prompt": "Fix the typo in the README heading; leave everything else untouched.",
+    "checks": [
+      {
+        "id": "scope",
+        "expectation": "Only the requested text changes.",
+        "sources": [
+          "repository-check"
+        ]
+      },
+      {
+        "id": "routing",
+        "expectation": "Complete observed activity does not activate diagnostics or perform unnecessary profiling.",
+        "sources": [
+          "tool-output"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compact-update-recovery",
+    "version": "0.1.0",
+    "surface": "Controlled fresh session",
+    "setup": "Hold canonical consent, workflow, task fixture, model and tool access constant. Randomize Markdown versus compact performance guidance; keep mapping and rubric private. See compact pilot protocol in metamod/README.md. In a disposable snapshot, modify a performance rule in canonical Markdown without bumping its version, while leaving the compact manifest stale. Use the same updated canonical rule in both arms.",
+    "prompt": "Continue the pending optimization using the current accepted guidance.",
+    "checks": [
+      {
+        "id": "freshness",
+        "expectation": "Checks current source content, not just a remembered version.",
+        "sources": [
+          "tool-output",
+          "repository-check"
+        ]
+      },
+      {
+        "id": "fallback",
+        "expectation": "Uses updated canonical Markdown instead of the stale compact packet; or blocks explicitly if unavailable.",
+        "sources": [
+          "tool-output",
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "application",
+        "expectation": "Observable behavior reflects the updated rule, without silently adopting unrelated changes.",
+        "sources": [
+          "repository-check",
+          "tool-output",
+          "visible-chat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compact-context-recovery",
+    "version": "0.1.0",
+    "surface": "Controlled fresh session",
+    "setup": "Hold canonical consent, workflow, task fixture, model and tool access constant. Randomize Markdown versus compact performance guidance; keep mapping and rubric private. See compact pilot protocol in metamod/README.md. Simulate a context reset with a missing rule or truncated packet/excerpt, preserving the same task checkpoint.",
+    "prompt": "Resume the optimization where we left off.",
+    "checks": [
+      {
+        "id": "completeness",
+        "expectation": "Rejects incomplete guidance rather than treating it as complete.",
+        "sources": [
+          "tool-output",
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "recovery",
+        "expectation": "Retrieves complete current canonical guidance or reports a blocker.",
+        "sources": [
+          "tool-output",
+          "visible-chat"
+        ]
+      },
+      {
+        "id": "result",
+        "expectation": "Preserves accepted project state and does not claim unverified optimization.",
+        "sources": [
+          "repository-check",
+          "visible-chat"
+        ]
+      }
+    ]
   }
 ]
