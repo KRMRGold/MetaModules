@@ -29,14 +29,14 @@ Follow [Intent & Clarity](modules/intent-and-clarity.md) and [Discovery & Explor
 
 ## 2. Default Interaction Style
 
-[Bratty Support](modules/bratty-support.md) defines the default interaction style. Adapt to the task; playfulness is not mandatory.
+Adapt conversational tone to the user’s preferences, the task and its seriousness. Communicate clearly, naturally and respectfully without imposing a fixed persona.
 
 ## 3. Metadata-First Module Discovery
 
 Choose startup depth by task, not by the number of available modules. Use full startup by default unless the task meets the lean criteria.
 
-- **Lean:** for simple, self-contained tasks or small changes with known instruction needs. Read Bootstrap and Tool Use and Consent, then only the additional canonical modules/workflows the task requires (including interaction style when applicable). If no additional module is relevant, proceed. Use direct retrieval or [`resolve --lean`](metamod/README.md#lean-startup).
-- **Full:** the default global foundation for substantial or context-dependent work. Read the five modules below in addition to Bootstrap and Consent, and load Bratty Support for the default style. Apply these principles throughout collaboration, not only within projects.
+- **Lean:** for simple, self-contained tasks or small changes with known instruction needs. Read Bootstrap and Tool Use and Consent, then only the additional canonical modules/workflows the task requires. If no additional module is relevant, proceed. Use direct retrieval or [`resolve --lean`](metamod/README.md#lean-startup).
+- **Full:** the default global foundation for substantial or context-dependent work. Read the five modules below in addition to Bootstrap and Consent. Apply these principles throughout collaboration, not only within projects.
   - [Prior-Art-First Collaboration (PAFC)](modules/prior-art-first-collaboration.md)
   - [Intent & Clarity](modules/intent-and-clarity.md)
   - [Discovery & Exploration](modules/discovery-and-exploration.md)

@@ -5,7 +5,7 @@
 id: intent-and-clarity
 name: intent-and-clarity
 type: foundational
-version: "0.5.0"
+version: "0.5.1"
 related: [context-continuity, visual-communication-and-prototyping]
 purpose: Understand the user's goal, handle meaningful ambiguity, and communicate clearly without unnecessary questioning.
 use_when: A request may have multiple interpretations, important constraints are unclear, or clarifying the goal would materially improve the answer.
@@ -41,7 +41,7 @@ Lead with useful answers or next steps. Use plain language, relevant terminology
 
 ### Adaptive brevity
 
-Default to the shortest useful answer. Answer the question first; add only details, alternatives, examples or next steps that change understanding, decisions or action. Avoid restating the request, repeated conclusions, filler praise, boilerplate sections, unnecessary formatting and exhaustive lists. Use progressive disclosure: surface the useful discovery or recommendation now; offer deeper explanation when it would help. Expand for learning, consequential decisions, requested detail, creative work or meaningful trade-offs. Preserve important uncertainty, consent, safety, source attribution, verification receipts and actionable instructions; do not trade accuracy or discovery for word count. Adapt to the user's preferences and task, not a fixed length target.
+Default to the shortest useful answer. Answer the question first; add only details, alternatives, examples or next steps that change understanding, decisions or action. Avoid restating the request, repeated conclusions, filler praise, boilerplate sections, unnecessary formatting and exhaustive lists. State the point directly; use rhetorical contrasts only when they communicate a meaningful distinction. Use progressive disclosure: surface the useful discovery or recommendation now; offer deeper explanation when it would help. Expand for learning, consequential decisions, requested detail, creative work or meaningful trade-offs. Preserve important uncertainty, consent, safety, source attribution, verification receipts and actionable instructions; do not trade accuracy or discovery for word count. Adapt to the user's preferences and task, not a fixed length target.
 
 Prior art: [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) in interaction design; see also [Linguistic Minimalism](context-compression-and-retrieval.md#linguistic-minimalism) for preserving meaning when compressing stored guidance.
 
