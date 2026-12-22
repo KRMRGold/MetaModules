@@ -2,7 +2,7 @@
 id: progressive-formalization
 name: Progressive Formalization
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [pafc, ui-and-design-continuity, application-property-inspector, code-review-and-change-assurance, testing-and-verification]
 purpose: Deliberately evolve exploratory software decisions into scoped defaults, shared abstractions, contracts or invariants when evidence supports doing so, while preserving useful flexibility.
 use_when: Discover repeated values, behaviors or patterns; consolidate a maturing design; decide what should be configurable, fixed, shared, abstracted or enforced; or reconsider an established software decision.
@@ -20,6 +20,15 @@ use_when: Discover repeated values, behaviors or patterns; consolidate a maturin
 - Do not generalize, freeze values or introduce frameworks merely because a pattern might recur.
 
 Progressive formalization covers refactoring, constants, configuration, encapsulation, components, contracts and invariants; it is not a standardized linear maturity model.
+
+### Explore, discover, consolidate
+
+- Build concrete, reversible experiments to discover capabilities and interactions before fixing abstractions. Temporary implementations and interfaces can be useful even if they are later discarded. Keep experiments recoverable and proportionate; do not abandon correctness or data integrity.
+- Observe actual use. Identify valuable behavior, distinct responsibilities, redundant concepts and shared semantics. Repetition is evidence to investigate, not an automatic instruction to generalize.
+- Choose deliberately: retain a distinct feature, consolidate capabilities into an existing interface, share implementation without merging interfaces, or retire an experiment. Preserve useful behavior unless its removal is agreed.
+- Revisit overlap after substantial exploratory development or when navigation, concepts or maintenance become burdensome. Compare common tasks, discoverability, independent control and implementation complexity. Avoid both premature generalization and indefinite accumulation.
+- Before consolidation, inventory affected consumers, persisted data, references and tests. Plan compatible migration/recovery and verify behavioral equivalence where intended. Keep a reversible baseline. Remove superseded surfaces and code only within authorized scope.
+- Use [UI and Design Continuity](ui-and-design-continuity.md) to test conceptual simplicity and progressive disclosure. Fewer types or controls are worthwhile only if they reduce friction without losing meaningful control.
 
 ## 2. Classify before promoting
 
@@ -60,4 +69,4 @@ Example: a card's default width is a theme token; its own width is an override; 
 
 Apply to UI, APIs, data models, domain behavior, configuration and architecture. Do not inventory every variable or formalize every minor decision. Reduce recurring work or inconsistency; clarify freedom and constraints; retain the ability to reconsider.
 
-Prior art: [Replace Magic Literal](https://refactoring.com/catalog/replaceMagicLiteral.html), [Introduce Parameter Object](https://refactoring.com/catalog/introduceParameterObject.html), and semantic design tokens. These are examples of concrete techniques, not prerequisites.
+Prior art: [Replace Magic Literal](https://refactoring.com/catalog/replaceMagicLiteral.html), [Introduce Parameter Object](https://refactoring.com/catalog/introduceParameterObject.html), and semantic design tokens. These are examples of concrete techniques, not prerequisites. [Sacrificial Architecture](https://martinfowler.com/bliki/SacrificialArchitecture.html) supports deliberately replaceable implementations; evolutionary design, exploratory prototyping, refactoring and the Rule of Three inform the approach without making any repetition count a mandatory threshold.
