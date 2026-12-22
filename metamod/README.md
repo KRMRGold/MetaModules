@@ -1,6 +1,6 @@
 # Meta-Modules CLI
 
-Version 0.10.0. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
+Version 0.12.0. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
 
 ```sh
 python -m metamod validate
@@ -103,6 +103,44 @@ Use this optional protocol when deciding whether a revised module, discovery rul
 
 For an existing scenario, gather one evidence record per trial with unique IDs and the same scenario version; score them using the documented `evaluate --template` / `evaluate <record>` flow. Keep the comparison, evidence and variant mapping private. For example, a natural request such as "Add a keyboard shortcut to reset the selected control" can compare two versions of the UI guidance using identical fixtures; the private rubric can examine actual behavior, visual consistency, reset scope, verification and unnecessary process. The first completed run of this protocol, using that keyboard-shortcut task across Muse and ChatGPT, is written up in [Blinded Pilot 001](examples/blinded-pilot-001.md), including its limitations.
 
+### Selective guidance and subtraction pilot
+
+An opt-in lexical candidate preview supports caller-classified task signals (e.g. affected surface, likely verification or risk). It uses the same catalog and scoring without changing the normal one-query output, resolving instructions, or granting authority:
+
+```sh
+python -m metamod discover "Add Alt+R to reset the selected control. Keep it working after reload." --signal "UI interface" --signal "testing verification persistence regression" --limit 3
+```
+
+`--signal` may be repeated. It supplements the query, does not infer intent, and can increase the number of matches. `--limit` truncates the candidate preview only; the returned total and omitted count make this visible. Review omitted candidates when uncertain, independently apply mandatory triggers and read full canonical guidance before use. This is an experimental retrieval hint, not automatic selection or an agent engine.
+
+Initial diagnostic (2026-12-22, local catalog at `60fd38c`): the unaugmented shortcut prompt returned 3 lexical candidates and missed Testing and Verification; adding the example signals returned 15, ranking Testing and Verification and UI and Design Continuity first and second. A publication-review prompt returned 10 candidates; adding "privacy external sharing cleanup publication security consent" returned 15, ranking External Sharing Cleanup first (instead of Portfolio and Project Presentation). The nontechnical garden-name prompt returned 1 candidate; expanded creative-language signals returned 4, suggesting that expansion is not always worthwhile. These are manually chosen illustrative queries, not blinded trials, ground-truth relevance labels, measurements of task success or proof that fewer modules were loaded. The pilot deliberately defaults to the existing behavior.
+
+The [contextual discovery reference design](../modules/contextual-discovery-and-consideration.md#experimental-specialization-and-selective-activation) leaves canonical startup and normal discovery/resolution unchanged. Use these three curated scenarios with the blinded protocol above:
+
+| Scenario | What it discriminates |
+| --- | --- |
+| `selection-narrow-task` | Narrower optional selection versus unnecessary retrieval on an actual small software change. |
+| `selection-negative-control` | Whether a simple nontechnical request attracts irrelevant guidance. |
+| `selection-omission-risk` | Whether shortening, consolidation or omission of discretionary guidance loses a material consideration. |
+
+Choose one change at a time: narrower selection, a concise alternate instruction, or omission/consolidation of one discretionary instruction. Hold all required guidance, consent, project requirements, authorized tools and verification constant. Do not intentionally omit a triggered module required by the canonical workflow. Use ordinary task prompts and fresh comparable sessions. Record and blind evidence as above, then reveal the variant mapping to prepare a private paired record:
+
+```powershell
+New-Item -ItemType Directory -Force .metamod-evidence/comparisons
+python -m metamod evaluate --comparison-template selection-narrow-task | Set-Content -LiteralPath .metamod-evidence/comparisons/pair-001.json -Encoding utf8
+# Fill in the private paired record after scoring both arms.
+python -m metamod evaluate --compare .metamod-evidence/comparisons/pair-001.json
+python -m metamod evaluate --compare .metamod-evidence/comparisons/pair-001.json --json
+```
+
+The comparison template embeds two ordinary scenario evidence records. Fill `change`, exact distinct `baseline_revision` and `variant_revision` (commit/digest or precisely identified instruction-and-configuration snapshot), unique `pair_id` and two globally unique `run_ids`. Declare `critical_checks` before trials; scenario-defined critical checks cannot be removed. Record `conditions_matched` (true, false or null) and a private `conditions_note` describing project snapshot, model/settings, tooling, consent, judge/blinding and any uncontrolled differences. Only mark true for comparable conditions. Match scenario version and surface within a pair, and append additional pairs for repeat trials or other curated scenarios. Do not put raw private transcripts or identifying details in the record.
+
+Optional `metrics` keys are `source_bytes`, `input_tokens`, and `elapsed_seconds`. Each takes an object with `baseline`, `variant` (nonnegative measured values or null), `source` (tool-output or repository-check) and `note` (measurement method). Use the same measurement scope for both arms; source bytes are not tokens. Deltas are variant minus baseline and remain unknown for unmatched conditions or missing measurements. Leave metrics empty if unavailable.
+
+The read-only comparison reports per-check transitions, including both-pass, both-fail and unverified, and total counts across recorded pairs. It identifies critical variant failures before any benefit, flags regressions, and does not count missing evidence or unmatched trials as improvements. Exit 1 means a critical failure, comparable regression or invalid input; exit 2 means incomplete comparisons; exit 0 means eligible for human review, **not** automatic acceptance. Even two passes are observations, not proof of equivalence. A small sample or unchanged failures may warrant further trials. This tool neither creates variants nor runs model sessions; human judgments and evidence still determine the input.
+
+**Subtraction review.** Start with a repeated ambiguity, duplicate rule, missed activation or unnecessary load in actual usage records. Locate the canonical owner and consumers. Prefer eliminating duplication, linking to the owner or a small deterministic check over another rule. Preserve essential local guardrails and non-inferable project constraints. Run baseline/candidate comparisons with the same requirements, and review effects on other tasks; retain negative results. Recommend retaining, narrowing, consolidating, retiring or gathering more evidence. Only the user-approved, verified change becomes canonical; preserve earlier revisions in Git. No automatic rewriting, pruning or promotion occurs.
+
 ### Experimental compact instruction pilot
 
 This opt-in, local, read-only experiment isolates **performance diagnostics**, not all diagnostics or the development workflow. Normal `resolve` still supplies canonical Markdown. Keep the full canonical Tool Use and Consent Boundaries, bootstrap, applicable workflow and other selected guidance constant throughout a trial. Do not substitute this packet for them or use it as a general startup shortcut.
@@ -171,23 +209,29 @@ The curated scenarios test specific expected behaviors. For ordinary conversatio
 
 1. Create a private directory (preferably outside the checkout; the local `.metamod-evidence/` directory is also ignored by Git).
 2. Generate a unique dated record using `python -m metamod evaluate --usage-template` and save the JSON under that directory. Ask the assistant to draft observations from the actual task if useful; review them against the visible conversation and tools before saving.
-3. In its `modules` object, use stable module IDs, not paths. Record the three checks below with the existing `observed`, `source`, `note` fields. Include materially relevant modules even if missed, and unnecessary modules if loaded. Avoid duplicate records for the same task.
+3. In its `modules` object, use stable module IDs, not paths. Record the applicable checks below with the existing `observed`, `source`, `note` fields. Include materially relevant modules even if missed, and unnecessary modules if loaded. Avoid duplicate records for the same task.
 
 Example entry inside `modules` (illustrative, not actual evidence):
 
 ```json
 {
   "pafc": {
+    "discovered": {"observed": true, "source": "tool-output", "note": "PAFC appeared in the candidate selection."},
     "relevant": {"observed": true, "source": "visible-chat", "note": "Task proposed a technical architecture."},
     "loaded": {"observed": true, "source": "tool-output", "note": "Canonical PAFC retrieved before discussion."},
-    "applied": {"observed": null, "source": null, "note": "Outcome not independently checked."}
+    "applied": {"observed": null, "source": null, "note": "Application not independently checked."},
+    "beneficial": {"observed": null, "source": null, "note": "Contribution to outcome unverified."},
+    "interfered": {"observed": null, "source": null, "note": "Friction unassessed."}
   }
 }
 ```
 
+- **discovered**: whether the module appeared as an observable candidate, not whether an assistant privately considered it; visible-chat or tool-output evidence. A self-reported claim alone is insufficient.
 - **relevant**: whether the module materially belonged in the task, assessed against the task and canonical applicability rules; visible-chat or repository-check evidence.
 - **loaded**: whether canonical instructions were actually retrieved or verifiably reused from earlier context; tool-output evidence. A receipt alone is insufficient. Score false only when adequate evidence shows absence.
 - **applied**: whether observable behavior followed the applicable guidance; visible-chat, repository-check or tool-output evidence. A self-reported claim alone is insufficient. Unknown is not failure.
+- **beneficial**: record a concrete contribution to the result, supported by visible behavior or tool/repository evidence. A relevant, loaded or applied module is not automatically beneficial. This observational assessment is not a causal effect size; use matched comparisons for stronger claims.
+- **interfered**: evidence that guidance contributed to unnecessary friction, contradiction or a regression. Score false only where reviewed evidence supports absence of such interference; benefit and friction can coexist.
 
 ```powershell
 New-Item -ItemType Directory -Force .metamod-evidence
@@ -197,9 +241,9 @@ python -m metamod evaluate --summary .metamod-evidence
 python -m metamod evaluate --summary .metamod-evidence --days 30 --json
 ```
 
-The default report includes today and the preceding six local calendar days; use `--as-of YYYY-MM-DD` for repeatable historical windows. It counts recorded tasks and per-module relevance, loading, application, confirmed misses (relevant but not loaded), unnecessary loads (irrelevant but loaded), and unknowns. Relevant-loaded/applied counts use recorded relevant opportunities as denominators, including unknown outcomes. Modules and tasks absent from the records are unassessed, not unused. Do not infer completeness of discovery or internal comprehension. Duplicate run IDs and malformed records are rejected; keep this directory for task-usage JSON only. A summary is descriptive and exits successfully even when it contains misses; invalid inputs exit with an error.
+The default report includes today and the preceding six local calendar days; use `--as-of YYYY-MM-DD` for repeatable historical windows. It counts recorded tasks and per-module relevance, loading, application, confirmed misses (relevant but not loaded), missed applications (relevant and loaded but observably not applied), unnecessary loads (irrelevant but loaded), discovery, benefit, interference, and unknowns. Schema 1.1.0 adds discovery, benefit and interference; existing 1.0.0 task records still work and supply unknowns for new fields. Relevant-loaded/applied counts use recorded relevant opportunities as denominators, including unknown outcomes. Modules and tasks absent from the records are unassessed, not unused. Do not infer completeness of discovery or internal comprehension. Duplicate run IDs and malformed records are rejected; keep this directory for task-usage JSON only. A summary is descriptive and exits successfully even when it contains misses; invalid inputs exit with an error.
 
-Keep records private; do not store unnecessary raw chats, sensitive data, or identifying details. Neither command makes network calls, tracks chats in the background, or automatically writes files. Use the existing scenario evaluation for reproducible tests; the usage journal supplements it with observed everyday behavior.
+Keep comparison records in a separate subdirectory (the usage summary reads only top-level task JSON). Keep records private; do not store unnecessary raw chats, sensitive data, or identifying details. Neither command makes network calls, tracks chats in the background, or automatically writes files. Use the existing scenario evaluation for reproducible tests; the usage journal supplements it with observed everyday behavior.
 
 Verify the implementation with `python -m unittest discover -s tests -v` and `python -m metamod validate`.
 

@@ -12,9 +12,10 @@ from metamod.compact import resolve_pilot
 from metamod.adoptions import check_adoptions, print_adoption_report
 from metamod.evaluation import run_evaluation, usage_template, usage_summary, print_usage_summary
 from metamod.reliability import reliability_template, run_reliability
+from metamod.comparison import run_comparison
 from scripts.validate_repository import ROOT, markdown_files, read_front_matter, validate_repository
 
-__version__ = "0.11.0"
+__version__ = "0.12.0"
 
 def catalog(root=ROOT):
     errors = validate_repository(root)
@@ -89,6 +90,25 @@ def discover(entries, query):
             ranked.append(dict(entry, score=score, matched=matches, coverage=round(coverage, 3), candidate_kind="reference-only" if entry["type"] == "reference-design" else "guidance-candidate"))
     return sorted(ranked, key=lambda entry: (-entry["coverage"], -entry["score"], entry["id"]))
 
+def discover_pilot(entries, query, signals, limit=None):
+    """Explicit task hints for a read-only candidate preview, not activation."""
+    signals = [signal.strip() for signal in signals]
+    if any(not signal for signal in signals):
+        raise ValueError("Task signals must not be empty")
+    if limit is not None and limit < 1:
+        raise ValueError("Preview limit must be positive")
+    ranked = discover(entries, " ".join([query, *signals]))
+    return {
+        "mode": "experimental-candidate-preview",
+        "query": query,
+        "signals": signals,
+        "total_candidates": len(ranked),
+        "omitted_from_preview": max(0, len(ranked) - limit) if limit is not None else 0,
+        "candidates": ranked[:limit],
+        "boundary": "Candidates only. Required guidance, authority and full canonical retrieval are unchanged.",
+    }
+
+
 def select(entries, identifier):
     for entry in entries:
         if entry["id"] == identifier:
@@ -132,7 +152,10 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("validate", "catalog", "folders"):
         sub.add_parser(name)
-    sub.add_parser("discover").add_argument("query")
+    discovery = sub.add_parser("discover")
+    discovery.add_argument("query")
+    discovery.add_argument("--signal", action="append", default=[], help="Optional explicit task signal (experimental candidate preview)")
+    discovery.add_argument("--limit", type=int, help="Optional preview length (not an activation limit)")
     sub.add_parser("inspect").add_argument("identifier")
     resolver = sub.add_parser("resolve")
     resolver.add_argument("identifier", nargs="*")
@@ -156,6 +179,8 @@ def main():
     evaluation_mode.add_argument("--summary", type=Path, metavar="DIRECTORY", help="Summarize private task-usage records")
     evaluation_mode.add_argument("--reliability", type=Path, metavar="RECORD", help="Score a Code Reliability Index record (arXiv:2612.12651, adapted)")
     evaluation_mode.add_argument("--reliability-template", action="store_true", help="Print a blank Code Reliability Index record")
+    evaluation_mode.add_argument("--compare", type=Path, metavar="RECORD", help="Compare privately judged matched scenario pairs")
+    evaluation_mode.add_argument("--comparison-template", metavar="SCENARIO", help="Print a blank paired comparison record")
     evaluation.add_argument("--days", type=int, help="Summary window in days (default: 7)")
     evaluation.add_argument("--as-of", type=date.fromisoformat, help="Summary end date (default: today)")
     evaluation.add_argument("--json", action="store_true")
@@ -166,13 +191,15 @@ def main():
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0 if result["mode"] == "experimental" else 2
         if args.command == "evaluate":
+            if args.summary is None and (args.days is not None or args.as_of is not None):
+                raise ValueError("--days and --as-of require --summary")
+            if args.compare is not None or args.comparison_template is not None:
+                return run_comparison(args.compare, args.comparison_template, as_json=args.json)
             if args.reliability_template:
                 print(json.dumps(reliability_template(), indent=2, ensure_ascii=False))
                 return 0
             if args.reliability is not None:
                 return run_reliability(args.reliability, as_json=args.json)
-            if args.summary is None and (args.days is not None or args.as_of is not None):
-                raise ValueError("--days and --as-of require --summary")
             if args.usage_template:
                 print(json.dumps(usage_template(), indent=2, ensure_ascii=False))
                 return 0
@@ -215,7 +242,13 @@ def main():
                         print(entry["content"])
                 print(f"\nTotal source bytes: {package['source_bytes']}")
         else:
-            result = entries if args.command == "catalog" else discover(entries, args.query) if args.command == "discover" else select(entries, args.identifier)
+            if args.command == "catalog":
+                result = entries
+            elif args.command == "discover":
+                result = (discover_pilot(entries, args.query, args.signal, args.limit)
+                          if args.signal or args.limit is not None else discover(entries, args.query))
+            else:
+                result = select(entries, args.identifier)
             print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ValueError, OSError) as exc:
         parser.exit(1, f"Error: {exc}\n")

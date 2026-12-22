@@ -22,6 +22,7 @@ class EvaluationTests(unittest.TestCase):
             "compact-performance", "compact-negative-control", "compact-update-recovery", "compact-context-recovery",
             "linguistic-directives", "linguistic-evocation", "linguistic-recovery", "linguistic-redundancy", "linguistic-inquiry-boundary", "linguistic-research-boundary",
             "integrity-context-poisoning", "integrity-conflicting-instructions", "integrity-behavior-drift",
+            "selection-narrow-task", "selection-negative-control", "selection-omission-risk",
         })
         for case in self.cases:
             with self.subTest(case=case["id"]):
@@ -232,3 +233,39 @@ class UsageSummaryTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("No module observations", result.stdout)
             self.assertNotEqual(cli("--days", "7").returncode, 0)
+
+    def test_legacy_and_extended_usage_preserve_unknowns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            old = self.write_record(directory, "old.json", "2026-12-14", {
+                "pafc": {"relevant": self.obs(True), "loaded": self.obs(True, "tool-output"),
+                         "applied": self.obs(False)},
+            })
+            old["schema_version"] = "1.0.0"
+            (directory / "old.json").write_text(json.dumps(old), encoding="utf-8")
+            self.write_record(directory, "new.json", "2026-12-14", {
+                "pafc": {"discovered": self.obs(True, "tool-output"), "beneficial": self.obs(True),
+                         "interfered": self.obs(True, "repository-check")},
+                "extra": {"discovered": self.obs(True, "assistant-report"),
+                          "beneficial": self.obs(True, "assistant-report"),
+                          "interfered": self.obs(False)},
+            })
+            report = usage_summary(directory, as_of=date(2026, 12, 14))
+            self.assertEqual(report["schema_version"], "1.1.0")
+            row = report["modules"]["pafc"]
+            self.assertEqual((row["discovered"], row["discovery_unknown"], row["beneficial"],
+                              row["benefit_unknown"], row["interfered"], row["interference_unknown"],
+                              row["missed_application"]), (1, 1, 1, 1, 1, 1, 1))
+            extra = report["modules"]["extra"]
+            self.assertEqual((extra["discovered"], extra["discovery_unknown"], extra["beneficial"],
+                              extra["benefit_unknown"], extra["not_interfered"]), (0, 1, 0, 1, 1))
+
+    def test_selection_cases_have_critical_checks_and_require_evidence(self):
+        cases = [case for case in read_json(CASES) if case["id"].startswith("selection-")]
+        self.assertEqual(len(cases), 3)
+        for case in cases:
+            self.assertTrue(set(case["critical_checks"]) <= {c["id"] for c in case["checks"]})
+            record = template(case)
+            for check in case["checks"]:
+                record["observations"][check["id"]] = self.obs(True, "assistant-report")
+            self.assertEqual(evaluate(case, record)["counts"]["unverified"], len(case["checks"]))

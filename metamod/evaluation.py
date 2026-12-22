@@ -150,7 +150,8 @@ def run_evaluation(record_path, template_id, *, as_json=False):
 
 
 # Optional task-level evidence; keep records private and separate from curated cases.
-USAGE_VERSION = "1.0.0"
+USAGE_VERSION = "1.1.0"
+LEGACY_USAGE_VERSION = "1.0.0"
 USAGE_CHECKS = [
     {"id": "relevant", "expectation": "Module was materially relevant to the task.",
      "sources": ["visible-chat", "repository-check"]},
@@ -159,7 +160,25 @@ USAGE_CHECKS = [
     {"id": "applied", "expectation": "Observable behavior followed the module's applicable guidance.",
      "sources": ["visible-chat", "repository-check", "tool-output"]},
 ]
+LEGACY_USAGE_RUBRIC = {"id": "module-usage", "version": LEGACY_USAGE_VERSION,
+                       "checks": USAGE_CHECKS.copy()}
+USAGE_CHECKS += [
+    {"id": "discovered", "expectation": "Module was observably identified as a candidate.",
+     "sources": ["visible-chat", "tool-output"]},
+    {"id": "beneficial", "expectation": "Evidence supports a concrete useful contribution to the outcome.",
+     "sources": ["repository-check", "tool-output", "visible-chat"]},
+    {"id": "interfered", "expectation": "Evidence supports concrete unnecessary friction or a regression attributable to guidance.",
+     "sources": ["repository-check", "tool-output", "visible-chat"]},
+]
 USAGE_RUBRIC = {"id": "module-usage", "version": USAGE_VERSION, "checks": USAGE_CHECKS}
+USAGE_TALLY_FIELDS = {
+    "relevant": ("relevant", "irrelevant", "relevance_unknown"),
+    "loaded": ("loaded", "not_loaded", "load_unknown"),
+    "applied": ("applied", "not_applied", "application_unknown"),
+    "discovered": ("discovered", "not_discovered", "discovery_unknown"),
+    "beneficial": ("beneficial", "not_beneficial", "benefit_unknown"),
+    "interfered": ("interfered", "not_interfered", "interference_unknown"),
+}
 
 
 def usage_template():
@@ -188,8 +207,10 @@ def usage_summary(directory, *, days=7, as_of=None):
     for path in sorted(directory.glob("*.json")):
         try:
             record = read_json(path)
-            if not isinstance(record, dict) or record.get("schema_version") != USAGE_VERSION:
-                raise ValueError("Expected a module-usage record with schema_version 1.0.0")
+            if not isinstance(record, dict) or record.get("schema_version") not in (LEGACY_USAGE_VERSION, USAGE_VERSION):
+                raise ValueError("Expected a module-usage record with schema_version 1.0.0 or 1.1.0")
+            version = record["schema_version"]
+            rubric = LEGACY_USAGE_RUBRIC if version == LEGACY_USAGE_VERSION else USAGE_RUBRIC
             run_id = record.get("run_id")
             if not isinstance(run_id, str) or not run_id.strip():
                 raise ValueError("run_id must be a nonempty string")
@@ -211,8 +232,8 @@ def usage_summary(directory, *, days=7, as_of=None):
             for module, observations in modules.items():
                 if not module.strip():
                     raise ValueError("module ID must not be empty")
-                report = evaluate(USAGE_RUBRIC, {
-                    "scenario_version": USAGE_VERSION,
+                report = evaluate(rubric, {
+                    "scenario_version": version,
                     "surface": surface,
                     "observations": observations,
                 })
@@ -221,19 +242,13 @@ def usage_summary(directory, *, days=7, as_of=None):
                 status = {item["id"]: item["status"] for item in report["checks"]}
                 row = totals.setdefault(module, {
                     "observations": 0,
-                    "relevant": 0, "irrelevant": 0, "relevance_unknown": 0,
-                    "loaded": 0, "not_loaded": 0, "load_unknown": 0,
-                    "applied": 0, "not_applied": 0, "application_unknown": 0,
+                    **{key: 0 for keys in USAGE_TALLY_FIELDS.values() for key in keys},
                     "relevant_loaded": 0, "relevant_applied": 0,
-                    "missed": 0, "unnecessary": 0,
+                    "missed": 0, "unnecessary": 0, "missed_application": 0,
                 })
                 row["observations"] += 1
-                for check, keys in {
-                    "relevant": ("relevant", "irrelevant", "relevance_unknown"),
-                    "loaded": ("loaded", "not_loaded", "load_unknown"),
-                    "applied": ("applied", "not_applied", "application_unknown"),
-                }.items():
-                    row[keys[STATUSES.index(status[check])]] += 1
+                for check, keys in USAGE_TALLY_FIELDS.items():
+                    row[keys[STATUSES.index(status.get(check, "unverified"))]] += 1
                 if status["relevant"] == "pass":
                     if status["loaded"] == "pass":
                         row["relevant_loaded"] += 1
@@ -241,6 +256,8 @@ def usage_summary(directory, *, days=7, as_of=None):
                         row["missed"] += 1
                     if status["applied"] == "pass":
                         row["relevant_applied"] += 1
+                    elif status["loaded"] == "pass" and status["applied"] == "fail":
+                        row["missed_application"] += 1
                 elif status["relevant"] == "fail" and status["loaded"] == "pass":
                     row["unnecessary"] += 1
             if start <= day <= end:
@@ -270,6 +287,13 @@ def print_usage_summary(report):
               f"application unknown {row['application_unknown']}; "
               f"relevant loaded {row['relevant_loaded']}/{row['relevant']}, "
               f"relevant applied {row['relevant_applied']}/{row['relevant']}; "
-              f"missed {row['missed']}, unnecessary {row['unnecessary']}")
+              f"missed {row['missed']}, unnecessary {row['unnecessary']}; "
+              f"loaded but not applied {row['missed_application']}; "
+              f"discovered {row['discovered']}, not discovered {row['not_discovered']}, "
+              f"discovery unknown {row['discovery_unknown']}; "
+              f"beneficial {row['beneficial']}, not beneficial {row['not_beneficial']}, "
+              f"benefit unknown {row['benefit_unknown']}; "
+              f"interfered {row['interfered']}, not interfered {row['not_interfered']}, "
+              f"interference unknown {row['interference_unknown']}")
     if not report["modules"]:
         print("No module observations in this period.")
