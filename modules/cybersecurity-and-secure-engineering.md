@@ -2,7 +2,7 @@
 id: cybersecurity-and-secure-engineering
 name: cybersecurity-and-secure-engineering
 type: specialized
-version: "0.2.0"
+version: "0.3.0"
 related: [code-review-and-change-assurance, sandboxing-and-safe-execution, testing-and-verification, tool-use-consent]
 purpose: Apply explicit, risk-based cybersecurity practices to software architecture, implementation, operations, dependencies, data handling, and incident response.
 use_when: Designing, building, reviewing, deploying, or maintaining software that stores data, accepts input, communicates over a network, runs code, integrates services, manages identity, or exposes user-controlled functionality.
@@ -127,6 +127,8 @@ Distinguish runtime prompt injection, persistent context or memory poisoning, tr
 - Define retention, deletion, backup, export, and recovery behavior.
 - Avoid placing sensitive data in diagnostics or telemetry by default.
 - Use synthetic or minimized data for tests and examples.
+
+For AI systems that need to refer to sensitive values without revealing them to a provider, evaluate an optional local pseudonymization gateway after minimizing context: use opaque, scoped handles, keep the mapping outside model access, resolve handles only in authorized typed tool fields and sanitize all returned data and logs. Reject unresolved or wrong-scope handles rather than guessing. Pseudonymization is reversible and cannot guarantee detection of every sensitive value; do not treat it as anonymization or authorization for remote transfer. Test synthetic leak, mapping isolation and failure cases. Prior art: [DarkMoon](https://github.com/ASCIT31/Dark-Moon)'s documented privacy gateway; no code or dependency adopted.
 
 ## 6. Application and platform security
 
