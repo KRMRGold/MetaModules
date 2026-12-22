@@ -2,7 +2,7 @@
 id: ui-and-design-continuity
 name: UI and Design Continuity
 type: specialized
-version: "0.3.0"
+version: "0.3.1"
 related: [pafc, progressive-formalization, application-property-inspector, visual-communication-and-prototyping, code-review-and-change-assurance, testing-and-verification]
 purpose: Design clear, minimal, usable interfaces and preserve established visual and interaction conventions while supporting reversible experimentation.
 use_when: Design, build, refine or review an interface, including UI copy, layout, controls, themes, settings, design systems and live design playgrounds in new or existing applications.
@@ -19,6 +19,8 @@ Default to the simplest interface that makes the user’s task clear and efficie
 - Keep frequent actions direct and discoverable. Put genuinely secondary or advanced options in appropriate menus, details or settings, using progressive disclosure without adding friction to common tasks.
 - Preserve actionable empty states, validation, warnings, progress, unsaved-state indicators, recovery guidance, accessibility and necessary onboarding. Transient feedback should clear or be dismissible when no longer useful; persistent important state must remain apparent.
 - Review the actual rendered interface in representative states. For each proposed text or control, ask what the user loses if it is removed or consolidated. Retain it when it meaningfully improves understanding, access, control or safety; otherwise simplify it. Avoid arbitrary word counts or hiding essential information merely to make a screen look cleaner.
+
+Evaluate conceptual complexity as well as visual density. Several experimental surfaces may expose the same underlying capability; compare actual tasks and consider consolidating them rather than merely hiding controls. Preserve distinct workflows when they earn their place. Apply [Progressive Formalization](progressive-formalization.md#explore-discover-consolidate) for the decision and compatibility checks, then use progressive disclosure to keep common actions direct. Minimalism must not prevent reversible exploration.
 
 ## 1. Inherit established design
 
@@ -47,6 +49,8 @@ Before accepting interface changes, compare representative existing and new cont
 Record stable decisions in existing canonical project design and encode them in shared implementation when useful. Preserve experiments as optional presets only if useful; do not create separate permanent documents for every iteration.
 
 ## Prior art
+
+- [Nielsen Norman Group: Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/): expose commonly needed actions first, with discoverable access to advanced options.
 
 - [Nielsen Norman Group: 10 Usability Heuristics Applied to Complex Applications](https://www.nngroup.com/articles/usability-heuristics-complex-applications/): aesthetic and minimalist design, staged disclosure, clear feedback and recognition rather than recall.
 
