@@ -6,7 +6,7 @@ from metamod.evaluation import CASES, evaluate, read_json, template
 
 VERSION = "1.0.0"
 TRANSITIONS = ("improved", "regressed", "both_pass", "both_fail", "unverified")
-METRICS = {"source_bytes", "input_tokens", "elapsed_seconds"}
+METRICS = {"source_bytes", "input_tokens", "output_tokens", "output_words", "elapsed_seconds"}
 
 
 def comparison_template(scenario):

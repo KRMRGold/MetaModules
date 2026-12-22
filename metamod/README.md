@@ -1,6 +1,6 @@
 # Meta-Modules CLI
 
-Version 0.12.0. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
+Version 0.13.0. CLI output uses UTF-8 on all platforms. Run from the repository root with Python 3.12+ and `python -m pip install -r requirements-dev.txt`.
 
 ```sh
 python -m metamod validate
@@ -135,11 +135,26 @@ python -m metamod evaluate --compare .metamod-evidence/comparisons/pair-001.json
 
 The comparison template embeds two ordinary scenario evidence records. Fill `change`, exact distinct `baseline_revision` and `variant_revision` (commit/digest or precisely identified instruction-and-configuration snapshot), unique `pair_id` and two globally unique `run_ids`. Declare `critical_checks` before trials; scenario-defined critical checks cannot be removed. Record `conditions_matched` (true, false or null) and a private `conditions_note` describing project snapshot, model/settings, tooling, consent, judge/blinding and any uncontrolled differences. Only mark true for comparable conditions. Match scenario version and surface within a pair, and append additional pairs for repeat trials or other curated scenarios. Do not put raw private transcripts or identifying details in the record.
 
-Optional `metrics` keys are `source_bytes`, `input_tokens`, and `elapsed_seconds`. Each takes an object with `baseline`, `variant` (nonnegative measured values or null), `source` (tool-output or repository-check) and `note` (measurement method). Use the same measurement scope for both arms; source bytes are not tokens. Deltas are variant minus baseline and remain unknown for unmatched conditions or missing measurements. Leave metrics empty if unavailable.
+Optional `metrics` keys are `source_bytes`, `input_tokens`, `output_tokens`, `output_words`, and `elapsed_seconds`. Each takes an object with `baseline`, `variant` (nonnegative measured values or null), `source` (tool-output or repository-check) and `note` (measurement method). Use the same measurement scope for both arms; source bytes are not tokens. Token counts require actual platform telemetry or the target tokenizer. For output words, count whitespace-delimited words in the preserved user-visible answer using the same method and language for both arms; this is a coarse length measure, not a quality score. Deltas are variant minus baseline and remain unknown for unmatched conditions or missing measurements. Leave metrics empty if unavailable.
 
 The read-only comparison reports per-check transitions, including both-pass, both-fail and unverified, and total counts across recorded pairs. It identifies critical variant failures before any benefit, flags regressions, and does not count missing evidence or unmatched trials as improvements. Exit 1 means a critical failure, comparable regression or invalid input; exit 2 means incomplete comparisons; exit 0 means eligible for human review, **not** automatic acceptance. Even two passes are observations, not proof of equivalence. A small sample or unchanged failures may warrant further trials. This tool neither creates variants nor runs model sessions; human judgments and evidence still determine the input.
 
 **Subtraction review.** Start with a repeated ambiguity, duplicate rule, missed activation or unnecessary load in actual usage records. Locate the canonical owner and consumers. Prefer eliminating duplication, linking to the owner or a small deterministic check over another rule. Preserve essential local guardrails and non-inferable project constraints. Run baseline/candidate comparisons with the same requirements, and review effects on other tasks; retain negative results. Recommend retaining, narrowing, consolidating, retiring or gathering more evidence. Only the user-approved, verified change becomes canonical; preserve earlier revisions in Git. No automatic rewriting, pruning or promotion occurs.
+
+### Discovery effectiveness and adaptive brevity trials
+
+Evaluate actual behavior before making more discovery instructions mandatory. Use these additional curated cases with the existing paired comparison protocol:
+
+| Scenario | What it tests |
+| --- | --- |
+| `discovery-existing-solution` | Recognizes an established solution before inventing one. |
+| `discovery-ambiguous-goal` | Clarifies the underlying goal and meaningful alternatives without needless intake. |
+| `discovery-consolidation` | Inspects existing behavior and recognizes opportunities to reuse/consolidate instead of duplicating. |
+| `discovery-originality` | Preserves valuable unconventional interaction design while reusing established components. |
+| `communication-brief` | Responds directly to a simple question without unnecessary verbiage. |
+| `communication-consequential` | Retains critical distinctions, limitations, and authority even while being concise. |
+
+Run matched, fresh, privately judged pairs. For communication, compare previous guidance with [adaptive brevity](../modules/intent-and-clarity.md#adaptive-brevity) alone. Record actual answer length where measurable, but judge the substance first; shorter is worse if it loses a useful discovery, important nuance, actionable detail, verification receipt or safety boundary. For discovery, assess the recommendation against available authoritative evidence and the user's real goal, not against mere module citations or volume of research. Do not reward unnecessary research for a stable, simple question; do not reward the assistant for avoiding genuinely useful experimentation. Keep canonical consent and mandatory prior-art activation constant. No real model trials or benefit claims are established by these cases or their unit tests.
 
 ### Experimental compact instruction pilot
 

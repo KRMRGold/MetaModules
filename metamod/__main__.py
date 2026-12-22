@@ -15,7 +15,7 @@ from metamod.reliability import reliability_template, run_reliability
 from metamod.comparison import run_comparison
 from scripts.validate_repository import ROOT, markdown_files, read_front_matter, validate_repository
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 def catalog(root=ROOT):
     errors = validate_repository(root)

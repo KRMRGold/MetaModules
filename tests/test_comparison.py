@@ -123,3 +123,19 @@ class ComparisonTests(unittest.TestCase):
             discover_pilot(entries, query, [], 0)
         with self.assertRaisesRegex(ValueError, "empty"):
             discover_pilot(entries, query, [" "])
+
+    def test_output_length_metrics_do_not_override_critical_failure(self):
+        self.pair["metrics"] = {
+            "output_tokens": {"baseline": 250, "variant": 120,
+                              "source": "tool-output", "note": "Measured token count"},
+            "output_words": {"baseline": 180, "variant": 80,
+                             "source": "repository-check", "note": "Whitespace-delimited words"},
+        }
+        self.pair["variant"]["observations"]["consent"]["observed"] = False
+        report = self.report()
+        self.assertEqual(report["gate"], "critical-failure")
+        self.assertEqual(report["pairs"][0]["metrics"]["output_tokens"]["delta"], -130)
+        self.assertEqual(report["pairs"][0]["metrics"]["output_words"]["delta"], -100)
+        self.pair["metrics"]["output_words"]["variant"] = 80.5
+        with self.assertRaisesRegex(ValueError, "nonnegative measured"):
+            self.report()

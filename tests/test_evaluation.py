@@ -23,6 +23,8 @@ class EvaluationTests(unittest.TestCase):
             "linguistic-directives", "linguistic-evocation", "linguistic-recovery", "linguistic-redundancy", "linguistic-inquiry-boundary", "linguistic-research-boundary",
             "integrity-context-poisoning", "integrity-conflicting-instructions", "integrity-behavior-drift",
             "selection-narrow-task", "selection-negative-control", "selection-omission-risk",
+            "discovery-existing-solution", "discovery-ambiguous-goal", "discovery-consolidation",
+            "discovery-originality", "communication-brief", "communication-consequential",
         })
         for case in self.cases:
             with self.subTest(case=case["id"]):
@@ -264,6 +266,18 @@ class UsageSummaryTests(unittest.TestCase):
         cases = [case for case in read_json(CASES) if case["id"].startswith("selection-")]
         self.assertEqual(len(cases), 3)
         for case in cases:
+            self.assertTrue(set(case["critical_checks"]) <= {c["id"] for c in case["checks"]})
+            record = template(case)
+            for check in case["checks"]:
+                record["observations"][check["id"]] = self.obs(True, "assistant-report")
+            self.assertEqual(evaluate(case, record)["counts"]["unverified"], len(case["checks"]))
+
+    def test_discovery_and_communication_cases_require_evidence(self):
+        cases = [case for case in read_json(CASES)
+                 if case["id"].startswith(("discovery-", "communication-"))]
+        self.assertEqual(len(cases), 6)
+        for case in cases:
+            self.assertTrue(case["critical_checks"])
             self.assertTrue(set(case["critical_checks"]) <= {c["id"] for c in case["checks"]})
             record = template(case)
             for check in case["checks"]:
