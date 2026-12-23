@@ -1,0 +1,62 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 43 and seed 7428479428647875204 with 1 worker on 9 cores with 455MB heap and 64MB offheap memory [pid: 300] (Linux 6.18.64 amd64, Debian 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/metamod-tlc-jdhtjx_g/Consent.tla
+Parsing file /tmp/tlc-882930683770412569/FiniteSets.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-882930683770412569/_TLCTrace.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-882930683770412569/Naturals.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-882930683770412569/Sequences.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-882930683770412569/TLC.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-882930683770412569/TLCExt.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-882930683770412569/Integers.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Consent
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Consent
+Starting... (2026-12-23 18:35:34)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 18:35:35.
+Error: Invariant SafeExecution is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ pending = {}
+/\ backedUp = FALSE
+/\ bad = FALSE
+/\ prepared = {}
+/\ executed = {}
+/\ grants = {}
+
+State 2: <Request("destroy") line 15, col 15 to line 17, col 72 of module Consent>
+/\ pending = {"destroy"}
+/\ backedUp = FALSE
+/\ bad = FALSE
+/\ prepared = {}
+/\ executed = {}
+/\ grants = {}
+
+State 3: <Grant("destroy") line 19, col 13 to line 21, col 71 of module Consent>
+/\ pending = {"destroy"}
+/\ backedUp = FALSE
+/\ bad = FALSE
+/\ prepared = {}
+/\ executed = {}
+/\ grants = {"destroy"}
+
+State 4: <Execute("destroy") line 49, col 5 to line 55, col 25 of module Consent>
+/\ pending = {}
+/\ backedUp = FALSE
+/\ bad = TRUE
+/\ prepared = {}
+/\ executed = {"destroy"}
+/\ grants = {}
+
+320 states generated, 139 distinct states found, 96 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-23 18:35:35)
+Trace exploration spec path: ./Consent_TTrace_1798068934.tla

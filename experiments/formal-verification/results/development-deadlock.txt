@@ -1,0 +1,82 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 68 and seed -5917126588189209226 with 1 worker on 9 cores with 455MB heap and 64MB offheap memory [pid: 129] (Linux 6.18.64 amd64, Debian 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/metamod-tlc-s3_p6o0a/Workflow.tla
+Parsing file /tmp/tlc-15847991668989955995/Naturals.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-15847991668989955995/FiniteSets.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-15847991668989955995/_TLCTrace.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-15847991668989955995/Sequences.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-15847991668989955995/TLC.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-15847991668989955995/TLCExt.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-15847991668989955995/Integers.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Workflow
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Workflow
+Starting... (2026-12-23 18:35:24)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-23 18:35:25.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = FALSE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 0
+/\ failed = {}
+
+State 2: <Design line 16, col 11 to line 19, col 65 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = FALSE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 1
+/\ failed = {}
+
+State 3: <Design line 16, col 11 to line 19, col 65 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = FALSE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 2
+/\ failed = {}
+
+State 4: <Design line 16, col 11 to line 19, col 65 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = FALSE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 3
+/\ failed = {}
+
+18 states generated, 14 distinct states found, 3 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-23 18:35:25)
+Trace exploration spec path: ./Workflow_TTrace_1798068924.tla

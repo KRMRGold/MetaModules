@@ -1,0 +1,160 @@
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 91 and seed 6493451185879912420 with 1 worker on 9 cores with 455MB heap and 64MB offheap memory [pid: 60] (Linux 6.18.64 amd64, Debian 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/metamod-tlc-ntbvbz81/Workflow.tla
+Parsing file /tmp/tlc-12128951930089066301/Naturals.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-12128951930089066301/FiniteSets.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-12128951930089066301/_TLCTrace.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-12128951930089066301/Sequences.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-12128951930089066301/TLC.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-12128951930089066301/TLCExt.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-12128951930089066301/Integers.tla (jar:file:/tmp/mm-tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Workflow
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Workflow
+Starting... (2026-12-23 18:35:20)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-23 18:35:21.
+Error: Invariant AcceptanceEvidence is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 0
+/\ failed = {}
+
+State 2: <Design line 16, col 11 to line 19, col 65 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 1
+/\ failed = {}
+
+State 3: <Design line 16, col 11 to line 19, col 65 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 2
+/\ failed = {}
+
+State 4: <Design line 16, col 11 to line 19, col 65 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = FALSE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 3
+/\ failed = {}
+
+State 5: <Authorize line 21, col 14 to line 23, col 78 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = TRUE
+/\ waived = FALSE
+/\ rev = 0
+/\ stage = 3
+/\ failed = {}
+
+State 6: <Build line 25, col 10 to line 29, col 62 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = TRUE
+/\ waived = FALSE
+/\ rev = 1
+/\ stage = 4
+/\ failed = {}
+
+State 7: <CandidateReady line 31, col 19 to line 33, col 81 of module Workflow>
+/\ result = "none"
+/\ reviewed = 0
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = TRUE
+/\ waived = FALSE
+/\ rev = 1
+/\ stage = 5
+/\ failed = {}
+
+State 8: <Review line 35, col 11 to line 38, col 53 of module Workflow>
+/\ result = "none"
+/\ reviewed = 1
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 0
+/\ authorized = TRUE
+/\ waived = FALSE
+/\ rev = 1
+/\ stage = 6
+/\ failed = {}
+
+State 9: <Test line 41, col 5 to line 46, col 76 of module Workflow>
+/\ result = "blocked"
+/\ reviewed = 1
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 1
+/\ authorized = TRUE
+/\ waived = FALSE
+/\ rev = 1
+/\ stage = 7
+/\ failed = {}
+
+State 10: <Gate line 57, col 9 to line 65, col 63 of module Workflow>
+/\ result = "blocked"
+/\ reviewed = 1
+/\ critical = TRUE
+/\ paused = FALSE
+/\ maintained = 0
+/\ tested = 1
+/\ authorized = TRUE
+/\ waived = FALSE
+/\ rev = 1
+/\ stage = 9
+/\ failed = {}
+
+79 states generated, 60 distinct states found, 19 states left on queue.
+The depth of the complete state graph search is 10.
+Finished in 01s at (2026-12-23 18:35:21)
+Trace exploration spec path: ./Workflow_TTrace_1798068920.tla
