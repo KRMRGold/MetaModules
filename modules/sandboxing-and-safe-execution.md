@@ -2,7 +2,7 @@
 id: sandboxing-and-safe-execution
 name: sandboxing-and-safe-execution
 type: specialized
-version: "0.2.0"
+version: "0.2.1"
 related: [tool-use-consent, testing-and-verification, code-review-and-change-assurance, Development-State-Machine-Workflow]
 purpose: Define practical isolation, permission, and containment requirements before executing code, commands, tools, or agent-generated actions that may affect a system or its data.
 use_when: Running untrusted or generated code, using shell commands or automation, installing dependencies, delegating execution to agents, or designing systems that execute user-supplied work.
@@ -16,7 +16,7 @@ Reduce the impact of mistakes, malicious inputs, compromised dependencies, and o
 
 A sandbox is a risk-reduction layer, not a guarantee of safety. The correct level of isolation depends on what will execute, what it can access, what it can change, and what consequences failure could have.
 
-This module governs execution boundaries. It does not replace [Tool Use and Consent Boundaries](tool-use-consent.md), project-specific security requirements, or human approval for consequential actions.
+This module owns execution containment. Consult [Tool Use and Consent Boundaries](tool-use-consent.md) for hard restrictions and human authorization, and [Cybersecurity and Secure Engineering](cybersecurity-and-secure-engineering.md) for application threat models and controls. Isolation never grants authorization.
 
 ## 1. Classify the Execution Before Running It
 
@@ -66,14 +66,11 @@ If suitable isolation is unavailable, reduce the task to inspection, static anal
 
 ## 4. Protect Secrets and Sensitive Data
 
-- Do not place credentials, API keys, tokens, private keys, or personal data in source code, prompts, logs, command output, or test fixtures unless strictly necessary and protected.
-- Do not expose host environment variables or credential stores to untrusted processes.
-- Use scoped, short-lived credentials where external access is necessary.
-- Redact secrets from captured output and execution records.
-- Avoid copying production data into test environments; use synthetic or minimized data where practical.
-- If a secret may have been exposed, stop further exposure and follow the relevant credential-rotation and incident process.
+Apply [Cybersecurity and Secure Engineering — Secrets](cybersecurity-and-secure-engineering.md#secrets) and [Data minimization and privacy](cybersecurity-and-secure-engineering.md#data-minimization-and-privacy). Never expose secrets unnecessarily or commit credentials. At execution boundaries:
 
-Never make secrets available to an agent or process merely because it might be useful.
+- Do not expose host environment variables or credential stores to untrusted processes. Use scoped, short-lived credentials only when necessary and protected; exclude personal data and secrets from prompts, code, logs, output and fixtures unless strictly necessary and protected.
+- Redact captured output; use synthetic or minimized data instead of production data.
+- Stop further exposure if a secret may have leaked and follow credential rotation and incident handling.
 
 ## 5. Control Filesystem and Network Effects
 

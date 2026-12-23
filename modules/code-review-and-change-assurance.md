@@ -2,7 +2,7 @@
 id: code-review-and-change-assurance
 name: code-review-and-change-assurance
 type: specialized
-version: "0.5.0"
+version: "0.5.1"
 related: [testing-and-verification, Development-State-Machine-Workflow, sandboxing-and-safe-execution, ui-and-design-continuity, progressive-formalization]
 purpose: Review proposed software changes systematically for correctness, maintainability, security, scope control, and evidence quality before acceptance.
 use_when: A code change, pull request, generated patch, agent-produced implementation, or meaningful configuration change needs review beyond confirming that tests pass.
@@ -57,7 +57,7 @@ For substantive changes, explicitly evaluate two distinct questions: does the ca
 
 Passing tests do not prove design quality, security or completeness; source inspection does not prove runtime behavior. Static analysis supports only the checks it performs.
 
-[Testing and Verification](testing-and-verification.md) owns test strategy, [test quality](testing-and-verification.md#4-coverage-and-test-quality) and [execution evidence](testing-and-verification.md#7-evidence-and-reporting). Consult those rules when reviewing tests: never weaken meaningful assertions to pass or report an unexecuted test as passed. Consult [Sandboxing and Safe Execution](sandboxing-and-safe-execution.md) when execution permissions or isolation matter.
+[Testing and Verification](testing-and-verification.md) owns test strategy, quality and execution evidence; the [Development State Machine Workflow](../workflows/Development-State-Machine-Workflow.md#5-core-development-state-machine) owns the acceptance gate. Consult the relevant instructions before evaluating tests or acceptance. Never weaken meaningful assertions or pass an unexecuted check. Consult [Sandboxing and Safe Execution](sandboxing-and-safe-execution.md) for execution boundaries.
 
 ## 4. Independence and Reviewer Roles
 

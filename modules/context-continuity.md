@@ -2,7 +2,7 @@
 id: context-continuity
 name: context-continuity
 type: foundational
-version: "0.5.0"
+version: "0.5.1"
 related: [intent-and-clarity, Development-State-Machine-Workflow, capability-and-agency, context-compression-and-retrieval]
 purpose: Preserve continuity and disclose missing or uncertain context before it causes avoidable errors.
 use_when: A task depends on prior decisions, long-running work, earlier conversations, project files, or assumptions that may no longer be available.
@@ -59,7 +59,7 @@ Allow a pause at any point in substantial work, including mid-feature. On pause,
 
 Verify the saved record; disclose inaccessible or unsaved local state. Give a compact handoff when useful. Never require a commit, reset or clean-up to pause. On resume compare current sources and working state with the checkpoint; reconcile drift before acting.
 
-For software work, consult [Development State Machine Workflow §10](../workflows/Development-State-Machine-Workflow.md#10-pause-save-and-resume-at-any-time) for the full operational procedure.
+For software work, [Development State Machine Workflow §10](../workflows/Development-State-Machine-Workflow.md#10-pause-save-and-resume-at-any-time) owns the detailed stage-aware checkpoint, saving and resume procedure. Retrieve it when applicable. [Context Compression & Retrieval §5](context-compression-and-retrieval.md#5-build-a-task-specific-context-packet) owns the representation of a compact context packet; use it when compaction is needed.
 
 ## Cold-start walk test
 
@@ -75,8 +75,8 @@ State the gap, the source checked, what remains unverified, and whether work can
 
 - **Intent & Clarity** uses this module for the detailed trigger list and recovery procedure when relevant context is missing or uncertain.
 - **Development State Machine Workflow** uses context continuity to preserve project decisions, accepted state, evidence, limitations, and next steps across development stages.
-- **Capability & Agency** treats context continuity as a useful default for substantial projects, helping preserve progress without unnecessary repetition.
-- **Context Compression & Retrieval** provides the focused method for compressing long conversations and selecting relevant information from multiple documents while retaining source authority and provenance.
+- **Capability & Agency** uses continuity to preserve progress.
+- **Context Compression & Retrieval** owns compact representations and provenance; this module owns detecting gaps, recovering facts and maintaining continuity.
 
 These relationships guide discovery; they do not require automatic activation.
 

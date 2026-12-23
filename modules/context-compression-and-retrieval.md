@@ -2,7 +2,7 @@
 id: context-compression-and-retrieval
 name: context-compression-and-retrieval
 type: specialized
-version: "0.6.1"
+version: "0.6.2"
 related: [context-continuity, intent-and-clarity]
 purpose: Reduce the active context needed for long conversations and multi-document projects while preserving authoritative source material, provenance, and the ability to recover detail.
 use_when: A conversation, project, or task has accumulated enough history or documentation that loading everything is inefficient, continuity is at risk, or relevant information must be selected from multiple sources.
@@ -22,7 +22,7 @@ Choose the policy that matches the material. They may be used together, but must
 
 ### Conversation compaction
 
-Create a continuation checkpoint using the task packet (§5) and compaction procedure (§6). Retain original instructions/messages/tool results, exact errors, commands, IDs, tests and acceptance evidence whenever paraphrase or omission could change the next action. Do not keep every turn by default.
+Use the task packet (§5) and compaction procedure (§6) to represent a continuation checkpoint. [Context Continuity](context-continuity.md#pause-anytime-checkpoint) determines when a checkpoint is needed and how to recover; the development workflow owns software-specific checkpoint requirements. Retain exact source material whenever paraphrase or omission could change the next action, not every turn.
 
 ### Document and project compression
 

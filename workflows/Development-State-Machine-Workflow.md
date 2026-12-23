@@ -2,16 +2,16 @@
 id: Development-State-Machine-Workflow
 name: development-state-machine-workflow
 type: specialized-workflow
-version: "2.5.0"
+version: "2.5.1"
 related: [environment-aware-development, testing-and-verification, code-review-and-change-assurance, sandboxing-and-safe-execution, cybersecurity-and-secure-engineering, context-continuity, data-lifecycle-and-recovery, ui-and-design-continuity, progressive-formalization, application-property-inspector]
 purpose: Guide reliable, evidence-based development through planning, implementation, verification, recovery, documentation, and version history.
 use_when: Develop or maintain an application with a repeatable workflow, or review its architecture, component boundaries, data flow, and failure modes before implementation.
 ---
 
 # Development State Machine Workflow
-## Reusable Workflow Prompt v2.5.0
+## Reusable Workflow Prompt v2.5.1
 
-- **Workflow version:** 2.5.0
+- **Workflow version:** 2.5.1
 - **Document policy:** Keep one current workflow file at its canonical path. Update that file in place; use Git history for prior revisions. Do not create side-by-side versioned copies.
 - **Revision history:** Earlier revisions are preserved in Git history, not separate files.
 - **Scope:** A reusable, modular development workflow for applications and other projects, independent of any one app, programming language, framework, or tool.
@@ -133,6 +133,8 @@ When considering a workflow change:
 **Revision rationale (2.3.0):** Add selectable task-specific execution paths within the existing development state machine, informed by [pstack's playbooks](https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode/playbooks). These sharpen the method and evidence for distinct kinds of work without changing state transitions, acceptance, consent, Git defaults, or existing adoption records. Comparative effectiveness remains to be evaluated.
 
 **Revision rationale (2.5.0):** The SoundThing playground, website previews and inspector design work motivate making tunable properties accessible during development rather than waiting for repeated source edits. Add a conditional inspector trigger and prefer a separate, lightweight developer surface over public UI controls. This is an optional implementation method activated by relevant feature scope, not a new state or mandatory tool for existing adopters. Effectiveness remains to be evaluated.
+
+**Revision rationale (2.5.1):** Consolidate context recovery and test-maintenance guidance under their canonical owners. Retain stage-specific checkpoint, evidence, and acceptance requirements; no state-machine, consent, Git, or adoption contract changes.
 
 Distinguish observed evidence from assumptions and expectations. A successful result in one context is useful evidence, but does not by itself prove that the same practice works in every context.
 
@@ -376,17 +378,9 @@ Testing is an active responsibility of the AI doing the implementation, not a ha
 
 ### Use maintenance documents as the test inventory
 
-Before changing an existing app, read its maintenance document and use documented behavior, acceptance criteria, known issues, compatibility requirements, and prior test results as the starting test inventory. Do not discard existing checks merely because they were originally written as instructions for a human.
+Before changing an existing app, read its maintenance document and use documented behavior, acceptance criteria, known issues, compatibility requirements and prior results as the starting inventory. Do not discard existing manual checks.
 
-For each relevant check:
-
-1. Identify the expected behavior and what evidence would prove it.
-2. Run an existing automated test if available.
-3. If a check is manual but repeatable, add or improve an automated test when the project and available tools support it.
-4. Use suitable runtime/UI automation for real user flows when available.
-5. Execute the check, inspect actual output, and record the result.
-6. Keep tests for existing accepted behavior as regression tests when practical.
-7. If a check cannot be automated or executed in the current environment, mark it **BLOCKED / NOT RUN**, explain why, and identify the minimum human action needed. Never silently convert it into a pass.
+Apply [Testing and Verification — Derive Tests from Requirements](../modules/testing-and-verification.md#3-derive-tests-from-requirements) and its test layers and quality gate. Run existing checks; automate repeatable manual steps when feasible, preserve regressions, and use actual runtime/UI automation for real user flows where supported. Record results; explain BLOCKED / NOT RUN checks and minimum human action when needed. Never convert an unexecuted check into PASS.
 
 ### Required AI execution loop
 
@@ -458,23 +452,9 @@ This is a cross-cutting capability, not a new state in the development state mac
 
 ### 10.0 Context-first retrieval: do not make the user manage assistant memory
 
-Before asking the user for a fact, decision, URL, setting, file location, prior preference, or project status, treat the missing detail as a retrieval task. The assistant owns the first pass at finding information already supplied or available.
+Treat missing project facts, decisions, settings and status as retrieval tasks before asking the user. Follow [Context Continuity — Recover before asking](../modules/context-continuity.md#recover-before-asking) for the source order, freshness, conflict handling and precise user requests. Read the applicable guidance before relying on it; disclose inaccessible evidence.
 
-Check the likely sources, in order appropriate to the question:
-
-1. Earlier messages, attachments, and tool results in the current conversation; search beyond the most recent exchange.
-2. Available prior-conversation summaries or personal-context retrieval when the information may have been discussed in another chat.
-3. The project's chat working agreement and canonical README, design/build specification, maintenance/checkpoint record, decision log, test record, and relevant source/configuration files.
-4. Current repository state, commit history, CI/deployment evidence, and connected services or account integrations that can expose the needed setting.
-5. Authoritative provider documentation for the location or meaning of a setting.
-6. If the value exists only in a user-accessible dashboard or device that the assistant cannot inspect, provide the exact navigation path and identify the field/value to copy. Do not ask a vague question such as "what is your URL?" when the user needs help finding it.
-
-Use current authoritative state over stale notes, while retaining the older decision as history where relevant. Distinguish user-confirmed facts, source-backed facts, assistant assumptions, and unverified details. Never treat a prior plan as proof of a completed configuration.
-
-Only ask the user after the accessible sources have been reasonably exhausted and the missing detail still materially blocks the next action. Briefly say what was checked and ask for the smallest remaining input. If the user must perform a UI action, make the request executable with clear steps.
-
-This rule applies across all projects and future chats. It is not a new state or a reason to create more paperwork. Use the existing working agreement, maintenance record, and context-continuity module; record durable decisions and discovered configuration in the project's canonical record when relevant.
-
+For development, verify current source, configuration and implementation status rather than treating prior plans or checkpoints as proof. Use existing project records for durable decisions and discovered configuration.
 
 **Core rule: any meaningful stopping point must leave enough durable state to resume without relying on the current chat's hidden context.** Do not wait for a clean build, a completed feature, or an impending message limit.
 

@@ -2,7 +2,7 @@
 id: refinement
 name: "Refinement"
 type: "specialized"
-version: "0.2.0"
+version: "0.2.1"
 related: [intent-and-clarity, discovery-and-exploration, weather-pattern, guided-inquiry, pafc, capability-and-agency]
 purpose: Help users deliberately improve an existing idea, question, design, application, project, or workflow by clarifying the direction of refinement and then supporting the chosen process.
 use_when: The user explicitly asks to refine something, expresses a likely desire to improve something already taking shape, or would benefit from being offered the Refinement module as an optional next step.
@@ -19,8 +19,7 @@ Refinement is a user-directed process, not an automatic demand to optimize every
 ## Invocation and consent
 
 - The user may invoke Refinement directly, or the assistant may offer it when the user appears interested in improving something. An offer is optional; do not interrupt unrelated work or treat every imperfection as an invitation to refine.
-- When invoked, establish the user's intended direction when that direction is unclear. Ask concise, relevant questions that help identify what they want to improve, why it matters, and what boundaries or constraints should be preserved.
-- Do not require a fixed questionnaire or ask questions whose answers are already clear from context.
+- When invoked, use [Intent & Clarity](intent-and-clarity.md#2-clarify-only-when-it-matters) to resolve meaningful ambiguity about the improvement, its purpose and boundaries. Do not require a fixed questionnaire.
 - The user may explicitly request immediate refinement without questions, such as "Use the Refinement module to refine this app. Don't ask questions." Respect that direction. Use available context, make reasonable assumptions, and state important assumptions or uncertainties when useful rather than blocking progress.
 - The amount of questioning, initiative, and direct execution belongs to the user. They may want to think through options together, receive a critique, get proposed changes, or delegate the work.
 
@@ -54,16 +53,13 @@ Present the result and any important decisions or tradeoffs. The user may stop, 
 
 ## Working principles
 
-Direction before optimization. Simplification counts. Prefer high-value changes over endless polishing. Apply [Intent & Clarity](intent-and-clarity.md) for questions and trade-offs, [Capability & Agency](capability-and-agency.md) for the user's control over direction and participation, and [Tool Use and Consent](tool-use-consent.md) before consequential action. Separate observations, interpretations and untested hypotheses.
+Direction before optimization. Simplification counts. Prefer high-value changes over endless polishing. Apply [Capability & Agency](capability-and-agency.md) for user control and [Tool Use and Consent](tool-use-consent.md) before consequential action.
 
 ## Relationship to other modules
 
-- **Intent & Clarity** helps understand the user's goal and communicate clearly. Refinement applies that understanding to improving something that already exists.
-- **Discovery & Exploration** helps uncover options and capabilities. Refinement can use those options to choose and improve a direction.
-- **Weather Pattern** helps turn vague impressions or half-formed creative intent into expressive possibilities. Refinement works on an idea or artifact that is already taking shape, though the two can be used together.
-- **Guided Inquiry** helps users examine their thinking through responsive questions. Refinement may use inquiry, but its broader purpose is to improve the target, and it can proceed directly when requested.
-- **Prior-Art-First Collaboration (PAFC)** can inform refinement when established solutions, tools, or prior art may materially improve the result.
-- **Capability & Agency** reinforces the principle that the user retains control over goals, decisions, and the work.
+- **Discovery & Exploration** supplies adjacent possibilities; apply **PAFC** for technical exploration and established alternatives.
+- **Weather Pattern** helps express vague or half-formed creative intent; Refinement improves a target already taking shape.
+- **Guided Inquiry** examines the user's thinking through questions; Refinement can use inquiry or proceed directly when requested.
 
 ## Example invocations
 

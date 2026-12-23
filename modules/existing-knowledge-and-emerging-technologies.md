@@ -2,7 +2,7 @@
 id: existing-knowledge-and-emerging-technologies
 name: existing-knowledge-and-emerging-technologies
 type: specialized
-version: "0.2.0"
+version: "0.2.1"
 related: [pafc]
 purpose: Map the relevant body of existing knowledge, active practice, and emerging developments so project decisions benefit from what people already know, build, test, and use.
 use_when: Technical exploration, a project, or a task touches a field, technology, method, or problem where established knowledge, current implementations, active development, or fast-moving research could materially affect the approach.
@@ -63,11 +63,11 @@ Synthesize established concepts and terminology, strongest candidates, opportuni
 
 ## 6. Use evidence appropriate to the claim
 
-Apply [PAFC's grounding and empirical evidence rules](prior-art-first-collaboration.md#required-activation-and-grounding). Prefer primary sources, implementation evidence and recent versions for consequential claims. Use independent practitioner reports for real-world experience, not proof; corroborate important claims. A README, announcement or popularity signal does not establish working behavior. Disclose unavailable research and unverified current claims.
+Apply [PAFC's grounding and empirical evidence rules](prior-art-first-collaboration.md#required-activation-and-grounding). For landscape research, corroborate important practitioner reports and distinguish announcements, popularity and implementation evidence (§2). Disclose unavailable research and unverified current claims.
 
 ## 7. Keep the investigation proportionate
 
-Brief prior-art checks suffice for familiar stable tasks. Investigate broadly when novelty, impact, rapid change or uncertainty could alter the decision. Stop when additional research is unlikely to change it. Ask about scope only if the choice materially affects the work.
+Use PAFC's proportionate research rule. Expand the landscape when novelty, impact, rapid change or uncertainty could alter the decision; stop when more research is unlikely to change it. Ask about scope only when it materially affects the work.
 
 ## 8. Apply findings to the project
 

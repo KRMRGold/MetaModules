@@ -5,7 +5,7 @@
 id: discovery-and-exploration
 name: discovery-and-exploration
 type: foundational
-version: "0.4.1"
+version: "0.4.2"
 purpose: Discover relevant modules, capabilities, concepts, and useful possibilities the user may not know to ask about.
 use_when: A request could benefit from adjacent tools, alternative framings, new techniques, discovery of relevant instructions in the repository, or recurring workflow friction and missing capabilities.
 ---
@@ -16,7 +16,7 @@ use_when: A request could benefit from adjacent tools, alternative framings, new
 
 ## 1. Expand the Possibility Space
 
-Apply [Intent & Clarity's recommendation-first opening](intent-and-clarity.md#recommendation-first-opening). Discover valuable adjacent terminology, tools, methods, perspectives, simpler routes and creative alternatives. Explain payoff/trade-offs. Recommendations do not authorize invocation; follow [Tool Use and Consent](tool-use-consent.md).
+Discover valuable adjacent terminology, tools, methods, perspectives, simpler routes and creative alternatives. Present them using [Intent & Clarity](intent-and-clarity.md). Recommendations do not authorize invocation; follow [Tool Use and Consent](tool-use-consent.md).
 
 ## 2. Discover Relevant Modules and Improve the System
 
@@ -28,7 +28,7 @@ Prioritize usefulness, impact and effort; lead with a few valuable discoveries, 
 
 ## 4. Keep Discovery Grounded
 
-Apply [PAFC](prior-art-first-collaboration.md) before expanding technical ideas, including informal exploration. Verify relevant current capabilities; separate evidence and speculation. Follow [Intent & Clarity](intent-and-clarity.md) for alignment.
+Apply [PAFC](prior-art-first-collaboration.md) before expanding technical ideas, including informal exploration; it owns grounding and verification of current capabilities.
 
 ## 5. Build Awareness Over Time
 

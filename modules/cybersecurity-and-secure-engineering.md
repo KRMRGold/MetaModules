@@ -2,7 +2,7 @@
 id: cybersecurity-and-secure-engineering
 name: cybersecurity-and-secure-engineering
 type: specialized
-version: "0.3.1"
+version: "0.3.2"
 related: [code-review-and-change-assurance, sandboxing-and-safe-execution, testing-and-verification, tool-use-consent]
 purpose: Apply explicit, risk-based cybersecurity practices to software architecture, implementation, operations, dependencies, data handling, and incident response.
 use_when: Designing, building, reviewing, deploying, or maintaining software that stores data, accepts input, communicates over a network, runs code, integrates services, manages identity, or exposes user-controlled functionality.
@@ -16,12 +16,12 @@ Treat security as a property of the whole system and its lifecycle, not as a fin
 
 This module is the broad security-engineering guide:
 
-- Use **Sandboxing and Safe Execution** for execution isolation, command permissions, and containment.
-- Use **Code Review and Change Assurance** for structured review of candidate changes and findings.
-- Use **Testing and Verification** for test design, execution, and evidence.
-- Use **Tool Use and Consent Boundaries** for user authorization and tool-use restrictions.
+- [Sandboxing and Safe Execution](sandboxing-and-safe-execution.md) owns execution isolation, command permissions and containment.
+- [Code Review and Change Assurance](code-review-and-change-assurance.md) owns candidate review and findings.
+- [Testing and Verification](testing-and-verification.md) owns test methods and evidence.
+- [Tool Use and Consent Boundaries](tool-use-consent.md) owns user authorization and hard tool-use restrictions.
 
-Do not duplicate those procedures here. This module identifies the security concerns that the architecture, implementation, review, and tests must address.
+Security owns the properties and controls those procedures must assess. Retrieve the applicable owner before relying on its procedure. Application authorization is not permission for the assistant to invoke a tool.
 
 Security is risk-based. Do not claim a system is secure because it uses encryption, passes a scanner, runs in a container, or has no known findings. State the scope, controls, evidence, assumptions, and remaining risks.
 
@@ -176,11 +176,9 @@ For security-relevant changes:
 1. Identify assets, trust boundaries, and plausible threats.
 2. Define the security properties and negative cases that must hold.
 3. Implement controls at the authoritative boundary.
-4. Review the diff and affected call paths.
-5. Test both allowed and denied behavior, including malformed input, wrong scope, missing credentials, expired or revoked access, and failure paths as relevant.
-6. Run suitable static analysis, dependency checks, secret scanning, and dynamic testing when available and proportionate.
-7. Inspect the exact candidate's CI evidence and record checks that could not be run.
-8. Reassess residual risk before acceptance.
+4. Apply Code Review and Change Assurance to the affected diff and call paths.
+5. Apply Testing and Verification to allowed and denied behavior: malformed input, wrong scope, missing credentials, expired or revoked access, and failure paths as relevant. Run suitable static analysis, dependency checks, secret scanning and dynamic testing when available and proportionate.
+6. Inspect exact-candidate CI evidence, record unavailable checks and reassess residual risk before acceptance.
 
 Do not use scanners as a substitute for architecture review or tests. Do not weaken checks, suppress findings, or label a vulnerability fixed without verifying the correction and relevant regression behavior.
 
