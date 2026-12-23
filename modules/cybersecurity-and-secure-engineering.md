@@ -2,7 +2,7 @@
 id: cybersecurity-and-secure-engineering
 name: cybersecurity-and-secure-engineering
 type: specialized
-version: "0.3.0"
+version: "0.3.1"
 related: [code-review-and-change-assurance, sandboxing-and-safe-execution, testing-and-verification, tool-use-consent]
 purpose: Apply explicit, risk-based cybersecurity practices to software architecture, implementation, operations, dependencies, data handling, and incident response.
 use_when: Designing, building, reviewing, deploying, or maintaining software that stores data, accepts input, communicates over a network, runs code, integrates services, manages identity, or exposes user-controlled functionality.
@@ -169,6 +169,8 @@ A clean dependency scan is evidence about the databases and packages checked at 
 
 Integrate security into design, implementation, review, testing, and release rather than treating it as a final gate.
 
+Before public deployment and after meaningful changes to exposed functionality, review applicable controls against the actual architecture and deployment configuration. For static websites, prioritize security headers (including CSP and framing policy compatible with intended embeds), exposed build artifacts and repository files, third-party scripts, dependencies, hosting configuration, DNS and deployment credentials. For authenticated or transactional services, additionally review identity, account recovery, storage permissions, server-authoritative pricing, abuse limits and concurrency. Record checks that require runtime or hosting access as unverified until tested; do not introduce unrelated controls merely to satisfy a checklist.
+
 For security-relevant changes:
 
 1. Identify assets, trust boundaries, and plausible threats.
@@ -239,6 +241,12 @@ Use only the checks relevant to the system and feature:
 - [ ] Incident and recovery actions are understood for the system's risk level.
 
 ## References
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) — application risks and practical defenses, including authentication, account recovery, SSRF, redirects, clickjacking and input validation.
+- [CWE](https://cwe.mitre.org/) — weakness catalog for mapping concrete findings.
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) — runtime verification methods for authorized targets.
+- [OWASP ZAP](https://github.com/zaproxy/zaproxy), [Semgrep](https://github.com/semgrep/semgrep), [OpenSSF Scorecard](https://github.com/ossf/scorecard), [Trivy](https://github.com/aquasecurity/trivy), and [Gitleaks](https://github.com/gitleaks/gitleaks) — candidate tools for dynamic testing, static analysis, supply-chain assessment, dependency/configuration scanning and secret detection respectively. Select proportionately; use authorized targets and permitted tool modes only.
+- [Cloudflare security documentation](https://developers.cloudflare.com/fundamentals/security/) — hosting-specific guidance when applicable.
 
 - OWASP GenAI: [Data and Model Poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/), [Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) and [Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
 - OWASP Application Security Verification Standard (ASVS): https://asvs.owasp.org/
